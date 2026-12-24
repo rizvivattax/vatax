@@ -23,7 +23,7 @@
       color: var(--navy);
       line-height: 1.6;
     }
-    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
     header {
       background: var(--navy);
       color: #fff;
@@ -65,7 +65,7 @@
       margin-bottom: 14px;
     }
     .hero h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 42px); line-height: 1.2; }
-    .hero p { margin: 0 0 24px; color: #E2E8F0; max-width: 700px; font-size: 16px; }
+    .hero p { margin: 0 0 24px; color: #E2E8F0; max-width: 720px; font-size: 16px; }
     .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn {
       display: inline-block;
@@ -92,11 +92,12 @@
       display: flex;
       flex-direction: column;
     }
-    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .desc { margin: 0 0 8px; color: var(--slate); font-size: 14px; }
     .meta { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
-    .price { font-size: 15px; font-weight: 800; color: var(--accent); margin: 8px 0 10px; }
-    ul { margin: 0; padding-left: 18px; color: var(--slate); font-size: 14.5px; }
-    li { margin-bottom: 6px; }
+    .price { font-size: 14.5px; font-weight: 800; color: var(--accent); margin: 4px 0 10px; }
+    ul { margin: 0; padding-left: 18px; color: var(--slate); font-size: 14px; }
+    li { margin-bottom: 5px; }
     .spacer { flex: 1; }
     .step {
       background: var(--card);
@@ -116,6 +117,17 @@
     }
     footer { background: var(--navy); color: #CBD5E1; padding: 32px 0; font-size: 13.5px; }
     footer a { color: #5EEAD4; text-decoration: none; }
+    .edit-trigger {
+      margin-left: 10px;
+      background: rgba(94, 234, 212, 0.14);
+      color: #99F6E4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     /* Chatbot */
     .vx-fab {
@@ -158,6 +170,52 @@
     .vx-form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--border); background: #fff; }
     .vx-form input { flex: 1; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 13px; }
     .vx-form button { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+
+    /* Full Editor Module Modal */
+    .ed-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(15, 23, 42, 0.72); padding: 18px; overflow-y: auto;
+    }
+    .ed-backdrop.open { display: block; }
+    .ed-modal {
+      max-width: 960px; margin: 20px auto; background: #fff; border-radius: 14px;
+      border: 1px solid var(--border); overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .ed-top {
+      background: var(--navy); color: #fff; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .ed-tabs {
+      display: flex; gap: 8px; padding: 10px 18px; background: #F1F5F9;
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .ed-tab {
+      border: 1px solid #CBD5E1; background: #fff; color: var(--navy);
+      padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .ed-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .ed-body { padding: 18px; max-height: 65vh; overflow-y: auto; }
+    .ed-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      margin-bottom: 12px; background: #F8FAFC;
+    }
+    .ed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .ed-body label { display: block; font-size: 12px; font-weight: 700; color: var(--slate); margin-bottom: 4px; }
+    .ed-body input, .ed-body textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 8px;
+      font-size: 13px; font-family: inherit; background: #fff;
+    }
+    .ed-body textarea { min-height: 76px; resize: vertical; }
+    .ed-actions {
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 14px 18px; border-top: 1px solid var(--border); background: #F8FAFC;
+    }
+    .ed-btn {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid #CBD5E1;
+      background: #fff; color: var(--navy); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .ed-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .ed-btn.danger { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
   </style>
 </head>
 <body>
@@ -185,7 +243,7 @@
         বুককিপিং সহায়তা এবং রেডিমেড ডিজিটাল রিসোর্স।
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://wa.me/8801580571353?text=Hello%20vaTax%2C%20I%20need%20consultancy." target="_blank" rel="noopener noreferrer" data-i18n="btn_wa">WhatsApp (Text Only)</a>
+        <a class="btn btn-primary" id="heroWaBtn" href="https://wa.me/8801580571353?text=Hello%20vaTax%2C%20I%20need%20consultancy." target="_blank" rel="noopener noreferrer" data-i18n="btn_wa">WhatsApp (Text Only)</a>
         <a class="btn btn-outline" href="#products" data-i18n="btn_shop">Ebooks & Forms</a>
       </div>
     </div>
@@ -195,23 +253,7 @@
     <div class="container">
       <h2 data-i18n="srv_title">Services & Fee Structure</h2>
       <p class="lead" data-i18n="srv_lead">কাজের পরিধি ও নির্ধারিত স্কোপ অনুযায়ী চূড়ান্ত ফি নির্ধারিত হয়।</p>
-      <div class="grid-3">
-        <div class="card">
-          <h3 data-i18n="s1_title">Monthly VAT & VDS Compliance</h3>
-          <div class="price" data-i18n="s1_fee">Starting Fee: Scope-based / Monthly Retainer</div>
-          <ul id="s1_list"></ul>
-        </div>
-        <div class="card">
-          <h3 data-i18n="s2_title">TDS & Income Tax Advisory</h3>
-          <div class="price" data-i18n="s2_fee">Starting Fee: Scope-based / Per Assignment</div>
-          <ul id="s2_list"></ul>
-        </div>
-        <div class="card">
-          <h3 data-i18n="s3_title">Bookkeeping & Return Support</h3>
-          <div class="price" data-i18n="s3_fee">Starting Fee: Monthly / Case-by-case</div>
-          <ul id="s3_list"></ul>
-        </div>
-      </div>
+      <div class="grid-3" id="serviceGrid"></div>
     </div>
   </section>
 
@@ -227,18 +269,17 @@
     <div class="container">
       <h2 data-i18n="prc_title">How Processing Works</h2>
       <div id="processList"></div>
-      <div class="notice" style="margin-top:16px;" data-i18n="note">
-        <strong>গুরুত্বপূর্ণ নোট:</strong> এই ওয়েবসাইটের মাধ্যমে কোনো চালান বা গোপন ডকুমেন্ট আদান-প্রদান করা হয় না। পরামর্শ ও ডিজিটাল প্রোডাক্টের জন্য নির্ধারিত WhatsApp বা ইমেইলে যোগাযোগ করুন।
-      </div>
+      <div class="notice" style="margin-top:16px;" data-i18n="note"></div>
     </div>
   </section>
 
   <footer id="contact">
-    <div class="container">
+    <div class="container" id="footerBox">
       <strong>vaTax</strong> — Proprietor: Rizvi Ahmed CA(CC), ITP<br />
-      WhatsApp (Text preferred): <a href="https://wa.me/8801580571353" target="_blank" rel="noopener noreferrer">01580571353</a> &nbsp;|&nbsp;
-      Email: <a href="mailto:rizvi.vattax@gmail.com">rizvi.vattax@gmail.com</a><br />
+      WhatsApp (Text preferred): <a id="ftWa" href="https://wa.me/8801580571353" target="_blank" rel="noopener noreferrer">01580571353</a> &nbsp;|&nbsp;
+      Email: <a id="ftEmail" href="mailto:rizvi.vattax@gmail.com">rizvi.vattax@gmail.com</a><br />
       <span data-i18n="hours">Office Hours: Sat–Thu, 10:00 AM – 6:00 PM (Closed on Fridays & public holidays)</span>
+      <button type="button" class="edit-trigger" onclick="openEditor()">Edit Module</button>
     </div>
   </footer>
 
@@ -260,120 +301,179 @@
     </form>
   </div>
 
+  <!-- Full Edit Module -->
+  <div class="ed-backdrop" id="edBackdrop" role="dialog" aria-modal="true" aria-label="vaTax Edit Module">
+    <div class="ed-modal">
+      <div class="ed-top">
+        <div><strong>vaTax Full Edit Module</strong> <span style="font-size:12px;color:#99F6E4;">(Apply & Download index.html for GitHub)</span></div>
+        <button type="button" class="vx-close" onclick="closeEditor()">×</button>
+      </div>
+      <div class="ed-tabs">
+        <button type="button" class="ed-tab active" data-tab="services" onclick="switchTab('services')">Services</button>
+        <button type="button" class="ed-tab" data-tab="products" onclick="switchTab('products')">Digital Products</button>
+        <button type="button" class="ed-tab" data-tab="process" onclick="switchTab('process')">Processing Steps</button>
+        <button type="button" class="ed-tab" data-tab="general" onclick="switchTab('general')">Notice & Contact</button>
+        <button type="button" class="ed-tab" data-tab="json" onclick="switchTab('json')">JSON Backup</button>
+      </div>
+      <div class="ed-body" id="edBody"></div>
+      <div class="ed-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="ed-btn danger" onclick="resetDefaults()">Reset Default</button>
+          <button type="button" class="ed-btn" onclick="copyHtml()">Copy index.html</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="ed-btn" onclick="applyEdits()">Apply to Page</button>
+          <button type="button" class="ed-btn primary" onclick="downloadHtml()">Download index.html</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const CONFIG = {
+    const EDIT_PIN = ""; // চাইলে পিন সেট করুন, যেমন "1234"
+    const STORAGE_KEY = "vatax_site_config_v1";
+
+    const DEFAULT_CONFIG = {
       whatsapp: "8801580571353",
-      products: [
+      email: "rizvi.vattax@gmail.com",
+      proprietor: "Rizvi Ahmed CA(CC), ITP",
+      hours_bn: "Office Hours: Sat–Thu, 10:00 AM – 6:00 PM (Closed on Fridays & public holidays)",
+      hours_en: "Office Hours: Sat–Thu, 10:00 AM – 6:00 PM (Closed on Fridays & public holidays)",
+      note_bn: "<strong>গুরুত্বপূর্ণ নোট:</strong> কোনো ডকুমেন্ট পাঠাতে হলে ইমেইল ব্যবহার করুন; সাধারণ পরামর্শ বা অর্ডারের জন্য WhatsApp/ইমেইলে যোগাযোগ করুন।",
+      note_en: "<strong>Important Notice:</strong> Please use email to send any documents; for general inquiries or orders, contact via WhatsApp or email.",
+      services: [
         {
-          id: "ebook-vds-tds",
-          bn: { name: "VDS & TDS প্র্যাকটিক্যাল ইবুক", meta: "PDF • আপডেটেড গাইড", price: "৳ [দাম লিখুন]", desc: "বিধি ও কমপ্লায়েন্সের সহজ নির্দেশিকা।" },
-          en: { name: "VDS & TDS Practical Ebook", meta: "PDF • Updated Guide", price: "BDT [Set Price]", desc: "Practical guide to rules & compliance." }
+          bn: { title: "Monthly VAT & VDS Compliance", fee: "Starting Fee: Scope-based / Monthly Retainer", desc: "মাসিক ভ্যাট ও ভিডিএস কমপ্লায়েন্সের ধারাবাহিক পরামর্শ ও প্রস্তুতি।", items: ["Compliance advisory & rule guidance", "BIN/TIN handling notes (Nill where applicable)", "Filing readiness checklist & calendar reminder"] },
+          en: { title: "Monthly VAT & VDS Compliance", fee: "Starting Fee: Scope-based / Monthly Retainer", desc: "Ongoing advisory and preparation for monthly VAT and VDS compliance.", items: ["Compliance advisory & rule guidance", "BIN/TIN handling notes (Nill where applicable)", "Filing readiness checklist & calendar reminder"] }
         },
         {
-          id: "form-pack",
-          bn: { name: "রেডিমেড কমপ্লায়েন্স ফর্ম প্যাক", meta: "DOCX / XLSX", price: "৳ [দাম লিখুন]", desc: "ভেন্ডর ডিক্লারেশন ও অভ্যন্তরীণ ফরম্যাট।" },
-          en: { name: "Compliance Form Pack", meta: "DOCX / XLSX", price: "BDT [Set Price]", desc: "Vendor declaration & internal templates." }
+          bn: { title: "TDS & Income Tax Advisory", fee: "Starting Fee: Scope-based / Per Assignment", desc: "Income Tax Act - 2023 অনুযায়ী সেকশনভিত্তিক পরামর্শ ও কর পরিকল্পনা।", items: ["Section-wise rate guidance (Act 2023)", "Return & compliance planning", "Corporate & individual guidance"] },
+          en: { title: "TDS & Income Tax Advisory", fee: "Starting Fee: Scope-based / Per Assignment", desc: "Section-wise guidance and tax planning under Income Tax Act - 2023.", items: ["Section-wise rate guidance (Act 2023)", "Return & compliance planning", "Corporate & individual guidance"] }
         },
         {
-          id: "bookkeeping-sheet",
-          bn: { name: "বুককিপিং ও সেকশন ট্র্যাকার", meta: "Excel Template", price: "৳ [দাম লিখুন]", desc: "Income Tax Act - 2023 অনুযায়ী লেজার টেমপ্লেট।" },
-          en: { name: "Bookkeeping & Section Tracker", meta: "Excel Template", price: "BDT [Set Price]", desc: "Ledger template aligned with Income Tax Act - 2023." }
+          bn: { title: "Bookkeeping & Return Support", fee: "Starting Fee: Monthly / Case-by-case", desc: "নিয়মিত হিসাবরক্ষণ, লেজার সাজানো ও রিটার্ন সহায়তার নোট প্রস্তুত।", items: ["Ledger & journal organization", "Income Tax Act - 2023 section mapping", "Confidential consultation"] },
+          en: { title: "Bookkeeping & Return Support", fee: "Starting Fee: Monthly / Case-by-case", desc: "Ledger structuring, bookkeeping support, and return preparation notes.", items: ["Ledger & journal organization", "Income Tax Act - 2023 section mapping", "Confidential consultation"] }
+        },
+        {
+          bn: { title: "BIN / TIN Registration & Update", fee: "Starting Fee: Per Application / Scope-based", desc: "নতুন নিবন্ধন, প্রোফাইল আপডেট ও প্রয়োজনীয় ডকুমেন্ট চেকলিস্ট।", items: ["Eligibility & required info checklist", "Profile amendment guidance", "Post-registration compliance notes"] },
+          en: { title: "BIN / TIN Registration & Update", fee: "Starting Fee: Per Application / Scope-based", desc: "New registration guidance, profile updates, and document checklists.", items: ["Eligibility & required info checklist", "Profile amendment guidance", "Post-registration compliance notes"] }
+        },
+        {
+          bn: { title: "Notice Reply & Review Support", fee: "Starting Fee: Case-by-case", desc: "বিভাগীয় চিঠি বা নোটিশের প্রাথমিক বিশ্লেষণ ও জবাবের খসড়া কাঠামো।", items: ["Issue review & timeline check", "Supporting point checklist", "Representation coordination note"] },
+          en: { title: "Notice Reply & Review Support", fee: "Starting Fee: Case-by-case", desc: "Initial review of tax/VAT notices and structured reply outlines.", items: ["Issue review & timeline check", "Supporting point checklist", "Representation coordination note"] }
+        },
+        {
+          bn: { title: "Payroll TDS & Reconciliation", fee: "Starting Fee: Monthly / Scope-based", desc: "বেতন ও ভেন্ডর পেমেন্টে TDS/VDS যাচাই এবং মাসিক সমন্বয়।", items: ["Salary & vendor TDS rate check", "Monthly ledger reconciliation", "Summary report for management"] },
+          en: { title: "Payroll TDS & Reconciliation", fee: "Starting Fee: Monthly / Scope-based", desc: "Payroll and vendor withholding checks with monthly reconciliation.", items: ["Salary & vendor TDS rate check", "Monthly ledger reconciliation", "Summary report for management"] }
         }
+      ],
+      products: [
+        { id: "ebook-vds-tds", bn: { name: "VDS & TDS প্র্যাকটিক্যাল ইবুক", meta: "PDF • আপডেটেড গাইড", price: "৳ [দাম লিখুন]", desc: "বিধি ও কমপ্লায়েন্সের সহজ নির্দেশিকা।" }, en: { name: "VDS & TDS Practical Ebook", meta: "PDF • Updated Guide", price: "BDT [Set Price]", desc: "Practical guide to rules & compliance." } },
+        { id: "form-pack", bn: { name: "রেডিমেড কমপ্লায়েন্স ফর্ম প্যাক", meta: "DOCX / XLSX", price: "৳ [দাম লিখুন]", desc: "ভেন্ডর ডিক্লারেশন ও অভ্যন্তরীণ ফরম্যাট।" }, en: { name: "Compliance Form Pack", meta: "DOCX / XLSX", price: "BDT [Set Price]", desc: "Vendor declaration & internal templates." } },
+        { id: "bookkeeping-sheet", bn: { name: "বুককিপিং ও সেকশন ট্র্যাকার", meta: "Excel Template", price: "৳ [দাম লিখুন]", desc: "Income Tax Act - 2023 অনুযায়ী লেজার টেমপ্লেট।" }, en: { name: "Bookkeeping & Section Tracker", meta: "Excel Template", price: "BDT [Set Price]", desc: "Ledger template aligned with Income Tax Act - 2023." } }
+      ],
+      steps_bn: [
+        ["১. স্কোপ ও ফি নিশ্চিতকরণ", "WhatsApp বা ইমেইলে কাজের ধরন জানালে প্রাক্কলিত ফি ও সময় জানানো হয়।"],
+        ["২. ডকুমেন্ট ও পরামর্শ", "কোনো ডকুমেন্ট পাঠাতে হলে ইমেইল ব্যবহার করুন; প্রযোজ্য নিয়ম ও বুককিপিং কাঠামো নির্ধারণ করা হয়।"],
+        ["৩. খসড়া ও সমন্বয়", "নির্ধারিত নির্দেশনা অনুযায়ী সামারি ও নোট প্রস্তুত করা হয়।"],
+        ["৪. ডেলিভারি ও ফলো-আপ", "অনুমোদনের পর চূড়ান্ত আউটপুট ও পরবর্তী করণীয় জানানো হয়।"]
+      ],
+      steps_en: [
+        ["1. Scope & Fee Confirmation", "Estimated fee and timeline are shared once work scope is reviewed."],
+        ["2. Documents & Advisory", "Use email to send documents; applicable rules and bookkeeping structure are set."],
+        ["3. Draft & Alignment", "Summaries and notes are prepared per agreed guidelines."],
+        ["4. Delivery & Follow-up", "Final output and upcoming reminders are shared after approval."]
       ]
     };
 
-    const I18N = {
-      bn: {
-        nav_services: "Services & Fees", nav_products: "Digital Products", nav_process: "Processing", nav_contact: "Contact",
-        badge: "Tax & VAT Advisory • Bangladesh",
-        hero_title: "VAT, VDS, TDS & Income Tax Consultancy",
-        hero_desc: "ব্যবসায়িক প্রতিষ্ঠান, কর্পোরেট শাখা ও ব্যক্তিগত করদাতাদের জন্য কমপ্লায়েন্স পরামর্শ, বুককিপিং সহায়তা এবং রেডিমেড ডিজিটাল রিসোর্স।",
-        btn_wa: "WhatsApp (Text Only)", btn_shop: "Ebooks & Forms",
-        srv_title: "Services & Fee Structure", srv_lead: "কাজের পরিধি ও নির্ধারিত স্কোপ অনুযায়ী চূড়ান্ত ফি নির্ধারিত হয়।",
-        s1_title: "Monthly VAT & VDS Compliance", s1_fee: "Starting Fee: Scope-based / Monthly Retainer",
-        s1_list: ["Compliance advisory & rule guidance", "BIN/TIN handling notes (Nill where applicable)", "Filing readiness checklist"],
-        s2_title: "TDS & Income Tax Advisory", s2_fee: "Starting Fee: Scope-based / Per Assignment",
-        s2_list: ["Section-wise rate guidance (Act 2023)", "Return & compliance planning", "Corporate & individual guidance"],
-        s3_title: "Bookkeeping & Return Support", s3_fee: "Starting Fee: Monthly / Case-by-case",
-        s3_list: ["Ledger & journal organization", "Income Tax Act - 2023 section mapping", "Confidential consultation"],
-        prd_title: "Digital Products (Ebooks & Forms)",
-        prd_lead: "অর্ডার বাটনে চাপলে WhatsApp-এ প্রোডাক্টের বিবরণ যাবে; পেমেন্ট যাচাইয়ের পর আলাদাভাবে ফাইল পাঠানো হবে।",
-        order_btn: "Order via WhatsApp",
-        prc_title: "How Processing Works",
-        steps: [
-          ["১. স্কোপ ও ফি নিশ্চিতকরণ", "WhatsApp বা ইমেইলে কাজের ধরন জানালে প্রাক্কলিত ফি ও সময় জানানো হয়।"],
-          ["২. পরামর্শ ও পরিকল্পনা", "প্রযোজ্য নিয়ম, বুককিপিং কাঠামো ও করণীয় নির্ধারণ করা হয়।"],
-          ["৩. খসড়া ও সমন্বয়", "নির্ধারিত নির্দেশনা অনুযায়ী সামারি ও নোট প্রস্তুত করা হয়।"],
-          ["৪. ডেলিভারি ও ফলো-আপ", "অনুমোদনের পর চূড়ান্ত আউটপুট ও পরবর্তী করণীয় জানানো হয়।"]
-        ],
-        note: "<strong>গুরুত্বপূর্ণ নোট:</strong> এই ওয়েবসাইটের মাধ্যমে কোনো চালান বা গোপন ডকুমেন্ট আদান-প্রদান করা হয় না। পরামর্শ ও ডিজিটাল প্রোডাক্টের জন্য নির্ধারিত WhatsApp বা ইমেইলে যোগাযোগ করুন।",
-        hours: "Office Hours: Sat–Thu, 10:00 AM – 6:00 PM (Closed on Fridays & public holidays)",
-        bot_sub: "Services • Bookkeeping • Products", chip_srv: "সার্ভিস ও ফি", chip_prd: "ইবুক ও ফর্ম", chip_cnt: "যোগাযোগ", send: "পাঠান",
-        bot_hello: "আসসালামু আলাইকুম! vaTax-এ স্বাগতম। এই সাইটে চালান আদান-প্রদান হয় না; সার্ভিস, বুককিপিং বা ইবুক সম্পর্কে জানতে পারেন।"
-      },
-      en: {
-        nav_services: "Services & Fees", nav_products: "Digital Products", nav_process: "Processing", nav_contact: "Contact",
-        badge: "Tax & VAT Advisory • Bangladesh",
-        hero_title: "VAT, VDS, TDS & Income Tax Consultancy",
-        hero_desc: "Compliance advisory, bookkeeping support, and ready-to-use digital resources for businesses and taxpayers.",
-        btn_wa: "WhatsApp (Text Only)", btn_shop: "Ebooks & Forms",
-        srv_title: "Services & Fee Structure", srv_lead: "Final fees depend on agreed scope and service requirements.",
-        s1_title: "Monthly VAT & VDS Compliance", s1_fee: "Starting Fee: Scope-based / Monthly Retainer",
-        s1_list: ["Compliance advisory & rule guidance", "BIN/TIN handling notes (Nill where applicable)", "Filing readiness checklist"],
-        s2_title: "TDS & Income Tax Advisory", s2_fee: "Starting Fee: Scope-based / Per Assignment",
-        s2_list: ["Section-wise rate guidance (Act 2023)", "Return & compliance planning", "Corporate & individual guidance"],
-        s3_title: "Bookkeeping & Return Support", s3_fee: "Starting Fee: Monthly / Case-by-case",
-        s3_list: ["Ledger & journal organization", "Income Tax Act - 2023 section mapping", "Confidential consultation"],
-        prd_title: "Digital Products (Ebooks & Forms)",
-        prd_lead: "Clicking Order opens WhatsApp with product details; files are delivered separately after payment verification.",
-        order_btn: "Order via WhatsApp",
-        prc_title: "How Processing Works",
-        steps: [
-          ["1. Scope & Fee Confirmation", "Estimated fee and timeline are shared once work scope is reviewed."],
-          ["2. Advisory & Planning", "Applicable rules, bookkeeping structure, and next steps are set."],
-          ["3. Draft & Alignment", "Summaries and notes are prepared per agreed guidelines."],
-          ["4. Delivery & Follow-up", "Final output and upcoming reminders are shared after approval."]
-        ],
-        note: "<strong>Important Notice:</strong> No challans or confidential documents are exchanged through this website. Use WhatsApp or email for consultations and digital products.",
-        hours: "Office Hours: Sat–Thu, 10:00 AM – 6:00 PM (Closed on Fridays & public holidays)",
-        bot_sub: "Services • Bookkeeping • Products", chip_srv: "Services & Fees", chip_prd: "Ebooks & Forms", chip_cnt: "Contact", send: "Send",
-        bot_hello: "Welcome to vaTax! No challans are exchanged here; ask about services, bookkeeping, or digital products."
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_CONFIG);
+        return Object.assign(structuredClone(DEFAULT_CONFIG), JSON.parse(raw));
+      } catch (_) {
+        return structuredClone(DEFAULT_CONFIG);
       }
-    };
+    }
 
+    let CONFIG = loadConfig();
     let lang = "bn";
+    let activeTab = "services";
+    let draft = null;
+
+    function getI18N() {
+      return {
+        bn: {
+          nav_services: "Services & Fees", nav_products: "Digital Products", nav_process: "Processing", nav_contact: "Contact",
+          badge: "Tax & VAT Advisory • Bangladesh",
+          hero_title: "VAT, VDS, TDS & Income Tax Consultancy",
+          hero_desc: "ব্যবসায়িক প্রতিষ্ঠান, কর্পোরেট শাখা ও ব্যক্তিগত করদাতাদের জন্য কমপ্লায়েন্স পরামর্শ, বুককিপিং সহায়তা এবং রেডিমেড ডিজিটাল রিসোর্স।",
+          btn_wa: "WhatsApp (Text Only)", btn_shop: "Ebooks & Forms",
+          srv_title: "Services & Fee Structure", srv_lead: "কাজের পরিধি ও নির্ধারিত স্কোপ অনুযায়ী চূড়ান্ত ফি নির্ধারিত হয়।",
+          prd_title: "Digital Products (Ebooks & Forms)",
+          prd_lead: "অর্ডার বাটনে চাপলে WhatsApp-এ প্রোডাক্টের বিবরণ যাবে; পেমেন্ট যাচাইয়ের পর আলাদাভাবে ফাইল পাঠানো হবে।",
+          order_btn: "Order via WhatsApp",
+          prc_title: "How Processing Works",
+          note: CONFIG.note_bn,
+          hours: CONFIG.hours_bn,
+          bot_sub: "Services • Bookkeeping • Products", chip_srv: "সার্ভিস ও ফি", chip_prd: "ইবুক ও ফর্ম", chip_cnt: "যোগাযোগ", send: "পাঠান",
+          bot_hello: "আসসালামু আলাইকুম! vaTax-এ স্বাগতম। কোনো ডকুমেন্ট পাঠাতে হলে ইমেইল ব্যবহার করুন; সাধারণ পরামর্শ বা অর্ডারের জন্য WhatsApp/ইমেইলে যোগাযোগ করুন।"
+        },
+        en: {
+          nav_services: "Services & Fees", nav_products: "Digital Products", nav_process: "Processing", nav_contact: "Contact",
+          badge: "Tax & VAT Advisory • Bangladesh",
+          hero_title: "VAT, VDS, TDS & Income Tax Consultancy",
+          hero_desc: "Compliance advisory, bookkeeping support, and ready-to-use digital resources for businesses and taxpayers.",
+          btn_wa: "WhatsApp (Text Only)", btn_shop: "Ebooks & Forms",
+          srv_title: "Services & Fee Structure", srv_lead: "Final fees depend on agreed scope and service requirements.",
+          prd_title: "Digital Products (Ebooks & Forms)",
+          prd_lead: "Clicking Order opens WhatsApp with product details; files are delivered separately after payment verification.",
+          order_btn: "Order via WhatsApp",
+          prc_title: "How Processing Works",
+          note: CONFIG.note_en,
+          hours: CONFIG.hours_en,
+          bot_sub: "Services • Bookkeeping • Products", chip_srv: "Services & Fees", chip_prd: "Ebooks & Forms", chip_cnt: "Contact", send: "Send",
+          bot_hello: "Welcome to vaTax! Please use email to send documents; for general inquiries or orders, contact via WhatsApp or email."
+        }
+      };
+    }
+
     function render() {
-      const t = I18N[lang];
+      const t = getI18N()[lang];
       document.documentElement.lang = lang;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.getAttribute("data-i18n");
         if (t[k]) el.innerHTML = t[k];
       });
-      ["s1_list", "s2_list", "s3_list"].forEach(id => {
-        document.getElementById(id).innerHTML = t[id].map(x => `<li>${x}</li>`).join("");
-      });
-      document.getElementById("processList").innerHTML = t.steps.map(
-        ([h, d]) => `<div class="step"><strong>${h}</strong>${d}</div>`
+      document.getElementById("heroWaBtn").href = `https://wa.me/${CONFIG.whatsapp}?text=Hello%20vaTax%2C%20I%20need%20consultancy.`;
+      document.getElementById("ftWa").href = `https://wa.me/${CONFIG.whatsapp}`;
+      document.getElementById("ftWa").textContent = CONFIG.whatsapp.replace(/^88/, "");
+      document.getElementById("ftEmail").href = `mailto:${CONFIG.email}`;
+      document.getElementById("ftEmail").textContent = CONFIG.email;
+
+      document.getElementById("serviceGrid").innerHTML = CONFIG.services.map(s => {
+        const item = s[lang];
+        return `<div class="card"><h3>${item.title}</h3><div class="price">${item.fee}</div><p class="desc">${item.desc}</p><ul>${item.items.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+      }).join("");
+
+      const steps = lang === "bn" ? CONFIG.steps_bn : CONFIG.steps_en;
+      document.getElementById("processList").innerHTML = steps.map(
+        ([h, d]) => `<div class="step"><strong>${h}</strong><br />${d}</div>`
       ).join("");
+
       document.getElementById("productGrid").innerHTML = CONFIG.products.map(p => {
         const item = p[lang];
         const msg = encodeURIComponent(`Hello vaTax, I want to order: ${item.name} (${item.price})`);
-        return `
-          <div class="card">
-            <div class="meta">${item.meta}</div>
-            <h3>${item.name}</h3>
-            <p style="margin:0 0 8px;color:var(--slate);font-size:14.5px;">${item.desc}</p>
-            <div class="price">${item.price}</div>
-            <div class="spacer"></div>
-            <a class="btn btn-dark" href="https://wa.me/${CONFIG.whatsapp}?text=${msg}" target="_blank" rel="noopener noreferrer">${t.order_btn}</a>
-          </div>`;
+        return `<div class="card"><div class="meta">${item.meta}</div><h3>${item.name}</h3><p class="desc">${item.desc}</p><div class="price">${item.price}</div><div class="spacer"></div><a class="btn btn-dark" href="https://wa.me/${CONFIG.whatsapp}?text=${msg}" target="_blank" rel="noopener noreferrer">${t.order_btn}</a></div>`;
       }).join("");
+
       const msgs = document.getElementById("vxMsgs");
       if (!msgs.dataset.init) {
         vxAdd(t.bot_hello, "bot");
         msgs.dataset.init = "1";
       }
     }
+
     function toggleLang() { lang = lang === "bn" ? "en" : "bn"; render(); }
     function vxToggle() { document.getElementById("vxPanel").classList.toggle("open"); }
     function vxAdd(text, who) {
@@ -385,9 +485,9 @@
       box.scrollTop = box.scrollHeight;
     }
     function vxQuick(key) {
-      if (key === "services") vxAdd(lang === "bn" ? "VAT/VDS, TDS ও Bookkeeping — নির্ধারিত স্কোপ অনুযায়ী ফি নির্ধারিত হয়।" : "VAT/VDS, TDS & Bookkeeping — scope-based fees.", "bot");
+      if (key === "services") vxAdd(lang === "bn" ? "VAT/VDS, TDS, Bookkeeping, BIN/TIN, Notice Support ও Payroll TDS — নির্ধারিত স্কোপ অনুযায়ী ফি নির্ধারিত হয়।" : "VAT/VDS, TDS, Bookkeeping, BIN/TIN, Notice Support & Payroll TDS — scope-based fees.", "bot");
       if (key === "products") vxAdd(lang === "bn" ? "Digital Products সেকশন থেকে ইবুক বা ফর্ম প্যাকের Order via WhatsApp বাটনে চাপুন।" : "Use Order via WhatsApp in Digital Products to request ebooks or forms.", "bot");
-      if (key === "contact") vxAdd("WhatsApp (text): 01580571353\nEmail: rizvi.vattax@gmail.com", "bot");
+      if (key === "contact") vxAdd(`Email (documents): ${CONFIG.email}\nWhatsApp (text): ${CONFIG.whatsapp.replace(/^88/, "")}`, "bot");
     }
     function vxSend(e) {
       e.preventDefault();
@@ -396,10 +496,188 @@
       if (!q) return;
       vxAdd(q, "user");
       inp.value = "";
-      if (/fee|vat|tds|bookkeep|service|ফি|সার্ভিস|বুককিপিং/i.test(q)) return vxQuick("services");
+      if (/fee|vat|tds|bookkeep|service|bin|tin|notice|payroll|ফি|সার্ভিস|বুককিপিং/i.test(q)) return vxQuick("services");
       if (/book|ebook|form|shop|ইবুক|ফর্ম/i.test(q)) return vxQuick("products");
       return vxQuick("contact");
     }
+
+    /* Editor Module */
+    function openEditor() {
+      if (EDIT_PIN) {
+        const pin = prompt("Edit PIN:");
+        if (pin !== EDIT_PIN) return alert("PIN mismatch.");
+      }
+      draft = structuredClone(CONFIG);
+      activeTab = "services";
+      document.getElementById("edBackdrop").classList.add("open");
+      drawTabs();
+      drawEditorBody();
+    }
+    function closeEditor() { document.getElementById("edBackdrop").classList.remove("open"); }
+    function switchTab(tab) {
+      syncDraftFromDom();
+      activeTab = tab;
+      drawTabs();
+      drawEditorBody();
+    }
+    function drawTabs() {
+      document.querySelectorAll(".ed-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+    }
+    function esc(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+    function drawEditorBody() {
+      const body = document.getElementById("edBody");
+      if (activeTab === "services") {
+        body.innerHTML = draft.services.map((s, i) => `
+          <div class="ed-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>Service #${i + 1}</strong>
+              <button type="button" class="ed-btn danger" onclick="removeService(${i})">Remove</button>
+            </div>
+            <div class="ed-grid">
+              <div><label>Title (BN)</label><input data-s="${i}" data-l="bn" data-f="title" value="${esc(s.bn.title)}"></div>
+              <div><label>Title (EN)</label><input data-s="${i}" data-l="en" data-f="title" value="${esc(s.en.title)}"></div>
+              <div><label>Fee (BN)</label><input data-s="${i}" data-l="bn" data-f="fee" value="${esc(s.bn.fee)}"></div>
+              <div><label>Fee (EN)</label><input data-s="${i}" data-l="en" data-f="fee" value="${esc(s.en.fee)}"></div>
+              <div><label>Desc (BN)</label><input data-s="${i}" data-l="bn" data-f="desc" value="${esc(s.bn.desc)}"></div>
+              <div><label>Desc (EN)</label><input data-s="${i}" data-l="en" data-f="desc" value="${esc(s.en.desc)}"></div>
+              <div><label>Bullets (BN, one per line)</label><textarea data-s="${i}" data-l="bn" data-f="items">${esc(s.bn.items.join("\n"))}</textarea></div>
+              <div><label>Bullets (EN, one per line)</label><textarea data-s="${i}" data-l="en" data-f="items">${esc(s.en.items.join("\n"))}</textarea></div>
+            </div>
+          </div>`).join("") + `<button type="button" class="ed-btn" onclick="addService()">+ Add Service</button>`;
+      } else if (activeTab === "products") {
+        body.innerHTML = draft.products.map((p, i) => `
+          <div class="ed-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>Product #${i + 1}</strong>
+              <button type="button" class="ed-btn danger" onclick="removeProduct(${i})">Remove</button>
+            </div>
+            <div class="ed-grid">
+              <div><label>Name (BN)</label><input data-p="${i}" data-l="bn" data-f="name" value="${esc(p.bn.name)}"></div>
+              <div><label>Name (EN)</label><input data-p="${i}" data-l="en" data-f="name" value="${esc(p.en.name)}"></div>
+              <div><label>Price (BN)</label><input data-p="${i}" data-l="bn" data-f="price" value="${esc(p.bn.price)}"></div>
+              <div><label>Price (EN)</label><input data-p="${i}" data-l="en" data-f="price" value="${esc(p.en.price)}"></div>
+              <div><label>Meta (BN)</label><input data-p="${i}" data-l="bn" data-f="meta" value="${esc(p.bn.meta)}"></div>
+              <div><label>Meta (EN)</label><input data-p="${i}" data-l="en" data-f="meta" value="${esc(p.en.meta)}"></div>
+              <div><label>Desc (BN)</label><input data-p="${i}" data-l="bn" data-f="desc" value="${esc(p.bn.desc)}"></div>
+              <div><label>Desc (EN)</label><input data-p="${i}" data-l="en" data-f="desc" value="${esc(p.en.desc)}"></div>
+            </div>
+          </div>`).join("") + `<button type="button" class="ed-btn" onclick="addProduct()">+ Add Product</button>`;
+      } else if (activeTab === "process") {
+        body.innerHTML = `
+          <div class="ed-item">
+            <label>Steps (BN — format: Title | Description per line)</label>
+            <textarea id="edStepsBn" style="min-height:140px;">${esc(draft.steps_bn.map(x => x.join(" | ")).join("\n"))}</textarea>
+          </div>
+          <div class="ed-item">
+            <label>Steps (EN — format: Title | Description per line)</label>
+            <textarea id="edStepsEn" style="min-height:140px;">${esc(draft.steps_en.map(x => x.join(" | ")).join("\n"))}</textarea>
+          </div>`;
+      } else if (activeTab === "general") {
+        body.innerHTML = `
+          <div class="ed-grid">
+            <div><label>WhatsApp (with 88)</label><input id="edWa" value="${esc(draft.whatsapp)}"></div>
+            <div><label>Email</label><input id="edEmail" value="${esc(draft.email)}"></div>
+          </div>
+          <div class="ed-item" style="margin-top:12px;">
+            <label>Notice (BN)</label><textarea id="edNoteBn">${esc(draft.note_bn)}</textarea>
+            <label style="margin-top:8px;">Notice (EN)</label><textarea id="edNoteEn">${esc(draft.note_en)}</textarea>
+          </div>`;
+      } else if (activeTab === "json") {
+        body.innerHTML = `<label>JSON Config (Copy / Paste to backup or restore)</label><textarea id="edJson" style="min-height:280px;font-family:monospace;">${esc(JSON.stringify(draft, null, 2))}</textarea>`;
+      }
+    }
+
+    function syncDraftFromDom() {
+      if (!draft) return;
+      if (activeTab === "services") {
+        document.querySelectorAll("[data-s]").forEach(el => {
+          const i = +el.dataset.s, l = el.dataset.l, f = el.dataset.f;
+          draft.services[i][l][f] = f === "items" ? el.value.split("\n").map(x => x.trim()).filter(Boolean) : el.value;
+        });
+      } else if (activeTab === "products") {
+        document.querySelectorAll("[data-p]").forEach(el => {
+          const i = +el.dataset.p, l = el.dataset.l, f = el.dataset.f;
+          draft.products[i][l][f] = el.value;
+        });
+      } else if (activeTab === "process") {
+        const parseSteps = id => (document.getElementById(id)?.value || "").split("\n").map(line => {
+          const [h, ...rest] = line.split("|");
+          return [(h || "").trim(), rest.join("|").trim()];
+        }).filter(([h, d]) => h || d);
+        draft.steps_bn = parseSteps("edStepsBn");
+        draft.steps_en = parseSteps("edStepsEn");
+      } else if (activeTab === "general") {
+        draft.whatsapp = document.getElementById("edWa").value.trim();
+        draft.email = document.getElementById("edEmail").value.trim();
+        draft.note_bn = document.getElementById("edNoteBn").value;
+        draft.note_en = document.getElementById("edNoteEn").value;
+      } else if (activeTab === "json") {
+        try { draft = Object.assign(structuredClone(DEFAULT_CONFIG), JSON.parse(document.getElementById("edJson").value)); } catch (_) {}
+      }
+    }
+
+    function addService() {
+      syncDraftFromDom();
+      draft.services.push({ bn: { title: "নতুন সার্ভিস", fee: "Scope-based", desc: "বিস্তারিত লিখুন।", items: ["পয়েন্ট ১"] }, en: { title: "New Service", fee: "Scope-based", desc: "Add details.", items: ["Point 1"] } });
+      drawEditorBody();
+    }
+    function removeService(i) { syncDraftFromDom(); draft.services.splice(i, 1); drawEditorBody(); }
+    function addProduct() {
+      syncDraftFromDom();
+      draft.products.push({ id: "item-" + Date.now(), bn: { name: "নতুন প্রোডাক্ট", meta: "PDF", price: "৳ [দাম লিখুন]", desc: "বিবরণ লিখুন।" }, en: { name: "New Product", meta: "PDF", price: "BDT [Set Price]", desc: "Add description." } });
+      drawEditorBody();
+    }
+    function removeProduct(i) { syncDraftFromDom(); draft.products.splice(i, 1); drawEditorBody(); }
+
+    function applyEdits() {
+      syncDraftFromDom();
+      CONFIG = structuredClone(draft);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(CONFIG));
+      render();
+      alert("Applied to page & saved in browser.");
+    }
+
+    function resetDefaults() {
+      if (!confirm("Reset all edits to default?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      CONFIG = structuredClone(DEFAULT_CONFIG);
+      draft = structuredClone(CONFIG);
+      render();
+      drawEditorBody();
+    }
+
+    function buildStandaloneHtml() {
+      syncDraftFromDom();
+      const cfg = structuredClone(draft);
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector("#edBackdrop")?.remove();
+      const script = clone.querySelector("script:last-of-type");
+      const serialized = JSON.stringify(cfg, null, 2).replace(/<\/script>/gi, "<\\/script>");
+      const src = script.textContent.replace(
+        /const DEFAULT_CONFIG =[\s\S]*?function loadConfig\(\)/,
+        `const DEFAULT_CONFIG = ${serialized};\n    function loadConfig()`
+      );
+      script.textContent = src;
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
+
+    function downloadHtml() {
+      const html = buildStandaloneHtml();
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function copyHtml() {
+      const html = buildStandaloneHtml();
+      try { await navigator.clipboard.writeText(html); alert("Updated index.html copied!"); }
+      catch (_) { alert("Copy blocked by browser; use Download index.html."); }
+    }
+
     render();
   </script>
 </body>
