@@ -330,8 +330,8 @@
   </div>
 
   <script>
-    const EDIT_PIN = ""; // চাইলে পিন সেট করুন, যেমন "1234"
-    const STORAGE_KEY = "vatax_site_config_v1";
+    const EDIT_PIN = "35085";
+    const STORAGE_KEY = "vatax_site_config_v3";
 
     const DEFAULT_CONFIG = {
       whatsapp: "8801580571353",
@@ -339,8 +339,8 @@
       proprietor: "Rizvi Ahmed CA(CC), ITP",
       hours_bn: "Office Hours: Sat–Thu, 10:00 AM – 6:00 PM (Closed on Fridays & public holidays)",
       hours_en: "Office Hours: Sat–Thu, 10:00 AM – 6:00 PM (Closed on Fridays & public holidays)",
-      note_bn: "<strong>গুরুত্বপূর্ণ নোট:</strong> কোনো ডকুমেন্ট পাঠাতে হলে ইমেইল ব্যবহার করুন; সাধারণ পরামর্শ বা অর্ডারের জন্য WhatsApp/ইমেইলে যোগাযোগ করুন।",
-      note_en: "<strong>Important Notice:</strong> Please use email to send any documents; for general inquiries or orders, contact via WhatsApp or email.",
+      note_bn: "<strong>গুরুত্বপূর্ণ নোট:</strong> সাধারণ পরামর্শ বা ডিজিটাল প্রোডাক্টের অর্ডারের জন্য WhatsApp বা ইমেইলে যোগাযোগ করুন।<br />ডকুমেন্ট প্রদানের জন্য শুধুমাত্র ইমেইল ব্যবহার করুন।",
+      note_en: "<strong>Important Notice:</strong> For general inquiries or digital product orders, contact via WhatsApp or email.<br />Please use only email to send documents.",
       services: [
         {
           bn: { title: "Monthly VAT & VDS Compliance", fee: "Starting Fee: Scope-based / Monthly Retainer", desc: "মাসিক ভ্যাট ও ভিডিএস কমপ্লায়েন্সের ধারাবাহিক পরামর্শ ও প্রস্তুতি।", items: ["Compliance advisory & rule guidance", "BIN/TIN handling notes (Nill where applicable)", "Filing readiness checklist & calendar reminder"] },
@@ -374,13 +374,13 @@
       ],
       steps_bn: [
         ["১. স্কোপ ও ফি নিশ্চিতকরণ", "WhatsApp বা ইমেইলে কাজের ধরন জানালে প্রাক্কলিত ফি ও সময় জানানো হয়।"],
-        ["২. ডকুমেন্ট ও পরামর্শ", "কোনো ডকুমেন্ট পাঠাতে হলে ইমেইল ব্যবহার করুন; প্রযোজ্য নিয়ম ও বুককিপিং কাঠামো নির্ধারণ করা হয়।"],
+        ["২. ডকুমেন্ট ও পরামর্শ", "সাধারণ পরামর্শের পর ডকুমেন্ট প্রদানের জন্য শুধুমাত্র ইমেইল ব্যবহার করুন।"],
         ["৩. খসড়া ও সমন্বয়", "নির্ধারিত নির্দেশনা অনুযায়ী সামারি ও নোট প্রস্তুত করা হয়।"],
         ["৪. ডেলিভারি ও ফলো-আপ", "অনুমোদনের পর চূড়ান্ত আউটপুট ও পরবর্তী করণীয় জানানো হয়।"]
       ],
       steps_en: [
         ["1. Scope & Fee Confirmation", "Estimated fee and timeline are shared once work scope is reviewed."],
-        ["2. Documents & Advisory", "Use email to send documents; applicable rules and bookkeeping structure are set."],
+        ["2. Documents & Advisory", "After initial inquiry, use only email to send documents."],
         ["3. Draft & Alignment", "Summaries and notes are prepared per agreed guidelines."],
         ["4. Delivery & Follow-up", "Final output and upcoming reminders are shared after approval."]
       ]
@@ -417,7 +417,7 @@
           note: CONFIG.note_bn,
           hours: CONFIG.hours_bn,
           bot_sub: "Services • Bookkeeping • Products", chip_srv: "সার্ভিস ও ফি", chip_prd: "ইবুক ও ফর্ম", chip_cnt: "যোগাযোগ", send: "পাঠান",
-          bot_hello: "আসসালামু আলাইকুম! vaTax-এ স্বাগতম। কোনো ডকুমেন্ট পাঠাতে হলে ইমেইল ব্যবহার করুন; সাধারণ পরামর্শ বা অর্ডারের জন্য WhatsApp/ইমেইলে যোগাযোগ করুন।"
+          bot_hello: "আসসালামু আলাইকুম! vaTax-এ স্বাগতম। সাধারণ পরামর্শ বা অর্ডারের জন্য WhatsApp বা ইমেইলে যোগাযোগ করুন।\nডকুমেন্ট প্রদানের জন্য শুধুমাত্র ইমেইল ব্যবহার করুন।"
         },
         en: {
           nav_services: "Services & Fees", nav_products: "Digital Products", nav_process: "Processing", nav_contact: "Contact",
@@ -433,7 +433,7 @@
           note: CONFIG.note_en,
           hours: CONFIG.hours_en,
           bot_sub: "Services • Bookkeeping • Products", chip_srv: "Services & Fees", chip_prd: "Ebooks & Forms", chip_cnt: "Contact", send: "Send",
-          bot_hello: "Welcome to vaTax! Please use email to send documents; for general inquiries or orders, contact via WhatsApp or email."
+          bot_hello: "Welcome to vaTax! For general inquiries or orders, contact via WhatsApp or email.\nPlease use only email to send documents."
         }
       };
     }
@@ -446,9 +446,7 @@
         if (t[k]) el.innerHTML = t[k];
       });
       document.getElementById("heroWaBtn").href = `https://wa.me/${CONFIG.whatsapp}?text=Hello%20vaTax%2C%20I%20need%20consultancy.`;
-      document.getElementById("ftWa").href = `https://wa.me/${CONFIG.whatsapp}`;
-      document.getElementById("ftWa").textContent = CONFIG.whatsapp.replace(/^88/, "");
-      document.getElementById("ftEmail").href = `mailto:${CONFIG.email}`;
+      document.getElementById("ftWa").href = `https://wa.me/${CONFIG.whatsapp}`; document.getElementById("ftWa").textContent = CONFIG.whatsapp.replace(/^88/, ""); document.getElementById("ftEmail").href = `mailto:${CONFIG.email}`;
       document.getElementById("ftEmail").textContent = CONFIG.email;
 
       document.getElementById("serviceGrid").innerHTML = CONFIG.services.map(s => {
@@ -487,7 +485,7 @@
     function vxQuick(key) {
       if (key === "services") vxAdd(lang === "bn" ? "VAT/VDS, TDS, Bookkeeping, BIN/TIN, Notice Support ও Payroll TDS — নির্ধারিত স্কোপ অনুযায়ী ফি নির্ধারিত হয়।" : "VAT/VDS, TDS, Bookkeeping, BIN/TIN, Notice Support & Payroll TDS — scope-based fees.", "bot");
       if (key === "products") vxAdd(lang === "bn" ? "Digital Products সেকশন থেকে ইবুক বা ফর্ম প্যাকের Order via WhatsApp বাটনে চাপুন।" : "Use Order via WhatsApp in Digital Products to request ebooks or forms.", "bot");
-      if (key === "contact") vxAdd(`Email (documents): ${CONFIG.email}\nWhatsApp (text): ${CONFIG.whatsapp.replace(/^88/, "")}`, "bot");
+      if (key === "contact") vxAdd(`WhatsApp (text/order): ${CONFIG.whatsapp.replace(/^88/, "")}\nEmail (documents only): ${CONFIG.email}`, "bot");
     }
     function vxSend(e) {
       e.preventDefault();
@@ -535,150 +533,4 @@
               <button type="button" class="ed-btn danger" onclick="removeService(${i})">Remove</button>
             </div>
             <div class="ed-grid">
-              <div><label>Title (BN)</label><input data-s="${i}" data-l="bn" data-f="title" value="${esc(s.bn.title)}"></div>
-              <div><label>Title (EN)</label><input data-s="${i}" data-l="en" data-f="title" value="${esc(s.en.title)}"></div>
-              <div><label>Fee (BN)</label><input data-s="${i}" data-l="bn" data-f="fee" value="${esc(s.bn.fee)}"></div>
-              <div><label>Fee (EN)</label><input data-s="${i}" data-l="en" data-f="fee" value="${esc(s.en.fee)}"></div>
-              <div><label>Desc (BN)</label><input data-s="${i}" data-l="bn" data-f="desc" value="${esc(s.bn.desc)}"></div>
-              <div><label>Desc (EN)</label><input data-s="${i}" data-l="en" data-f="desc" value="${esc(s.en.desc)}"></div>
-              <div><label>Bullets (BN, one per line)</label><textarea data-s="${i}" data-l="bn" data-f="items">${esc(s.bn.items.join("\n"))}</textarea></div>
-              <div><label>Bullets (EN, one per line)</label><textarea data-s="${i}" data-l="en" data-f="items">${esc(s.en.items.join("\n"))}</textarea></div>
-            </div>
-          </div>`).join("") + `<button type="button" class="ed-btn" onclick="addService()">+ Add Service</button>`;
-      } else if (activeTab === "products") {
-        body.innerHTML = draft.products.map((p, i) => `
-          <div class="ed-item">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <strong>Product #${i + 1}</strong>
-              <button type="button" class="ed-btn danger" onclick="removeProduct(${i})">Remove</button>
-            </div>
-            <div class="ed-grid">
-              <div><label>Name (BN)</label><input data-p="${i}" data-l="bn" data-f="name" value="${esc(p.bn.name)}"></div>
-              <div><label>Name (EN)</label><input data-p="${i}" data-l="en" data-f="name" value="${esc(p.en.name)}"></div>
-              <div><label>Price (BN)</label><input data-p="${i}" data-l="bn" data-f="price" value="${esc(p.bn.price)}"></div>
-              <div><label>Price (EN)</label><input data-p="${i}" data-l="en" data-f="price" value="${esc(p.en.price)}"></div>
-              <div><label>Meta (BN)</label><input data-p="${i}" data-l="bn" data-f="meta" value="${esc(p.bn.meta)}"></div>
-              <div><label>Meta (EN)</label><input data-p="${i}" data-l="en" data-f="meta" value="${esc(p.en.meta)}"></div>
-              <div><label>Desc (BN)</label><input data-p="${i}" data-l="bn" data-f="desc" value="${esc(p.bn.desc)}"></div>
-              <div><label>Desc (EN)</label><input data-p="${i}" data-l="en" data-f="desc" value="${esc(p.en.desc)}"></div>
-            </div>
-          </div>`).join("") + `<button type="button" class="ed-btn" onclick="addProduct()">+ Add Product</button>`;
-      } else if (activeTab === "process") {
-        body.innerHTML = `
-          <div class="ed-item">
-            <label>Steps (BN — format: Title | Description per line)</label>
-            <textarea id="edStepsBn" style="min-height:140px;">${esc(draft.steps_bn.map(x => x.join(" | ")).join("\n"))}</textarea>
-          </div>
-          <div class="ed-item">
-            <label>Steps (EN — format: Title | Description per line)</label>
-            <textarea id="edStepsEn" style="min-height:140px;">${esc(draft.steps_en.map(x => x.join(" | ")).join("\n"))}</textarea>
-          </div>`;
-      } else if (activeTab === "general") {
-        body.innerHTML = `
-          <div class="ed-grid">
-            <div><label>WhatsApp (with 88)</label><input id="edWa" value="${esc(draft.whatsapp)}"></div>
-            <div><label>Email</label><input id="edEmail" value="${esc(draft.email)}"></div>
-          </div>
-          <div class="ed-item" style="margin-top:12px;">
-            <label>Notice (BN)</label><textarea id="edNoteBn">${esc(draft.note_bn)}</textarea>
-            <label style="margin-top:8px;">Notice (EN)</label><textarea id="edNoteEn">${esc(draft.note_en)}</textarea>
-          </div>`;
-      } else if (activeTab === "json") {
-        body.innerHTML = `<label>JSON Config (Copy / Paste to backup or restore)</label><textarea id="edJson" style="min-height:280px;font-family:monospace;">${esc(JSON.stringify(draft, null, 2))}</textarea>`;
-      }
-    }
-
-    function syncDraftFromDom() {
-      if (!draft) return;
-      if (activeTab === "services") {
-        document.querySelectorAll("[data-s]").forEach(el => {
-          const i = +el.dataset.s, l = el.dataset.l, f = el.dataset.f;
-          draft.services[i][l][f] = f === "items" ? el.value.split("\n").map(x => x.trim()).filter(Boolean) : el.value;
-        });
-      } else if (activeTab === "products") {
-        document.querySelectorAll("[data-p]").forEach(el => {
-          const i = +el.dataset.p, l = el.dataset.l, f = el.dataset.f;
-          draft.products[i][l][f] = el.value;
-        });
-      } else if (activeTab === "process") {
-        const parseSteps = id => (document.getElementById(id)?.value || "").split("\n").map(line => {
-          const [h, ...rest] = line.split("|");
-          return [(h || "").trim(), rest.join("|").trim()];
-        }).filter(([h, d]) => h || d);
-        draft.steps_bn = parseSteps("edStepsBn");
-        draft.steps_en = parseSteps("edStepsEn");
-      } else if (activeTab === "general") {
-        draft.whatsapp = document.getElementById("edWa").value.trim();
-        draft.email = document.getElementById("edEmail").value.trim();
-        draft.note_bn = document.getElementById("edNoteBn").value;
-        draft.note_en = document.getElementById("edNoteEn").value;
-      } else if (activeTab === "json") {
-        try { draft = Object.assign(structuredClone(DEFAULT_CONFIG), JSON.parse(document.getElementById("edJson").value)); } catch (_) {}
-      }
-    }
-
-    function addService() {
-      syncDraftFromDom();
-      draft.services.push({ bn: { title: "নতুন সার্ভিস", fee: "Scope-based", desc: "বিস্তারিত লিখুন।", items: ["পয়েন্ট ১"] }, en: { title: "New Service", fee: "Scope-based", desc: "Add details.", items: ["Point 1"] } });
-      drawEditorBody();
-    }
-    function removeService(i) { syncDraftFromDom(); draft.services.splice(i, 1); drawEditorBody(); }
-    function addProduct() {
-      syncDraftFromDom();
-      draft.products.push({ id: "item-" + Date.now(), bn: { name: "নতুন প্রোডাক্ট", meta: "PDF", price: "৳ [দাম লিখুন]", desc: "বিবরণ লিখুন।" }, en: { name: "New Product", meta: "PDF", price: "BDT [Set Price]", desc: "Add description." } });
-      drawEditorBody();
-    }
-    function removeProduct(i) { syncDraftFromDom(); draft.products.splice(i, 1); drawEditorBody(); }
-
-    function applyEdits() {
-      syncDraftFromDom();
-      CONFIG = structuredClone(draft);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(CONFIG));
-      render();
-      alert("Applied to page & saved in browser.");
-    }
-
-    function resetDefaults() {
-      if (!confirm("Reset all edits to default?")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      CONFIG = structuredClone(DEFAULT_CONFIG);
-      draft = structuredClone(CONFIG);
-      render();
-      drawEditorBody();
-    }
-
-    function buildStandaloneHtml() {
-      syncDraftFromDom();
-      const cfg = structuredClone(draft);
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelector("#edBackdrop")?.remove();
-      const script = clone.querySelector("script:last-of-type");
-      const serialized = JSON.stringify(cfg, null, 2).replace(/<\/script>/gi, "<\\/script>");
-      const src = script.textContent.replace(
-        /const DEFAULT_CONFIG =[\s\S]*?function loadConfig\(\)/,
-        `const DEFAULT_CONFIG = ${serialized};\n    function loadConfig()`
-      );
-      script.textContent = src;
-      return "<!DOCTYPE html>\n" + clone.outerHTML;
-    }
-
-    function downloadHtml() {
-      const html = buildStandaloneHtml();
-      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "index.html";
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
-
-    async function copyHtml() {
-      const html = buildStandaloneHtml();
-      try { await navigator.clipboard.writeText(html); alert("Updated index.html copied!"); }
-      catch (_) { alert("Copy blocked by browser; use Download index.html."); }
-    }
-
-    render();
-  </script>
-</body>
-</html>
+              <div><label>Title (BN)</label><input data-s="${i}" data-l="bn" data-f="title" value="${esc(s.
