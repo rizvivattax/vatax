@@ -171,6 +171,29 @@
     .vx-form input { flex: 1; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 13px; }
     .vx-form button { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
 
+    /* PIN Modal */
+    .pin-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 2500;
+      background: rgba(15, 23, 42, 0.78); align-items: center; justify-content: center; padding: 18px;
+    }
+    .pin-backdrop.open { display: flex; }
+    .pin-box {
+      width: 100%; max-width: 360px; background: #fff; border-radius: 14px;
+      border: 1px solid var(--border); overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .pin-hdr {
+      background: var(--navy); color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pin-body { padding: 18px; }
+    .pin-body label { display: block; font-size: 13px; font-weight: 700; color: var(--slate); margin-bottom: 6px; }
+    .pin-body input {
+      width: 100%; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 8px;
+      font-size: 16px; letter-spacing: 3px; text-align: center;
+    }
+    .pin-err { color: #B91C1C; font-size: 12.5px; font-weight: 600; margin-top: 8px; min-height: 18px; }
+    .pin-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+
     /* Full Editor Module Modal */
     .ed-backdrop {
       display: none; position: fixed; inset: 0; z-index: 2000;
@@ -279,7 +302,7 @@
       WhatsApp (Text preferred): <a id="ftWa" href="https://wa.me/8801580571353" target="_blank" rel="noopener noreferrer">01580571353</a> &nbsp;|&nbsp;
       Email: <a id="ftEmail" href="mailto:rizvi.vattax@gmail.com">rizvi.vattax@gmail.com</a><br />
       <span data-i18n="hours">Office Hours: Sat–Thu, 10:00 AM – 6:00 PM (Closed on Fridays & public holidays)</span>
-      <button type="button" class="edit-trigger" onclick="openEditor()">Edit Module</button>
+      <button type="button" class="edit-trigger" onclick="requestEditorAccess()">Edit Module</button>
     </div>
   </footer>
 
@@ -301,12 +324,34 @@
     </form>
   </div>
 
+  <!-- PIN Lock Modal -->
+  <div class="pin-backdrop" id="pinBackdrop" role="dialog" aria-modal="true" aria-label="PIN Verification">
+    <div class="pin-box">
+      <div class="pin-hdr">
+        <strong>Edit Module PIN</strong>
+        <button type="button" class="vx-close" onclick="closePinModal()">×</button>
+      </div>
+      <form class="pin-body" onsubmit="verifyPin(event)">
+        <label for="pinInput">Enter PIN to unlock editor</label>
+        <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" required />
+        <div class="pin-err" id="pinErr"></div>
+        <div class="pin-actions">
+          <button type="button" class="ed-btn" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="ed-btn primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Full Edit Module -->
   <div class="ed-backdrop" id="edBackdrop" role="dialog" aria-modal="true" aria-label="vaTax Edit Module">
     <div class="ed-modal">
       <div class="ed-top">
         <div><strong>vaTax Full Edit Module</strong> <span style="font-size:12px;color:#99F6E4;">(Apply & Download index.html for GitHub)</span></div>
-        <button type="button" class="vx-close" onclick="closeEditor()">×</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="ed-btn" onclick="lockEditor()">Lock</button>
+          <button type="button" class="vx-close" onclick="closeEditor()">×</button>
+        </div>
       </div>
       <div class="ed-tabs">
         <button type="button" class="ed-tab active" data-tab="services" onclick="switchTab('services')">Services</button>
@@ -331,7 +376,8 @@
 
   <script>
     const EDIT_PIN = "35085";
-    const STORAGE_KEY = "vatax_site_config_v3";
+    const STORAGE_KEY = "vatax_site_config_v4";
+    let isUnlocked = false;
 
     const DEFAULT_CONFIG = {
       whatsapp: "8801580571353",
@@ -446,7 +492,9 @@
         if (t[k]) el.innerHTML = t[k];
       });
       document.getElementById("heroWaBtn").href = `https://wa.me/${CONFIG.whatsapp}?text=Hello%20vaTax%2C%20I%20need%20consultancy.`;
-      document.getElementById("ftWa").href = `https://wa.me/${CONFIG.whatsapp}`; document.getElementById("ftWa").textContent = CONFIG.whatsapp.replace(/^88/, ""); document.getElementById("ftEmail").href = `mailto:${CONFIG.email}`;
+      document.getElementById("ftWa").href = `https://wa.me/${CONFIG.whatsapp}`;
+      document.getElementById("ftWa").textContent = CONFIG.whatsapp.replace(/^88/, "");
+      document.getElementById("ftEmail").href = `mailto:${CONFIG.email}`;
       document.getElementById("ftEmail").textContent = CONFIG.email;
 
       document.getElementById("serviceGrid").innerHTML = CONFIG.services.map(s => {
@@ -499,12 +547,35 @@
       return vxQuick("contact");
     }
 
-    /* Editor Module */
-    function openEditor() {
-      if (EDIT_PIN) {
-        const pin = prompt("Edit PIN:");
-        if (pin !== EDIT_PIN) return alert("PIN mismatch.");
+    /* PIN & Editor Module */
+    function requestEditorAccess() {
+      if (!EDIT_PIN || isUnlocked) return openEditor();
+      document.getElementById("pinErr").textContent = "";
+      const inp = document.getElementById("pinInput");
+      inp.value = "";
+      document.getElementById("pinBackdrop").classList.add("open");
+      setTimeout(() => inp.focus(), 40);
+    }
+    function closePinModal() {
+      document.getElementById("pinBackdrop").classList.remove("open");
+      document.getElementById("pinErr").textContent = "";
+    }
+    function verifyPin(e) {
+      e.preventDefault();
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered !== EDIT_PIN) {
+        document.getElementById("pinErr").textContent = "Wrong PIN. Try again.";
+        return;
       }
+      isUnlocked = true;
+      closePinModal();
+      openEditor();
+    }
+    function lockEditor() {
+      isUnlocked = false;
+      closeEditor();
+    }
+    function openEditor() {
       draft = structuredClone(CONFIG);
       activeTab = "services";
       document.getElementById("edBackdrop").classList.add("open");
@@ -533,4 +604,151 @@
               <button type="button" class="ed-btn danger" onclick="removeService(${i})">Remove</button>
             </div>
             <div class="ed-grid">
-              <div><label>Title (BN)</label><input data-s="${i}" data-l="bn" data-f="title" value="${esc(s.
+              <div><label>Title (BN)</label><input data-s="${i}" data-l="bn" data-f="title" value="${esc(s.bn.title)}"></div>
+              <div><label>Title (EN)</label><input data-s="${i}" data-l="en" data-f="title" value="${esc(s.en.title)}"></div>
+              <div><label>Fee (BN)</label><input data-s="${i}" data-l="bn" data-f="fee" value="${esc(s.bn.fee)}"></div>
+              <div><label>Fee (EN)</label><input data-s="${i}" data-l="en" data-f="fee" value="${esc(s.en.fee)}"></div>
+              <div><label>Desc (BN)</label><input data-s="${i}" data-l="bn" data-f="desc" value="${esc(s.bn.desc)}"></div>
+              <div><label>Desc (EN)</label><input data-s="${i}" data-l="en" data-f="desc" value="${esc(s.en.desc)}"></div>
+              <div><label>Bullets (BN, one per line)</label><textarea data-s="${i}" data-l="bn" data-f="items">${esc(s.bn.items.join("\n"))}</textarea></div>
+              <div><label>Bullets (EN, one per line)</label><textarea data-s="${i}" data-l="en" data-f="items">${esc(s.en.items.join("\n"))}</textarea></div>
+            </div>
+          </div>`).join("") + `<button type="button" class="ed-btn" onclick="addService()">+ Add Service</button>`;
+      } else if (activeTab === "products") {
+        body.innerHTML = draft.products.map((p, i) => `
+          <div class="ed-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>Product #${i + 1}</strong>
+              <button type="button" class="ed-btn danger" onclick="removeProduct(${i})">Remove</button>
+            </div>
+            <div class="ed-grid">
+              <div><label>Name (BN)</label><input data-p="${i}" data-l="bn" data-f="name" value="${esc(p.bn.name)}"></div>
+              <div><label>Name (EN)</label><input data-p="${i}" data-l="en" data-f="name" value="${esc(p.en.name)}"></div>
+              <div><label>Price (BN)</label><input data-p="${i}" data-l="bn" data-f="price" value="${esc(p.bn.price)}"></div>
+              <div><label>Price (EN)</label><input data-p="${i}" data-l="en" data-f="price" value="${esc(p.en.price)}"></div>
+              <div><label>Meta (BN)</label><input data-p="${i}" data-l="bn" data-f="meta" value="${esc(p.bn.meta)}"></div>
+              <div><label>Meta (EN)</label><input data-p="${i}" data-l="en" data-f="meta" value="${esc(p.en.meta)}"></div>
+              <div><label>Desc (BN)</label><input data-p="${i}" data-l="bn" data-f="desc" value="${esc(p.bn.desc)}"></div>
+              <div><label>Desc (EN)</label><input data-p="${i}" data-l="en" data-f="desc" value="${esc(p.en.desc)}"></div>
+            </div>
+          </div>`).join("") + `<button type="button" class="ed-btn" onclick="addProduct()">+ Add Product</button>`;
+      } else if (activeTab === "process") {
+        body.innerHTML = `
+          <div class="ed-item">
+            <label>Steps (BN — format: Title | Description per line)</label>
+            <textarea id="edStepsBn" style="min-height:140px;">${esc(draft.steps_bn.map(x => x.join(" | ")).join("\n"))}</textarea>
+          </div>
+          <div class="ed-item">
+            <label>Steps (EN — format: Title | Description per line)</label>
+            <textarea id="edStepsEn" style="min-height:140px;">${esc(draft.steps_en.map(x => x.join(" | ")).join("\n"))}</textarea>
+          </div>`;
+      } else if (activeTab === "general") {
+        body.innerHTML = `
+          <div class="ed-grid">
+            <div><label>WhatsApp (with 88)</label><input id="edWa" value="${esc(draft.whatsapp)}"></div>
+            <div><label>Email</label><input id="edEmail" value="${esc(draft.email)}"></div>
+          </div>
+          <div class="ed-item" style="margin-top:12px;">
+            <label>Notice (BN)</label><textarea id="edNoteBn">${esc(draft.note_bn)}</textarea>
+            <label style="margin-top:8px;">Notice (EN)</label><textarea id="edNoteEn">${esc(draft.note_en)}</textarea>
+          </div>`;
+      } else if (activeTab === "json") {
+        body.innerHTML = `<label>JSON Config (Copy / Paste to backup or restore)</label><textarea id="edJson" style="min-height:280px;font-family:monospace;">${esc(JSON.stringify(draft, null, 2))}</textarea>`;
+      }
+    }
+
+    function syncDraftFromDom() {
+      if (!draft) return;
+      if (activeTab === "services") {
+        document.querySelectorAll("[data-s]").forEach(el => {
+          const i = +el.dataset.s, l = el.dataset.l, f = el.dataset.f;
+          draft.services[i][l][f] = f === "items" ? el.value.split("\n").map(x => x.trim()).filter(Boolean) : el.value;
+        });
+      } else if (activeTab === "products") {
+        document.querySelectorAll("[data-p]").forEach(el => {
+          const i = +el.dataset.p, l = el.dataset.l, f = el.dataset.f;
+          draft.products[i][l][f] = el.value;
+        });
+      } else if (activeTab === "process") {
+        const parseSteps = id => (document.getElementById(id)?.value || "").split("\n").map(line => {
+          const [h, ...rest] = line.split("|");
+          return [(h || "").trim(), rest.join("|").trim()];
+        }).filter(([h, d]) => h || d);
+        draft.steps_bn = parseSteps("edStepsBn");
+        draft.steps_en = parseSteps("edStepsEn");
+      } else if (activeTab === "general") {
+        draft.whatsapp = document.getElementById("edWa").value.trim();
+        draft.email = document.getElementById("edEmail").value.trim();
+        draft.note_bn = document.getElementById("edNoteBn").value;
+        draft.note_en = document.getElementById("edNoteEn").value;
+      } else if (activeTab === "json") {
+        try { draft = Object.assign(structuredClone(DEFAULT_CONFIG), JSON.parse(document.getElementById("edJson").value)); } catch (_) {}
+      }
+    }
+
+    function addService() {
+      syncDraftFromDom();
+      draft.services.push({ bn: { title: "নতুন সার্ভিস", fee: "Scope-based", desc: "বিস্তারিত লিখুন।", items: ["পয়েন্ট ১"] }, en: { title: "New Service", fee: "Scope-based", desc: "Add details.", items: ["Point 1"] } });
+      drawEditorBody();
+    }
+    function removeService(i) { syncDraftFromDom(); draft.services.splice(i, 1); drawEditorBody(); }
+    function addProduct() {
+      syncDraftFromDom();
+      draft.products.push({ id: "item-" + Date.now(), bn: { name: "নতুন প্রোডাক্ট", meta: "PDF", price: "৳ [দাম লিখুন]", desc: "বিবরণ লিখুন।" }, en: { name: "New Product", meta: "PDF", price: "BDT [Set Price]", desc: "Add description." } });
+      drawEditorBody();
+    }
+    function removeProduct(i) { syncDraftFromDom(); draft.products.splice(i, 1); drawEditorBody(); }
+
+    function applyEdits() {
+      syncDraftFromDom();
+      CONFIG = structuredClone(draft);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(CONFIG));
+      render();
+      alert("Applied to page & saved in browser.");
+    }
+
+    function resetDefaults() {
+      if (!confirm("Reset all edits to default?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      CONFIG = structuredClone(DEFAULT_CONFIG);
+      draft = structuredClone(CONFIG);
+      render();
+      drawEditorBody();
+    }
+
+    function buildStandaloneHtml() {
+      syncDraftFromDom();
+      const cfg = structuredClone(draft);
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector("#edBackdrop")?.remove();
+      clone.querySelector("#pinBackdrop")?.remove();
+      const script = clone.querySelector("script:last-of-type");
+      const serialized = JSON.stringify(cfg, null, 2).replace(/<\/script>/gi, "<\\/script>");
+      const src = script.textContent.replace(
+        /const DEFAULT_CONFIG =[\s\S]*?function loadConfig\(\)/,
+        `const DEFAULT_CONFIG = ${serialized};\n    function loadConfig()`
+      );
+      script.textContent = src;
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
+
+    function downloadHtml() {
+      const html = buildStandaloneHtml();
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function copyHtml() {
+      const html = buildStandaloneHtml();
+      try { await navigator.clipboard.writeText(html); alert("Updated index.html copied!"); }
+      catch (_) { alert("Copy blocked by browser; use Download index.html."); }
+    }
+
+    render();
+  </script>
+</body>
+</html>
