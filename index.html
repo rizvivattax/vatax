@@ -9,12 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0f294a;
+      --navy: #07192f;
+      --navy-2: #0d2b4e;
       --blue: #1d63b8;
       --teal: #0f766e;
+      --gold: #eab308;
       --green: #16a34a;
       --ink: #0f172a;
-      --muted: #475569;
+      --muted: #cbd5e1;
       --line: #cbd5e1;
       --soft: #f1f5f9;
       --bg: #ffffff;
@@ -50,7 +52,7 @@
     }
     .brand-mini img { width: 100%; height: 100%; object-fit: contain; }
     .brand-name { font-weight: 800; font-size: 18px; line-height: 1.05; }
-    .brand-sub { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 10px; color: #475569; font-weight: 700; letter-spacing: 0.4px; }
 
     .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
     .nav-links a {
@@ -74,17 +76,43 @@
     }
     .btn-green { background: var(--green); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-outline-light { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.35); }
     .btn-outline { background: #fff; color: var(--ink); border-color: var(--line); }
 
+    /* Dark corporate hero matching reference */
     .hero {
       position: relative;
+      overflow: hidden;
       background:
-        linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(241,246,252,0.92) 55%, rgba(219,234,254,0.75) 100%),
-        repeating-linear-gradient(90deg, rgba(15,41,74,0.04) 0 1px, transparent 1px 72px),
-        linear-gradient(180deg, #e4eef8 0%, #f8fafc 100%);
-      border-bottom: 1px solid #e2e8f0;
-      padding: 36px 24px 46px;
+        radial-gradient(circle at 82% 25%, rgba(14, 165, 233, 0.28), transparent 45%),
+        linear-gradient(105deg, rgba(6, 20, 38, 0.96) 0%, rgba(10, 38, 70, 0.90) 54%, rgba(7, 29, 56, 0.72) 100%),
+        var(--hero-bg-img, none),
+        linear-gradient(135deg, #061426 0%, #0b2d56 58%, #07476d 100%);
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 34px 24px 46px;
     }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.35;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; right: -40px; bottom: -20px; width: 54%; height: 88%;
+      pointer-events: none; opacity: 0.22;
+      background:
+        linear-gradient(165deg, rgba(125, 211, 252, 0.38), rgba(7, 29, 56, 0.05)) 62% 18% / 26% 82% no-repeat,
+        linear-gradient(165deg, rgba(56, 189, 248, 0.30), rgba(7, 29, 56, 0.05)) 86% 36% / 18% 64% no-repeat;
+      clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
+    }
+    .hero > * { position: relative; z-index: 1; }
+
     .hero-inner {
       max-width: var(--max); margin: 0 auto;
       display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 34px; align-items: center;
@@ -93,32 +121,34 @@
     .hero-banner-box {
       max-width: var(--max);
       margin: 0 auto 22px;
-      background: linear-gradient(120deg, var(--navy) 0%, var(--blue) 60%, var(--teal) 100%);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
       color: #fff;
-      border-radius: 18px;
-      padding: 20px 24px;
+      border-radius: 16px;
+      padding: 18px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
-      box-shadow: 0 14px 32px rgba(15, 41, 74, 0.14);
+      box-shadow: 0 14px 32px rgba(2, 10, 22, 0.35);
     }
     .hero-banner-copy { min-width: 0; flex: 1 1 320px; }
-    .hero-banner-box h2 { font-size: clamp(18px, 2.2vw, 25px); font-weight: 800; line-height: 1.25; }
-    .hero-banner-box p { font-size: 13.5px; color: #e2e8f0; margin-top: 4px; }
+    .hero-banner-box h2 { font-size: clamp(18px, 2.2vw, 24px); font-weight: 800; line-height: 1.25; }
+    .hero-banner-box p { font-size: 13.5px; color: #dbeafe; margin-top: 4px; }
 
     .pill-tag {
       display: inline-flex; align-items: center; gap: 7px;
-      font-size: 12.5px; font-weight: 700; color: var(--blue);
-      background: #eff6ff; border: 1px solid #bfdbfe;
+      font-size: 12px; font-weight: 700; color: #fde047;
+      background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(253, 224, 71, 0.4);
       padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
     }
     .hero h1 {
       font-size: clamp(38px, 5vw, 56px); font-weight: 800;
-      color: var(--navy); line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 6px;
+      color: #ffffff; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 6px;
     }
-    .hero-role { font-size: 17px; font-weight: 700; color: var(--blue); margin-bottom: 6px; }
+    .hero-role { font-size: 17px; font-weight: 700; color: #7dd3fc; margin-bottom: 6px; }
 
     .slogan-highlight {
       display: inline-flex;
@@ -127,39 +157,38 @@
       margin: 4px 0 14px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(15, 118, 110, 0.13), rgba(29, 99, 184, 0.13));
-      border: 1px solid rgba(29, 99, 184, 0.28);
-      border-left: 4px solid var(--teal);
-      color: var(--navy);
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-left: 4px solid var(--gold);
+      color: #ffffff;
       font-size: 14px;
       font-weight: 800;
       letter-spacing: 0.2px;
-      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.06);
     }
 
-    .hero-desc { font-size: 14.5px; color: var(--muted); max-width: 600px; margin-bottom: 18px; }
+    .hero-desc { font-size: 14.5px; color: #e2e8f0; max-width: 600px; margin-bottom: 18px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
 
     .hero-stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px 20px;
+      gap: 12px 16px;
       align-items: center;
-      padding-top: 4px;
+      padding-top: 2px;
     }
     .stat-item {
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
       padding: 8px 13px;
       line-height: 1.25;
     }
-    .stat-num { font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.15; }
-    .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .stat-num { font-size: 19px; font-weight: 800; color: #ffffff; line-height: 1.15; }
+    .stat-lbl { font-size: 11.5px; color: #cbd5e1; font-weight: 600; margin-top: 2px; }
 
     .brand-card {
       background: #ffffff; border: 1px solid #e2e8f0; border-radius: 22px;
-      padding: 24px; box-shadow: 0 20px 50px rgba(15, 41, 74, 0.12); text-align: center;
+      padding: 24px; box-shadow: 0 22px 50px rgba(2, 10, 22, 0.38); text-align: center;
     }
     .brand-card-logo {
       width: 112px; height: 112px; margin: 0 auto 12px; border-radius: 20px;
@@ -183,13 +212,13 @@
       font-style: normal;
     }
     .mini-dl { text-align: left; border-top: 1px solid #e2e8f0; padding-top: 10px; display: grid; gap: 7px; }
-    .mini-dl-row { display: flex; justify-content: space-between; font-size: 13px; }
+    .mini-dl-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink); }
     .mini-dl-row span:last-child { font-weight: 800; color: var(--blue); }
 
     .wrap { max-width: var(--max); margin: 0 auto; padding: 42px 24px 54px; }
     .sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .sec-head h2 { font-size: 26px; font-weight: 800; color: var(--navy); }
-    .sec-head p { font-size: 13.5px; color: var(--muted); }
+    .sec-head p { font-size: 13.5px; color: #475569; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .card {
@@ -198,7 +227,7 @@
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .card h3 { font-size: 16.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
-    .card ul { margin-left: 18px; font-size: 13.5px; color: var(--muted); }
+    .card ul { margin-left: 18px; font-size: 13.5px; color: #475569; }
     .price { font-size: 24px; font-weight: 800; color: var(--blue); margin: 12px 0; }
 
     .calc-box {
@@ -215,14 +244,14 @@
     .fields input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 14px; }
     .calc-res { background: var(--navy); color: #fff; border-radius: 14px; padding: 22px; display: grid; gap: 12px; }
     .calc-row { display: flex; justify-content: space-between; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 14px; }
-    .calc-row:last-child { border-bottom: none; padding-bottom: 0; font-size: 18px; font-weight: 800; color: #93c5fd; }
+    .calc-row:last-child { border-bottom: none; padding-bottom: 0; font-size: 18px; font-weight: 800; color: #fde047; }
 
     .faq-item { border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: #fff; }
     .faq-q {
       width: 100%; background: var(--soft); border: none; padding: 14px 18px;
       display: flex; justify-content: space-between; font-weight: 700; color: var(--navy); cursor: pointer; text-align: left;
     }
-    .faq-a { display: none; padding: 14px 18px; font-size: 14px; color: var(--muted); border-top: 1px solid #e2e8f0; }
+    .faq-a { display: none; padding: 14px 18px; font-size: 14px; color: #475569; border-top: 1px solid #e2e8f0; }
     .faq-item.open .faq-a { display: block; }
 
     footer { background: var(--navy); color: #cbd5e1; padding: 36px 24px; font-size: 13.5px; }
@@ -290,7 +319,7 @@
         <h2 id="bannerTitle">vaTax — TAX, VAT & COMPLIANCE ADVISORY</h2>
         <p id="bannerSub">Compliance Reduces Your Business Cost</p>
       </div>
-      <a id="waBanner" class="btn btn-green" target="_blank" data-bn="WhatsApp পরামর্শ" data-en="WhatsApp Consultation"></a>
+      <a id="waBanner" class="btn btn-gold" target="_blank" data-bn="WhatsApp পরামর্শ" data-en="WhatsApp Consultation"></a>
     </div>
 
     <div class="hero-inner">
@@ -302,13 +331,13 @@
         <p class="hero-desc" data-bn="আমরা একটি নির্ভরযোগ্য পেশাদার প্রতিষ্ঠান; ব্যক্তিগত ও কর্পোরেট ট্যাক্সেশন, কর্পোরেট ভ্যাট, কৌশলগত ট্যাক্স পরিকল্পনা, বুককিপিং ও অ্যাকাউন্টিং, কর্পোরেট সেক্রেটারিয়াল ও RJSC বিষয়াবলি এবং বিজনেস অ্যাডভাইজরি সেবায় পূর্ণাঙ্গ ও কমপ্লায়েন্ট সমাধান দিচ্ছি।"
            data-en="We are a trusted professional firm delivering comprehensive, fully compliant solutions across Individual & Corporate Taxation, Corporate VAT, Strategic Tax Planning, Bookkeeping & Accounting, Corporate Secretarial & RJSC Affairs, and Business Advisory Services."></p>
         <div class="hero-actions">
-          <a id="waHero" class="btn btn-blue" target="_blank" data-bn="অ্যাপয়েন্টমেন্ট বুক করুন →" data-en="Book an Appointment →"></a>
-          <a href="#contact" class="btn btn-outline" data-bn="যোগাযোগ করুন" data-en="Contact Us"></a>
+          <a id="waHero" class="btn btn-gold" target="_blank" data-bn="অ্যাপয়েন্টমেন্ট বুক করুন →" data-en="Book an Appointment →"></a>
+          <a href="#contact" class="btn btn-outline-light" data-bn="যোগাযোগ করুন" data-en="Contact Us"></a>
         </div>
         <div class="hero-stats">
           <div class="stat-item"><div class="stat-num" id="kpiClients">50+</div><div class="stat-lbl" data-bn="ক্লায়েন্ট / ফাইলিং" data-en="Clients Served"></div></div>
           <div class="stat-item"><div class="stat-num" id="kpiEst">01 June 2025</div><div class="stat-lbl" data-bn="প্রতিষ্ঠাকাল" data-en="Established"></div></div>
-          <div class="stat-item"><div class="stat-num" id="syncStatus" style="font-size:13px;color:var(--blue);">Syncing...</div><div class="stat-lbl" data-bn="লাইভ ডেটা" data-en="Live Sync"></div></div>
+          <div class="stat-item"><div class="stat-num" id="syncStatus" style="font-size:13px;color:#7dd3fc;">Syncing...</div><div class="stat-lbl" data-bn="লাইভ ডেটা" data-en="Live Sync"></div></div>
         </div>
       </div>
 
@@ -397,6 +426,12 @@
     const APPS_SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbwwBi3RbggxpZp9g2nc00QtJmVMjQwNdKfqsfB1TQfKnUjBB0fiWlIQwWn5qyhD6fC0/exec';
     const LOCK_BRAND_ASSETS = true;
     const DRIVE_LOGO_URL = 'https://drive.google.com/thumbnail?id=1IHg0B8KqvVHySXgi5bwz54FsePVKRgUH&sz=w1000';
+    // Optional: set a direct high-res building photo URL below to layer behind the dark navy gradient
+    const HERO_BG_IMAGE = '';
+
+    if (HERO_BG_IMAGE) {
+      document.querySelector('.hero').style.setProperty('--hero-bg-img', `url("${HERO_BG_IMAGE}")`);
+    }
 
     const FALLBACK = {
       settings: {
@@ -489,7 +524,7 @@
 
       document.getElementById('productsGrid').innerHTML = (DATA.products || []).map(p => {
         const msg = encodeURIComponent(`Order: ${p.Title} (${p.Price_BDT} BDT)`);
-        return `<div class="card"><div><h3>${p.Title}</h3><p style="font-size:13.5px;color:var(--muted);">${LANG === 'bn' ? p.Desc_BN : p.Desc_EN}</p><div class="price">৳ ${p.Price_BDT}</div></div><a class="btn btn-green" target="_blank" href="https://wa.me/${waRaw}?text=${msg}">${LANG === 'bn' ? 'WhatsApp-এ অর্ডার' : 'Order on WhatsApp'}</a></div>`;
+        return `<div class="card"><div><h3>${p.Title}</h3><p style="font-size:13.5px;color:#475569;">${LANG === 'bn' ? p.Desc_BN : p.Desc_EN}</p><div class="price">৳ ${p.Price_BDT}</div></div><a class="btn btn-green" target="_blank" href="https://wa.me/${waRaw}?text=${msg}">${LANG === 'bn' ? 'WhatsApp-এ অর্ডার' : 'Order on WhatsApp'}</a></div>`;
       }).join('');
 
       document.getElementById('faqList').innerHTML = (DATA.faqs || []).map(f => (
