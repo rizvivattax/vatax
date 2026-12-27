@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>vaTax | Tax, VAT & Compliance Advisory</title>
-  <link rel="icon" href="logo.png" />
+  <link rel="icon" href="https://drive.google.com/thumbnail?id=1IHg0B8KqvVHySXgi5bwz54FsePVKRgUH&sz=w1000" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -137,7 +137,7 @@
       box-shadow: 0 6px 18px rgba(15, 41, 74, 0.06);
     }
 
-    .hero-desc { font-size: 15px; color: var(--muted); max-width: 560px; margin-bottom: 24px; }
+    .hero-desc { font-size: 15px; color: var(--muted); max-width: 600px; margin-bottom: 24px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
 
     .hero-stats { display: flex; flex-wrap: wrap; gap: 34px; align-items: center; }
@@ -262,8 +262,8 @@
       </nav>
       <div class="nav-cta">
         <div class="lang">
-          <button id="btn-bn" class="active" onclick="setLang('bn')">BN</button>
-          <button id="btn-en" onclick="setLang('en')">EN</button>
+          <button id="btn-bn" onclick="setLang('bn')">BN</button>
+          <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
         </div>
         <a id="callTop" class="btn btn-green"></a>
         <a id="waTop" class="btn btn-blue" target="_blank" data-bn="অ্যাপয়েন্টমেন্ট" data-en="Book Appointment"></a>
@@ -275,7 +275,7 @@
     <div class="hero-banner-box">
       <div class="hero-banner-copy">
         <h2 id="bannerTitle">vaTax — TAX, VAT & COMPLIANCE ADVISORY</h2>
-        <p id="bannerSub">Compliance Reduces Your Business Cost • Daulatpur, Khulna</p>
+        <p id="bannerSub">Compliance Reduces Your Business Cost</p>
       </div>
       <a id="waBanner" class="btn btn-green" target="_blank" data-bn="WhatsApp পরামর্শ" data-en="WhatsApp Consultation"></a>
     </div>
@@ -286,8 +286,8 @@
         <h1 id="heroBrand">vaTax</h1>
         <div class="hero-role" id="ownerHeading">Led by Rizvi Ahmed CA(CC), ITP</div>
         <div class="slogan-highlight" id="heroSlogan">“Compliance Reduces Your Business Cost”</div>
-                <p class="hero-desc" data-bn="নির্ভরযোগ্য Tax, VAT ও Bookkeeping পরামর্শ প্রতিষ্ঠান। নির্ভুল রিটার্ন দাখিল, VDS/TDS সমন্বয় ও কমপ্লায়েন্সে আমরা আপনার পাশে আছি।"
-           data-en="A trusted professional firm providing reliable Income Tax, VAT (Mushak 9.1), VDS/TDS, and Bookkeeping services."></p>
+        <p class="hero-desc" data-bn="আমরা একটি নির্ভরযোগ্য পেশাদার প্রতিষ্ঠান; ব্যক্তিগত ও কর্পোরেট ট্যাক্সেশন, কর্পোরেট ভ্যাট, কৌশলগত ট্যাক্স পরিকল্পনা, বুককিপিং ও অ্যাকাউন্টিং, কর্পোরেট সেক্রেটারিয়াল ও RJSC বিষয়াবলি এবং বিজনেস অ্যাডভাইজরি সেবায় পূর্ণাঙ্গ ও কমপ্লায়েন্ট সমাধান দিচ্ছি।"
+           data-en="We are a trusted professional firm delivering comprehensive, fully compliant solutions across Individual & Corporate Taxation, Corporate VAT, Strategic Tax Planning, Bookkeeping & Accounting, Corporate Secretarial & RJSC Affairs, and Business Advisory Services."></p>
         <div class="hero-actions">
           <a id="waHero" class="btn btn-blue" target="_blank" data-bn="অ্যাপয়েন্টমেন্ট বুক করুন →" data-en="Book an Appointment →"></a>
           <a href="#contact" class="btn btn-outline" data-bn="যোগাযোগ করুন" data-en="Contact Us"></a>
@@ -382,6 +382,8 @@
 
   <script>
     const APPS_SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbwwBi3RbggxpZp9g2nc00QtJmVMjQwNdKfqsfB1TQfKnUjBB0fiWlIQwWn5qyhD6fC0/exec';
+    const LOCK_BRAND_ASSETS = true;
+    const DRIVE_LOGO_URL = 'https://drive.google.com/thumbnail?id=1IHg0B8KqvVHySXgi5bwz54FsePVKRgUH&sz=w1000';
 
     const FALLBACK = {
       settings: {
@@ -392,7 +394,7 @@
         address: '01No., Islambag Zame Moszid Road, Daulatpur, Khulna-9202.',
         email: 'rizvi.vattax@gmail.com', phone: '8801580571353', whatsapp: '8801580571353',
         facebook: 'https://www.facebook.com/share/1A7RjktZPL/',
-        logoImageUrl: 'https://drive.google.com/thumbnail?id=1IHg0B8KqvVHySXgi5bwz54FsePVKRgUH&sz=w1000',
+        logoImageUrl: DRIVE_LOGO_URL,
         disclaimerBN: 'এই ওয়েবসাইটে সরাসরি কোনো নথি আদান-প্রদান করা হয় না। প্রয়োজনীয় কাগজপত্র অনুমোদিত email-এ শেয়ার করুন।',
         disclaimerEN: 'No documents are exchanged directly on this website. Please share required papers only via the approved email.',
         annualTaxDate: '11-30',
@@ -403,7 +405,7 @@
       faqs: []
     };
 
-    let DATA = FALLBACK, LANG = 'bn';
+    let DATA = FALLBACK, LANG = 'en';
 
     function normalizePhone(v) {
       return String(v || '8801580571353').replace(/\D/g, '');
@@ -418,13 +420,15 @@
 
     function setLang(lang) {
       LANG = lang;
+      document.documentElement.lang = lang;
       document.getElementById('btn-bn').classList.toggle('active', lang === 'bn');
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
       render();
     }
 
     function safeImg(url, alt, fallbackText) {
-      return `<img src="${url}" alt="${alt}" onerror="this.outerHTML='<span>${fallbackText}</span>';" />`;
+      const bust = url.includes('?') ? `${url}&v=${Date.now()}` : `${url}?v=${Date.now()}`;
+      return `<img src="${bust}" alt="${alt}" onerror="this.outerHTML='<span>${fallbackText}</span>';" />`;
     }
 
     function render() {
@@ -446,9 +450,9 @@
       document.getElementById('kpiClients').textContent = s.clientsCount || '50+';
       document.getElementById('kpiEst').textContent = formatEstablished(s.established);
       document.getElementById('bannerTitle').textContent = `${brandName} — ${s.tagline || 'TAX, VAT & COMPLIANCE ADVISORY'}`;
-      document.getElementById('bannerSub').textContent = `${sloganText} • Daulatpur, Khulna`;
+      document.getElementById('bannerSub').textContent = sloganText;
 
-      const logoSrc = s.logoImageUrl || 'logo.png';
+      const logoSrc = s.logoImageUrl || DRIVE_LOGO_URL;
       document.getElementById('navLogo').innerHTML = safeImg(logoSrc, brandName, brandName);
       document.getElementById('cardLogo').innerHTML = safeImg(logoSrc, brandName, brandName);
 
@@ -542,9 +546,12 @@
         document.getElementById('syncStatus').textContent = 'Default';
         return;
       }
-      DATA = Object.assign({}, FALLBACK, data, {
-        settings: Object.assign({}, FALLBACK.settings, data.settings)
-      });
+      const mergedSettings = Object.assign({}, FALLBACK.settings, data.settings);
+      if (LOCK_BRAND_ASSETS) {
+        mergedSettings.logoImageUrl = FALLBACK.settings.logoImageUrl;
+        mergedSettings.slogan = FALLBACK.settings.slogan;
+      }
+      DATA = Object.assign({}, FALLBACK, data, { settings: mergedSettings });
       const s = DATA.settings;
       if (s.defaultBill !== undefined) document.getElementById('billAmount').value = s.defaultBill;
       if (s.defaultVdsRate !== undefined) document.getElementById('vdsRate').value = s.defaultVdsRate;
@@ -565,8 +572,8 @@
         .withFailureHandler(() => { document.getElementById('syncStatus').textContent = 'Default'; })
         .getSiteData();
     } else if (APPS_SCRIPT_EXEC_URL.includes('/exec')) {
-      const jsonUrl = `${APPS_SCRIPT_EXEC_URL}${APPS_SCRIPT_EXEC_URL.includes('?') ? '&' : '?'}format=json`;
-      fetch(jsonUrl)
+      const jsonUrl = `${APPS_SCRIPT_EXEC_URL}${APPS_SCRIPT_EXEC_URL.includes('?') ? '&' : '?'}format=json&_=${Date.now()}`;
+      fetch(jsonUrl, { cache: 'no-store' })
         .then(res => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json();
