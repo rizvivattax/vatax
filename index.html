@@ -42,11 +42,13 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
     .brand-mini {
-      width: 42px; height: 42px; border-radius: 10px;
-      background: var(--navy); color: #fff; font-weight: 800; font-size: 12px;
-      display: grid; place-items: center; overflow: hidden;
+      width: 44px; height: 44px; border-radius: 10px;
+      background: #ffffff; border: 1px solid #cbd5e1;
+      color: var(--navy); font-weight: 800; font-size: 12px;
+      display: grid; place-items: center; overflow: hidden; padding: 3px;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.08);
     }
-    .brand-mini img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-mini img { width: 100%; height: 100%; object-fit: contain; }
     .brand-name { font-weight: 800; font-size: 18px; line-height: 1.05; }
     .brand-sub { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 0.4px; }
 
@@ -109,13 +111,31 @@
       display: inline-flex; align-items: center; gap: 7px;
       font-size: 12.5px; font-weight: 700; color: var(--blue);
       background: #eff6ff; border: 1px solid #bfdbfe;
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(32px, 4.3vw, 50px); font-weight: 800;
-      color: var(--navy); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 10px;
+      font-size: clamp(38px, 5vw, 58px); font-weight: 800;
+      color: var(--navy); line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 8px;
     }
-    .hero-role { font-size: 18px; font-weight: 700; color: var(--blue); margin-bottom: 12px; }
+    .hero-role { font-size: 17px; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+
+    .slogan-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 16px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(15, 118, 110, 0.13), rgba(29, 99, 184, 0.13));
+      border: 1px solid rgba(29, 99, 184, 0.28);
+      border-left: 4px solid var(--teal);
+      color: var(--navy);
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.06);
+    }
+
     .hero-desc { font-size: 15px; color: var(--muted); max-width: 560px; margin-bottom: 24px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
 
@@ -128,14 +148,26 @@
       padding: 28px; box-shadow: 0 20px 50px rgba(15, 41, 74, 0.12); text-align: center;
     }
     .brand-card-logo {
-      width: 112px; height: 112px; margin: 0 auto 14px; border-radius: 20px;
-      background: linear-gradient(135deg, var(--navy), var(--blue));
-      color: #fff; font-weight: 800; font-size: 24px;
-      display: grid; place-items: center; overflow: hidden;
+      width: 124px; height: 124px; margin: 0 auto 14px; border-radius: 22px;
+      background: #ffffff; border: 1.5px solid #cbd5e1;
+      color: var(--navy); font-weight: 800; font-size: 24px;
+      display: grid; place-items: center; overflow: hidden; padding: 10px;
+      box-shadow: 0 8px 24px rgba(15, 41, 74, 0.08);
     }
-    .brand-card-logo img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-card h2 { font-size: 22px; font-weight: 800; color: var(--navy); }
-    .brand-card .slogan { font-size: 13.5px; color: var(--muted); font-style: italic; margin: 6px 0 18px; }
+    .brand-card-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-card h2 { font-size: 24px; font-weight: 800; color: var(--navy); }
+    .brand-card .slogan-badge {
+      display: inline-block;
+      margin: 8px 0 18px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 800;
+      font-style: normal;
+    }
     .mini-dl { text-align: left; border-top: 1px solid #e2e8f0; padding-top: 12px; display: grid; gap: 8px; }
     .mini-dl-row { display: flex; justify-content: space-between; font-size: 13px; }
     .mini-dl-row span:last-child { font-weight: 800; color: var(--blue); }
@@ -241,17 +273,18 @@
   <section class="hero" id="top">
     <div class="hero-banner-box">
       <div>
-        <h2 id="bannerTitle">vaTax — Tax, VAT & Compliance Advisory</h2>
-        <p id="bannerSub">Compliance reduces your business cost • Daulatpur, Khulna</p>
+        <h2 id="bannerTitle">vaTax — TAX, VAT & COMPLIANCE ADVISORY</h2>
+        <p id="bannerSub">Compliance Reduces Your Business Cost • Daulatpur, Khulna</p>
       </div>
       <a id="waBanner" class="btn btn-green" target="_blank" data-bn="WhatsApp পরামর্শ" data-en="WhatsApp Consultation"></a>
     </div>
 
     <div class="hero-inner">
       <div>
-        <div class="pill-tag" id="badgeText">✔ Verified ITP / VAT Consultant • Since 2025</div>
-        <h1 id="ownerHeading">Rizvi Ahmed CA(CC), ITP</h1>
-        <div class="hero-role" id="sloganText">Tax, VAT & Compliance Advisory in Khulna, Bangladesh</div>
+        <div class="pill-tag" id="badgeText">✔ Verified ITP</div>
+        <h1 id="heroBrand">vaTax</h1>
+        <div class="hero-role" id="ownerHeading">Led by Rizvi Ahmed CA(CC), ITP</div>
+        <div class="slogan-highlight" id="heroSlogan">“Compliance Reduces Your Business Cost”</div>
         <p class="hero-desc" data-bn="দৌলতপুর, খুলনা ভিত্তিক নির্ভরযোগ্য Tax, VAT ও Bookkeeping পরামর্শ প্রতিষ্ঠান। নির্ভুল রিটার্ন দাখিল, VDS/TDS সমন্বয় ও কমপ্লায়েন্সে আমরা আপনার পাশে আছি।"
            data-en="A trusted professional firm based in Daulatpur, Khulna, providing reliable Income Tax, VAT (Mushak 6.3/9.1), VDS/TDS, and Bookkeeping services."></p>
         <div class="hero-actions">
@@ -268,7 +301,7 @@
       <div class="brand-card">
         <div class="brand-card-logo" id="cardLogo">vaTax</div>
         <h2 id="cardTitle">vaTax ADVISORY</h2>
-        <div class="slogan">“Compliance reduces your business cost”</div>
+        <div class="slogan-badge" id="cardSlogan">“Compliance Reduces Your Business Cost”</div>
         <div class="mini-dl">
           <div class="mini-dl-row"><span data-bn="মাসিক ভ্যাট (Mushak 9.1)" data-en="Monthly VAT"></span><span id="cd-vat">--</span></div>
           <div class="mini-dl-row"><span data-bn="ত্রৈমাসিক VDS/TDS" data-en="Quarterly VDS/TDS"></span><span id="cd-qtr">--</span></div>
@@ -361,6 +394,7 @@
         logoImageUrl: 'https://rizvivattax.github.io/vaTax-website/logo.png',
         disclaimerBN: 'এই ওয়েবসাইটে সরাসরি কোনো নথি আদান-প্রদান করা হয় না। প্রয়োজনীয় কাগজপত্র অনুমোদিত email-এ শেয়ার করুন।',
         disclaimerEN: 'No documents are exchanged directly on this website. Please share required papers only via the approved email.',
+        annualTaxDate: '11-30',
         defaultBill: 10000, defaultVdsRate: 15, defaultTdsRate: 5, defaultVatMode: 'including'
       },
       services: [],
@@ -397,19 +431,25 @@
       const phoneRaw = normalizePhone(s.phone);
       const waRaw = normalizePhone(s.whatsapp || s.phone);
       const fb = s.facebook || 'https://www.facebook.com/share/1A7RjktZPL/';
+      const brandName = s.brandName || 'vaTax';
+      const sloganText = s.slogan || 'Compliance Reduces Your Business Cost';
 
-      document.getElementById('brandName').textContent = s.brandName || 'vaTax';
+      document.getElementById('brandName').textContent = brandName;
+      document.getElementById('heroBrand').textContent = brandName;
+      document.getElementById('cardTitle').textContent = `${brandName} ADVISORY`;
       document.getElementById('brandTag').textContent = s.tagline || 'TAX, VAT & COMPLIANCE ADVISORY';
       document.getElementById('badgeText').textContent = (LANG === 'bn' ? (s.badgeBN || '') : (s.badgeEN || '')).trim();
-      document.getElementById('ownerHeading').textContent = s.owner || 'Rizvi Ahmed CA(CC), ITP';
+      document.getElementById('ownerHeading').textContent = (LANG === 'bn' ? 'পরিচালনায়: ' : 'Led by ') + (s.owner || 'Rizvi Ahmed CA(CC), ITP');
+      document.getElementById('heroSlogan').textContent = `“${sloganText}”`;
+      document.getElementById('cardSlogan').textContent = `“${sloganText}”`;
       document.getElementById('kpiClients').textContent = s.clientsCount || '50+';
       document.getElementById('kpiEst').textContent = formatEstablished(s.established);
-      document.getElementById('bannerTitle').textContent = `${s.brandName || 'vaTax'} — ${s.tagline || 'TAX, VAT & COMPLIANCE ADVISORY'}`;
-      document.getElementById('bannerSub').textContent = `${s.slogan || 'Compliance Reduces Your Business Cost'} • Daulatpur, Khulna`;
+      document.getElementById('bannerTitle').textContent = `${brandName} — ${s.tagline || 'TAX, VAT & COMPLIANCE ADVISORY'}`;
+      document.getElementById('bannerSub').textContent = `${sloganText} • Daulatpur, Khulna`;
 
       const logoSrc = s.logoImageUrl || 'logo.png';
-      document.getElementById('navLogo').innerHTML = safeImg(logoSrc, 'vaTax', 'vaTax');
-      document.getElementById('cardLogo').innerHTML = safeImg(logoSrc, 'vaTax', 'vaTax');
+      document.getElementById('navLogo').innerHTML = safeImg(logoSrc, brandName, brandName);
+      document.getElementById('cardLogo').innerHTML = safeImg(logoSrc, brandName, brandName);
 
       const waUrl = `https://wa.me/${waRaw}?text=${encodeURIComponent('Hello vaTax, I would like to book a Tax/VAT appointment.')}`;
       document.getElementById('waTop').href = waUrl;
@@ -466,6 +506,8 @@
 
     function updateCountdowns() {
       const now = new Date(), suf = LANG === 'bn' ? ' দিন' : 'd';
+      const s = DATA.settings || {};
+
       let vat = new Date(now.getFullYear(), now.getMonth(), 15);
       if (now > vat) vat = new Date(now.getFullYear(), now.getMonth() + 1, 15);
       document.getElementById('cd-vat').textContent = Math.ceil((vat - now) / 86400000) + suf;
@@ -474,8 +516,13 @@
       let qtr = qm.map(m => new Date(now.getFullYear(), m, 25)).find(d => d > now) || new Date(now.getFullYear() + 1, 0, 25);
       document.getElementById('cd-qtr').textContent = Math.ceil((qtr - now) / 86400000) + suf;
 
-      let ann = new Date(now.getFullYear(), 10, 30);
-      if (now > ann) ann = new Date(now.getFullYear() + 1, 10, 30);
+      const rawAnn = String(s.annualTaxDate || '11-30').trim();
+      const [mm, dd] = rawAnn.split('-').map(Number);
+      const annMonth = (mm >= 1 && mm <= 12) ? mm - 1 : 10;
+      const annDay = (dd >= 1 && dd <= 31) ? dd : 30;
+
+      let ann = new Date(now.getFullYear(), annMonth, annDay);
+      if (now > ann) ann = new Date(now.getFullYear() + 1, annMonth, annDay);
       document.getElementById('cd-annual').textContent = Math.ceil((ann - now) / 86400000) + suf;
     }
 
