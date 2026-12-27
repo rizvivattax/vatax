@@ -68,9 +68,9 @@
     .lang button.active { background: var(--navy); color: #fff; }
 
     .btn {
-      display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px;
       border-radius: 8px; font-size: 13.5px; font-weight: 700; text-decoration: none;
-      border: 1.5px solid transparent; cursor: pointer;
+      border: 1.5px solid transparent; cursor: pointer; white-space: nowrap;
     }
     .btn-green { background: var(--green); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
@@ -96,7 +96,7 @@
       background: linear-gradient(120deg, var(--navy) 0%, var(--blue) 60%, var(--teal) 100%);
       color: #fff;
       border-radius: 18px;
-      padding: 24px 28px;
+      padding: 22px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -104,8 +104,9 @@
       flex-wrap: wrap;
       box-shadow: 0 14px 32px rgba(15, 41, 74, 0.14);
     }
-    .hero-banner-box h2 { font-size: clamp(20px, 2.5vw, 28px); font-weight: 800; line-height: 1.2; }
-    .hero-banner-box p { font-size: 14px; color: #e2e8f0; margin-top: 4px; }
+    .hero-banner-copy { min-width: 0; flex: 1 1 320px; }
+    .hero-banner-box h2 { font-size: clamp(18px, 2.2vw, 25px); font-weight: 800; line-height: 1.25; }
+    .hero-banner-box p { font-size: 13.5px; color: #e2e8f0; margin-top: 4px; }
 
     .pill-tag {
       display: inline-flex; align-items: center; gap: 7px;
@@ -272,7 +273,7 @@
 
   <section class="hero" id="top">
     <div class="hero-banner-box">
-      <div>
+      <div class="hero-banner-copy">
         <h2 id="bannerTitle">vaTax — TAX, VAT & COMPLIANCE ADVISORY</h2>
         <p id="bannerSub">Compliance Reduces Your Business Cost • Daulatpur, Khulna</p>
       </div>
@@ -285,9 +286,10 @@
         <h1 id="heroBrand">vaTax</h1>
         <div class="hero-role" id="ownerHeading">Led by Rizvi Ahmed CA(CC), ITP</div>
         <div class="slogan-highlight" id="heroSlogan">“Compliance Reduces Your Business Cost”</div>
-                              <p class="hero-desc" data-bn="দৌলতপুর, খুলনা ভিত্তিক নির্ভরযোগ্য Tax, VAT ও Bookkeeping পরামর্শ প্রতিষ্ঠান। নির্ভুল রিটার্ন দাখিল, VDS/TDS সমন্বয় ও কমপ্লায়েন্সে আমরা আপনার পাশে আছি।" data-en="A trusted professional firm based in Daulatpur, Khulna, providing reliable Income Tax, VAT, VDS/TDS, and Bookkeeping services."></p>
-          
-        <a id="waHero" class="btn btn-blue" target="_blank" data-bn="অ্যাপয়েন্টমেন্ট বুক করুন →" data-en="Book an Appointment →"></a>
+        <p class="hero-desc" data-bn="দৌলতপুর, খুলনা ভিত্তিক নির্ভরযোগ্য Tax, VAT ও Bookkeeping পরামর্শ প্রতিষ্ঠান। নির্ভুল রিটার্ন দাখিল, VDS/TDS সমন্বয় ও কমপ্লায়েন্সে আমরা আপনার পাশে আছি।"
+           data-en="A trusted professional firm based in Daulatpur, Khulna, providing reliable Income Tax, VAT (Mushak 9.1), VDS/TDS, and Bookkeeping services."></p>
+        <div class="hero-actions">
+          <a id="waHero" class="btn btn-blue" target="_blank" data-bn="অ্যাপয়েন্টমেন্ট বুক করুন →" data-en="Book an Appointment →"></a>
           <a href="#contact" class="btn btn-outline" data-bn="যোগাযোগ করুন" data-en="Contact Us"></a>
         </div>
         <div class="hero-stats">
@@ -302,7 +304,7 @@
         <h2 id="cardTitle">vaTax ADVISORY</h2>
         <div class="slogan-badge" id="cardSlogan">“Compliance Reduces Your Business Cost”</div>
         <div class="mini-dl">
-          <div class="mini-dl-row"><span data-bn="মাসিক ভ্যাট (Mushak 9.1)" data-en="Monthly VAT"></span><span id="cd-vat">--</span></div>
+          <div class="mini-dl-row"><span data-bn="মাসিক ভ্যাট" data-en="Monthly VAT"></span><span id="cd-vat">--</span></div>
           <div class="mini-dl-row"><span data-bn="ত্রৈমাসিক VDS/TDS" data-en="Quarterly VDS/TDS"></span><span id="cd-qtr">--</span></div>
           <div class="mini-dl-row"><span data-bn="বার্ষিক আয়কর (৩০ Nov)" data-en="Annual Tax"></span><span id="cd-annual">--</span></div>
         </div>
