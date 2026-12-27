@@ -80,7 +80,6 @@
     .btn-outline-light { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.35); }
     .btn-outline { background: #fff; color: var(--ink); border-color: var(--line); }
 
-    /* Dark corporate hero matching reference */
     .hero {
       position: relative;
       overflow: hidden;
@@ -138,12 +137,27 @@
     .hero-banner-box h2 { font-size: clamp(18px, 2.2vw, 24px); font-weight: 800; line-height: 1.25; }
     .hero-banner-box p { font-size: 13.5px; color: #dbeafe; margin-top: 4px; }
 
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
     .pill-tag {
       display: inline-flex; align-items: center; gap: 7px;
       font-size: 12px; font-weight: 700; color: #fde047;
       background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(253, 224, 71, 0.4);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+      padding: 5px 12px; border-radius: 999px;
     }
+    .est-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(125, 211, 252, 0.32);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .est-pill strong { color: #ffffff; font-weight: 800; }
+
     .hero h1 {
       font-size: clamp(38px, 5vw, 56px); font-weight: 800;
       color: #ffffff; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 6px;
@@ -324,7 +338,10 @@
 
     <div class="hero-inner">
       <div>
-        <div class="pill-tag" id="badgeText">✔ Verified ITP</div>
+        <div class="hero-meta-row">
+          <div class="pill-tag" id="badgeText">✔ Verified ITP</div>
+          <div class="est-pill"><span data-bn="প্রতিষ্ঠাকাল" data-en="Established"></span>: <strong id="kpiEst">2025</strong></div>
+        </div>
         <h1 id="heroBrand">vaTax</h1>
         <div class="hero-role" id="ownerHeading">Led by Rizvi Ahmed CA(CC), ITP</div>
         <div class="slogan-highlight" id="heroSlogan">“Compliance Reduces Your Business Cost”</div>
@@ -336,7 +353,6 @@
         </div>
         <div class="hero-stats">
           <div class="stat-item"><div class="stat-num" id="kpiClients">50+</div><div class="stat-lbl" data-bn="ক্লায়েন্ট / ফাইলিং" data-en="Clients Served"></div></div>
-          <div class="stat-item"><div class="stat-num" id="kpiEst">01 June 2025</div><div class="stat-lbl" data-bn="প্রতিষ্ঠাকাল" data-en="Established"></div></div>
           <div class="stat-item"><div class="stat-num" id="syncStatus" style="font-size:13px;color:#7dd3fc;">Syncing...</div><div class="stat-lbl" data-bn="লাইভ ডেটা" data-en="Live Sync"></div></div>
         </div>
       </div>
@@ -426,7 +442,6 @@
     const APPS_SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbwwBi3RbggxpZp9g2nc00QtJmVMjQwNdKfqsfB1TQfKnUjBB0fiWlIQwWn5qyhD6fC0/exec';
     const LOCK_BRAND_ASSETS = true;
     const DRIVE_LOGO_URL = 'https://drive.google.com/thumbnail?id=1IHg0B8KqvVHySXgi5bwz54FsePVKRgUH&sz=w1000';
-    // Optional: set a direct high-res building photo URL below to layer behind the dark navy gradient
     const HERO_BG_IMAGE = '';
 
     if (HERO_BG_IMAGE) {
@@ -438,7 +453,7 @@
         brandName: 'vaTax', owner: 'Rizvi Ahmed CA(CC), ITP',
         badgeBN: '✔ Verified ITP', badgeEN: '✔ Verified ITP',
         tagline: 'TAX, VAT & COMPLIANCE ADVISORY', slogan: 'Compliance Reduces Your Business Cost',
-        established: '01 June 2025', clientsCount: '50+',
+        established: '2025', clientsCount: '50+',
         address: '01No., Islambag Zame Moszid Road, Daulatpur, Khulna-9202.',
         email: 'rizvi.vattax@gmail.com', phone: '8801580571353', whatsapp: '8801580571353',
         facebook: 'https://www.facebook.com/share/1A7RjktZPL/',
@@ -460,10 +475,10 @@
     }
 
     function formatEstablished(v) {
-      if (!v) return '01 June 2025';
-      const d = new Date(v);
-      if (isNaN(d.getTime())) return String(v);
-      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+      if (!v) return '2025';
+      const str = String(v).trim();
+      const yearMatch = str.match(/\b(19|20)\d{2}\b/);
+      return yearMatch ? yearMatch[0] : str;
     }
 
     function setLang(lang) {
