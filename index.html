@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <link rel="icon" href="logo.png" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>vaTax | Tax, VAT & Compliance Advisory</title>
+  <link rel="icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -183,6 +183,7 @@
     .foot-grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     footer h4 { color: #fff; margin-bottom: 8px; }
     footer a { color: #93c5fd; text-decoration: none; }
+    .foot-note { max-width: var(--max); margin: 22px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 12.5px; color: #94a3b8; }
 
     .chat-fab {
       position: fixed; right: 24px; bottom: 24px; z-index: 120;
@@ -325,4 +326,208 @@
 
   <footer id="contact">
     <div class="foot-grid">
-      <div><h4>vaTax
+      <div><h4>vaTax Advisory</h4><p id="footerAddress"></p></div>
+      <div><h4>Contact</h4><p>Phone/WhatsApp: <a id="footerPhone"></a></p><p>Email: <a id="footerEmail"></a></p></div>
+      <div><h4>Social</h4><p><a id="footerFb" target="_blank">Facebook Page</a></p></div>
+    </div>
+    <div class="foot-note" id="footerDisclaimer"></div>
+  </footer>
+
+  <button class="chat-fab" onclick="toggleChat()">💬</button>
+  <div class="chat-pop" id="chatPop">
+    <div class="chat-hd"><span>vaTax Desk</span><button style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;" onclick="toggleChat()">×</button></div>
+    <div class="chat-bd" id="chatBd">
+      <div class="msg">Hi! How can we help with Tax, VAT, or VDS/TDS?</div>
+      <div class="chips">
+        <button class="chip" onclick="botSay('vds')">VDS/TDS হিসাব</button>
+        <button class="chip" onclick="botSay('deadline')">ডেডলাইন</button>
+        <a class="chip" id="chatWa" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbwwBi3RbggxpZp9g2nc00QtJmVMjQwNdKfqsfB1TQfKnUjBB0fiWlIQwWn5qyhD6fC0/exec';
+
+    const FALLBACK = {
+      settings: {
+        brandName: 'vaTax', owner: 'Rizvi Ahmed CA(CC), ITP',
+        badgeBN: '✔ Verified ITP', badgeEN: '✔ Verified ITP',
+        tagline: 'TAX, VAT & COMPLIANCE ADVISORY', slogan: 'Compliance Reduces Your Business Cost',
+        established: '01 June 2025', clientsCount: '50+',
+        address: '01No., Islambag Zame Moszid Road, Daulatpur, Khulna-9202.',
+        email: 'rizvi.vattax@gmail.com', phone: '8801580571353', whatsapp: '8801580571353',
+        facebook: 'https://www.facebook.com/share/1A7RjktZPL/',
+        logoImageUrl: 'https://rizvivattax.github.io/vaTax-website/logo.png',
+        disclaimerBN: 'এই ওয়েবসাইটে সরাসরি কোনো নথি আদান-প্রদান করা হয় না। প্রয়োজনীয় কাগজপত্র অনুমোদিত email-এ শেয়ার করুন।',
+        disclaimerEN: 'No documents are exchanged directly on this website. Please share required papers only via the approved email.',
+        defaultBill: 10000, defaultVdsRate: 15, defaultTdsRate: 5, defaultVatMode: 'including'
+      },
+      services: [],
+      products: [],
+      faqs: []
+    };
+
+    let DATA = FALLBACK, LANG = 'bn';
+
+    function normalizePhone(v) {
+      return String(v || '8801580571353').replace(/\D/g, '');
+    }
+
+    function formatEstablished(v) {
+      if (!v) return '01 June 2025';
+      const d = new Date(v);
+      if (isNaN(d.getTime())) return String(v);
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+    }
+
+    function setLang(lang) {
+      LANG = lang;
+      document.getElementById('btn-bn').classList.toggle('active', lang === 'bn');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      render();
+    }
+
+    function safeImg(url, alt, fallbackText) {
+      return `<img src="${url}" alt="${alt}" onerror="this.outerHTML='<span>${fallbackText}</span>';" />`;
+    }
+
+    function render() {
+      const s = DATA.settings || {};
+      const phoneRaw = normalizePhone(s.phone);
+      const waRaw = normalizePhone(s.whatsapp || s.phone);
+      const fb = s.facebook || 'https://www.facebook.com/share/1A7RjktZPL/';
+
+      document.getElementById('brandName').textContent = s.brandName || 'vaTax';
+      document.getElementById('brandTag').textContent = s.tagline || 'TAX, VAT & COMPLIANCE ADVISORY';
+      document.getElementById('badgeText').textContent = (LANG === 'bn' ? (s.badgeBN || '') : (s.badgeEN || '')).trim();
+      document.getElementById('ownerHeading').textContent = s.owner || 'Rizvi Ahmed CA(CC), ITP';
+      document.getElementById('kpiClients').textContent = s.clientsCount || '50+';
+      document.getElementById('kpiEst').textContent = formatEstablished(s.established);
+      document.getElementById('bannerTitle').textContent = `${s.brandName || 'vaTax'} — ${s.tagline || 'TAX, VAT & COMPLIANCE ADVISORY'}`;
+      document.getElementById('bannerSub').textContent = `${s.slogan || 'Compliance Reduces Your Business Cost'} • Daulatpur, Khulna`;
+
+      const logoSrc = s.logoImageUrl || 'logo.png';
+      document.getElementById('navLogo').innerHTML = safeImg(logoSrc, 'vaTax', 'vaTax');
+      document.getElementById('cardLogo').innerHTML = safeImg(logoSrc, 'vaTax', 'vaTax');
+
+      const waUrl = `https://wa.me/${waRaw}?text=${encodeURIComponent('Hello vaTax, I would like to book a Tax/VAT appointment.')}`;
+      document.getElementById('waTop').href = waUrl;
+      document.getElementById('waHero').href = waUrl;
+      document.getElementById('waBanner').href = waUrl;
+      document.getElementById('chatWa').href = waUrl;
+      document.getElementById('callTop').href = `tel:+${phoneRaw}`;
+      document.getElementById('callTop').textContent = `📞 ${phoneRaw}`;
+
+      document.querySelectorAll('[data-bn]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${LANG}`);
+      });
+
+      document.getElementById('servicesGrid').innerHTML = (DATA.services || []).map(srv => {
+        const title = LANG === 'bn' ? srv.Title_BN : srv.Title_EN;
+        const list = String(LANG === 'bn' ? srv.Checklist_BN : srv.Checklist_EN || '').split(',').map(x => x.trim()).filter(Boolean);
+        return `<div class="card"><h3>${title}</h3><ul>${list.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
+      }).join('');
+
+      document.getElementById('productsGrid').innerHTML = (DATA.products || []).map(p => {
+        const msg = encodeURIComponent(`Order: ${p.Title} (${p.Price_BDT} BDT)`);
+        return `<div class="card"><div><h3>${p.Title}</h3><p style="font-size:13.5px;color:var(--muted);">${LANG === 'bn' ? p.Desc_BN : p.Desc_EN}</p><div class="price">৳ ${p.Price_BDT}</div></div><a class="btn btn-green" target="_blank" href="https://wa.me/${waRaw}?text=${msg}">${LANG === 'bn' ? 'WhatsApp-এ অর্ডার' : 'Order on WhatsApp'}</a></div>`;
+      }).join('');
+
+      document.getElementById('faqList').innerHTML = (DATA.faqs || []).map(f => (
+        `<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${LANG === 'bn' ? f.Q_BN : f.Q_EN}</span><span>+</span></button><div class="faq-a">${LANG === 'bn' ? f.A_BN : f.A_EN}</div></div>`
+      )).join('');
+
+      document.getElementById('footerAddress').textContent = s.address || '';
+      document.getElementById('footerPhone').textContent = phoneRaw;
+      document.getElementById('footerPhone').href = `tel:+${phoneRaw}`;
+      document.getElementById('footerEmail').textContent = s.email || '';
+      document.getElementById('footerEmail').href = `mailto:${s.email || ''}`;
+      document.getElementById('footerFb').href = fb;
+      document.getElementById('footerDisclaimer').textContent = (LANG === 'bn' ? s.disclaimerBN : s.disclaimerEN || '').trim();
+
+      calculateTax();
+      updateCountdowns();
+    }
+
+    function calculateTax() {
+      const amt = parseFloat(document.getElementById('billAmount').value) || 0;
+      const vdsR = parseFloat(document.getElementById('vdsRate').value) || 0;
+      const tdsR = parseFloat(document.getElementById('tdsRate').value) || 0;
+      const mode = document.querySelector('input[name="vatMode"]:checked').value;
+      const base = mode === 'including' ? amt / (1 + vdsR / 100) : amt;
+      const vds = mode === 'including' ? amt - base : base * (vdsR / 100);
+      const tds = base * (tdsR / 100);
+      document.getElementById('resBase').textContent = '৳ ' + base.toFixed(2);
+      document.getElementById('resVds').textContent = '৳ ' + vds.toFixed(2);
+      document.getElementById('resTds').textContent = '৳ ' + tds.toFixed(2);
+      document.getElementById('resNet').textContent = '৳ ' + (base - tds).toFixed(2);
+    }
+
+    function updateCountdowns() {
+      const now = new Date(), suf = LANG === 'bn' ? ' দিন' : 'd';
+      let vat = new Date(now.getFullYear(), now.getMonth(), 15);
+      if (now > vat) vat = new Date(now.getFullYear(), now.getMonth() + 1, 15);
+      document.getElementById('cd-vat').textContent = Math.ceil((vat - now) / 86400000) + suf;
+
+      const qm = [0, 3, 6, 9];
+      let qtr = qm.map(m => new Date(now.getFullYear(), m, 25)).find(d => d > now) || new Date(now.getFullYear() + 1, 0, 25);
+      document.getElementById('cd-qtr').textContent = Math.ceil((qtr - now) / 86400000) + suf;
+
+      let ann = new Date(now.getFullYear(), 10, 30);
+      if (now > ann) ann = new Date(now.getFullYear() + 1, 10, 30);
+      document.getElementById('cd-annual').textContent = Math.ceil((ann - now) / 86400000) + suf;
+    }
+
+    function toggleChat() { document.getElementById('chatPop').classList.toggle('open'); }
+    function botSay(k) {
+      const bd = document.getElementById('chatBd');
+      const txt = k === 'vds'
+        ? (LANG === 'bn' ? 'ট্যাক্স ক্যালকুলেটরে ভ্যাটসহ/ভ্যাটছাড়া হিসাব দেখুন।' : 'Check Tax Calculator for VAT modes.')
+        : (LANG === 'bn' ? 'মাসিক ভ্যাট রিটার্ন প্রতি মাসের ১৫ তারিখের মধ্যে।' : 'Monthly VAT return is due on the 15th.');
+      const d = document.createElement('div'); d.className = 'msg'; d.textContent = txt;
+      bd.appendChild(d); bd.scrollTop = bd.scrollHeight;
+    }
+
+    function applySiteData(data) {
+      if (!data || !data.settings || !Object.keys(data.settings).length) {
+        document.getElementById('syncStatus').textContent = 'Default';
+        return;
+      }
+      DATA = Object.assign({}, FALLBACK, data, {
+        settings: Object.assign({}, FALLBACK.settings, data.settings)
+      });
+      const s = DATA.settings;
+      if (s.defaultBill !== undefined) document.getElementById('billAmount').value = s.defaultBill;
+      if (s.defaultVdsRate !== undefined) document.getElementById('vdsRate').value = s.defaultVdsRate;
+      if (s.defaultTdsRate !== undefined) document.getElementById('tdsRate').value = s.defaultTdsRate;
+      if (s.defaultVatMode) {
+        const r = document.querySelector(`input[name="vatMode"][value="${s.defaultVatMode}"]`);
+        if (r) r.checked = true;
+      }
+      render();
+      document.getElementById('syncStatus').textContent = 'Synced ✓';
+    }
+
+    render();
+
+    if (window.google && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(applySiteData)
+        .withFailureHandler(() => { document.getElementById('syncStatus').textContent = 'Default'; })
+        .getSiteData();
+    } else if (APPS_SCRIPT_EXEC_URL.includes('/exec')) {
+      const jsonUrl = `${APPS_SCRIPT_EXEC_URL}${APPS_SCRIPT_EXEC_URL.includes('?') ? '&' : '?'}format=json`;
+      fetch(jsonUrl)
+        .then(res => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(applySiteData)
+        .catch(() => { document.getElementById('syncStatus').textContent = 'Default'; });
+    } else {
+      document.getElementById('syncStatus').textContent = 'Default';
+    }
+  </script>
+</body>
+</html>
