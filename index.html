@@ -665,8 +665,8 @@
         .withSuccessHandler(applySiteData)
         .withFailureHandler(() => { document.getElementById('syncStatus').textContent = 'Default'; })
         .getSiteData();
-    } else if (APPS_SCRIPT_EXEC_URL.includes('https://script.google.com/macros/s/AKfycbwwBi3RbggxpZp9g2nc00QtJmVMjQwNdKfqsfB1TQfKnUjBB0fiWlIQwWn5qyhD6fC0/exec') && !APPS_SCRIPT_EXEC_URL.includes('YOUR_DEPLOYMENT_ID')) {
-      const jsonUrl = `${APPS_SCRIPT_EXEC_URL}${APPS_SCRIPT_EXEC_URL.includes('?') ? '&' : '?'}format=json`;
+    } else if (APPS_SCRIPT_EXEC_URL.includes('https://script.google.com/macros/s/AKfycbwwBi3RbggxpZp9g2nc00QtJmVMjQwNdKfqsfB1TQfKnUjBB0fiWlIQwWn5qyhD6fC0/exec') && !APPS_SCRIPT_EXEC_URL.includes('https://script.google.com/macros/s/AKfycbwwBi3RbggxpZp9g2nc00QtJmVMjQwNdKfqsfB1TQfKnUjBB0fiWlIQwWn5qyhD6fC0/exec')) {
+      const jsonUrl = `${APPS_SCRIPT_EXEC_URL}${APPS_SCRIPT_EXEC_URL.includes('https://script.google.com/macros/s/AKfycbwwBi3RbggxpZp9g2nc00QtJmVMjQwNdKfqsfB1TQfKnUjBB0fiWlIQwWn5qyhD6fC0/exec') ? '&' : '?'}format=json`;
       fetch(jsonUrl)
         .then(res => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
