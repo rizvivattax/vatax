@@ -49,35 +49,12 @@
       cursor: pointer;
     }
 
-    /* Hero Banner (1,2,3,5 layout intact + 4th color rotation) */
+    /* Fixed Banner */
     .hero {
-      background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
       color: #fff;
       padding: 58px 0;
-      transition: background 1.1s ease;
-      --t-acc: #D97706;
-      --t-pill-bg: #FEF3C7;
-      --t-pill-bd: #D97706;
     }
-    .hero.t-emerald {
-      background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%);
-      --t-acc: #D97706;
-      --t-pill-bg: #FEF3C7;
-      --t-pill-bd: #D97706;
-    }
-    .hero.t-slate {
-      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-      --t-acc: #C59B27;
-      --t-pill-bg: #FEF9C3;
-      --t-pill-bd: #C59B27;
-    }
-    .hero.t-teal {
-      background: linear-gradient(135deg, #0F3D3E 0%, #1D5B59 100%);
-      --t-acc: #0D9488;
-      --t-pill-bg: #F0FDFA;
-      --t-pill-bd: #0D9488;
-    }
-
     .hero-grid {
       display: grid;
       grid-template-columns: 1.25fr 0.85fr;
@@ -113,37 +90,19 @@
     .btn-outline { border: 1px solid rgba(255,255,255,0.4); color: #fff; background: transparent; }
     .btn-dark { background: var(--navy); color: #fff; width: 100%; text-align: center; margin-top: 12px; }
 
-    /* White Card + Locked Logo Tablet (border changes with 15s theme) */
-    .vx-card {
-      width: 100%;
-      max-width: 360px;
-      margin: 0 auto;
-      background: #FFFFFF;
-      color: #0F172A;
-      border-radius: 20px;
-      padding: 26px 24px;
-      text-align: center;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
-    }
-    .vx-tablet {
+    /* ✓ Locked vaTax logo tablet (stays white & untouched) */
+    .vx-logo-lock {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #FFFFFF;
-      border: 2px solid var(--t-acc);
+      background: #FFFFFF !important;
+      border: 1px solid #E2E8F0 !important;
       border-radius: 16px;
       padding: 12px 22px;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-      transition: border-color 0.8s ease;
-    }
-    .vx-logo-lock {
       isolation: isolate;
-      background: #FFFFFF !important;
       filter: none !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .vx-logo-lock img {
       height: 46px;
@@ -151,18 +110,45 @@
       display: block;
       filter: none !important;
     }
+
+    /* ✕ Rotating outer card (3 variants every 15s) */
+    .vx-card {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      color: #0F172A;
+      border-radius: 20px;
+      padding: 26px 24px;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: background 0.9s ease, border-color 0.9s ease, box-shadow 0.9s ease;
+    }
+    .vx-card.card-emerald {
+      background: #ECFDF5;
+      border-color: #D97706;
+      box-shadow: 0 22px 50px rgba(6, 78, 59, 0.25);
+    }
+    .vx-card.card-slate {
+      background: #F8FAFC;
+      border-color: #C59B27;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28);
+    }
+    .vx-card.card-teal {
+      background: #F0FDFA;
+      border-color: #0D9488;
+      box-shadow: 0 22px 50px rgba(15, 61, 62, 0.25);
+    }
     .vx-card h3 { margin: 16px 0 10px; font-size: 19px; }
     .vx-quote {
       display: inline-block;
-      background: var(--t-pill-bg);
-      border: 1px solid var(--t-pill-bd);
-      color: #0F172A;
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      color: #134E4A;
       font-size: 12px;
       font-weight: 600;
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 16px;
-      transition: background 0.8s ease, border-color 0.8s ease;
     }
     .vx-row {
       display: flex;
@@ -171,10 +157,7 @@
       padding: 8px 0;
       border-top: 1px solid #E2E8F0;
     }
-    .vx-row strong {
-      color: var(--t-acc);
-      transition: color 0.8s ease;
-    }
+    .vx-row strong { color: var(--accent); }
 
     section { padding: 54px 0; }
     h2 { margin: 0 0 8px; font-size: 26px; }
@@ -353,7 +336,7 @@
     </div>
   </header>
 
-  <section class="hero t-emerald" id="vxHero">
+  <section class="hero">
     <div class="container hero-grid">
       <div>
         <div class="badge" data-i18n="badge">Tax & VAT Advisory • Bangladesh</div>
@@ -368,14 +351,12 @@
         </div>
       </div>
 
-      <div class="vx-card">
-        <div class="vx-tablet">
-          <div class="vx-logo-lock">
-            <img src="logo.png" alt="vaTax Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-            <div style="display:none;text-align:center;">
-              <strong style="color:#0F172A;font-size:20px;">vaTax</strong><br />
-              <span style="color:#64748B;font-size:8px;letter-spacing:0.6px;">TAX, VAT & COMPLIANCE ADVISORY</span>
-            </div>
+      <div class="vx-card card-emerald" id="vxCard">
+        <div class="vx-logo-lock">
+          <img src="logo.png" alt="vaTax Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <div style="display:none;text-align:center;">
+            <strong style="color:#0F172A;font-size:20px;">vaTax</strong><br />
+            <span style="color:#64748B;font-size:8px;letter-spacing:0.6px;">TAX, VAT & COMPLIANCE ADVISORY</span>
           </div>
         </div>
         <h3>vaTax ADVISORY</h3>
@@ -494,15 +475,17 @@
     const STORAGE_KEY = "vatax_site_config_v4";
     let isUnlocked = false;
 
-    /* 15-Second Color Rotation (4th element only: hero + tablet border + quote pill + numbers) */
-    const heroThemes = ["t-emerald", "t-slate", "t-teal"];
-    let heroIdx = 0;
-    const heroEl = document.getElementById("vxHero");
-    setInterval(() => {
-      heroEl.classList.remove(heroThemes[heroIdx]);
-      heroIdx = (heroIdx + 1) % heroThemes.length;
-      heroEl.classList.add(heroThemes[heroIdx]);
-    }, 15000);
+    /* ✕ 15-Second Outer Card Rotator (Logo tablet stays locked) */
+    const vxCardThemes = ["card-emerald", "card-slate", "card-teal"];
+    let vxCardIdx = 0;
+    const vxCardEl = document.getElementById("vxCard");
+    if (vxCardEl) {
+      setInterval(() => {
+        vxCardEl.classList.remove(vxCardThemes[vxCardIdx]);
+        vxCardIdx = (vxCardIdx + 1) % vxCardThemes.length;
+        vxCardEl.classList.add(vxCardThemes[vxCardIdx]);
+      }, 15000);
+    }
 
     const DEFAULT_CONFIG = {
       whatsapp: "8801580571353",
