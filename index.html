@@ -49,33 +49,11 @@
       cursor: pointer;
     }
 
-    /* Auto-Rotating Hero Banner */
+    /* Fixed Banner Theme */
     .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
       color: #fff;
       padding: 58px 0;
-      transition: background 1.2s ease;
-      background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%);
-      --banner-acc: #D97706;
-      --banner-pill: #FEF3C7;
-      --banner-pbd: #D97706;
-    }
-    .hero.theme-emerald {
-      background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%);
-      --banner-acc: #D97706;
-      --banner-pill: #FEF3C7;
-      --banner-pbd: #D97706;
-    }
-    .hero.theme-slate {
-      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-      --banner-acc: #C59B27;
-      --banner-pill: #FEF9C3;
-      --banner-pbd: #C59B27;
-    }
-    .hero.theme-teal {
-      background: linear-gradient(135deg, #0F3D3E 0%, #1D5B59 100%);
-      --banner-acc: #0D9488;
-      --banner-pill: #F0FDFA;
-      --banner-pbd: #0D9488;
     }
     .hero-grid {
       display: grid;
@@ -83,14 +61,12 @@
       gap: 32px;
       align-items: center;
     }
-    @media (max-width: 820px) {
-      .hero-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
     .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(94, 234, 212, 0.16);
+      color: #99F6E4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 12.5px;
@@ -110,11 +86,11 @@
       border: none;
       cursor: pointer;
     }
-    .btn-primary { background: #FFFFFF; color: #0F172A; }
-    .btn-outline { border: 1px solid rgba(255,255,255,0.45); color: #fff; background: transparent; }
-    .btn-dark { background: var(--accent); color: #fff; width: 100%; text-align: center; margin-top: 12px; }
+    .btn-primary { background: #5EEAD4; color: var(--navy); }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.4); color: #fff; background: transparent; }
+    .btn-dark { background: var(--navy); color: #fff; width: 100%; text-align: center; margin-top: 12px; }
 
-    /* White vaTax Tablet Card (Logo tablet locked against theme changes) */
+    /* Fixed White Card + Auto-Rotating Tablet (Logo Locked) */
     .vx-card {
       width: 100%;
       max-width: 360px;
@@ -124,21 +100,33 @@
       border-radius: 20px;
       padding: 26px 24px;
       text-align: center;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
     }
-    .vx-logo {
+    .vx-tablet {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #FFFFFF !important;
-      border: 1px solid #E2E8F0 !important;
       border-radius: 16px;
       padding: 12px 22px;
+      border: 1px solid #D97706;
+      background: #FEF3C7;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-      isolation: isolate;
+      transition: background 0.8s ease, border-color 0.8s ease;
     }
-    .vx-logo img {
+    .vx-tablet.tab-emerald { background: #FEF3C7; border-color: #D97706; }
+    .vx-tablet.tab-slate   { background: #FEF9C3; border-color: #C59B27; }
+    .vx-tablet.tab-teal    { background: #F0FDFA; border-color: #0D9488; }
+
+    .vx-logo-lock {
+      isolation: isolate;
+      background: transparent !important;
+      filter: none !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vx-logo-lock img {
       height: 46px;
       width: auto;
       display: block;
@@ -147,15 +135,14 @@
     .vx-card h3 { margin: 16px 0 10px; font-size: 19px; }
     .vx-quote {
       display: inline-block;
-      background: var(--banner-pill);
-      border: 1px solid var(--banner-pbd);
-      color: #0F172A;
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      color: #134E4A;
       font-size: 12px;
       font-weight: 600;
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 16px;
-      transition: background 0.8s ease, border-color 0.8s ease;
     }
     .vx-row {
       display: flex;
@@ -164,10 +151,7 @@
       padding: 8px 0;
       border-top: 1px solid #E2E8F0;
     }
-    .vx-row strong {
-      color: var(--banner-acc);
-      transition: color 0.8s ease;
-    }
+    .vx-row strong { color: var(--accent); }
 
     section { padding: 54px 0; }
     h2 { margin: 0 0 8px; font-size: 26px; }
@@ -346,7 +330,7 @@
     </div>
   </header>
 
-  <section class="hero theme-emerald" id="vxBanner">
+  <section class="hero">
     <div class="container hero-grid">
       <div>
         <div class="badge" data-i18n="badge">Tax & VAT Advisory • Bangladesh</div>
@@ -362,11 +346,13 @@
       </div>
 
       <div class="vx-card">
-        <div class="vx-logo">
-          <img src="logo.png" alt="vaTax Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-          <div style="display:none;text-align:center;">
-            <strong style="color:#0F172A;font-size:20px;">vaTax</strong><br />
-            <span style="color:#64748B;font-size:8px;letter-spacing:0.6px;">TAX, VAT & COMPLIANCE ADVISORY</span>
+        <div class="vx-tablet tab-emerald" id="vxTablet">
+          <div class="vx-logo-lock">
+            <img src="logo.png" alt="vaTax Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <div style="display:none;text-align:center;">
+              <strong style="color:#0F172A;font-size:20px;">vaTax</strong><br />
+              <span style="color:#64748B;font-size:8px;letter-spacing:0.6px;">TAX, VAT & COMPLIANCE ADVISORY</span>
+            </div>
           </div>
         </div>
         <h3>vaTax ADVISORY</h3>
@@ -485,14 +471,14 @@
     const STORAGE_KEY = "vatax_site_config_v4";
     let isUnlocked = false;
 
-    /* 15-Second Banner Theme Rotator */
-    const bannerThemes = ["theme-emerald", "theme-slate", "theme-teal"];
-    let bannerIdx = 0;
-    const bannerEl = document.getElementById("vxBanner");
+    /* 15-Second Tablet Color Rotator (Logo Locked) */
+    const tabletThemes = ["tab-emerald", "tab-slate", "tab-teal"];
+    let tabletIdx = 0;
+    const tabletEl = document.getElementById("vxTablet");
     setInterval(() => {
-      bannerEl.classList.remove(bannerThemes[bannerIdx]);
-      bannerIdx = (bannerIdx + 1) % bannerThemes.length;
-      bannerEl.classList.add(bannerThemes[bannerIdx]);
+      tabletEl.classList.remove(tabletThemes[tabletIdx]);
+      tabletIdx = (tabletIdx + 1) % tabletThemes.length;
+      tabletEl.classList.add(tabletThemes[tabletIdx]);
     }, 15000);
 
     const DEFAULT_CONFIG = {
