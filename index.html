@@ -49,12 +49,35 @@
       cursor: pointer;
     }
 
-    /* Fixed Banner Theme */
+    /* Hero Banner (1,2,3,5 layout intact + 4th color rotation) */
     .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
+      background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%);
       color: #fff;
       padding: 58px 0;
+      transition: background 1.1s ease;
+      --t-acc: #D97706;
+      --t-pill-bg: #FEF3C7;
+      --t-pill-bd: #D97706;
     }
+    .hero.t-emerald {
+      background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%);
+      --t-acc: #D97706;
+      --t-pill-bg: #FEF3C7;
+      --t-pill-bd: #D97706;
+    }
+    .hero.t-slate {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      --t-acc: #C59B27;
+      --t-pill-bg: #FEF9C3;
+      --t-pill-bd: #C59B27;
+    }
+    .hero.t-teal {
+      background: linear-gradient(135deg, #0F3D3E 0%, #1D5B59 100%);
+      --t-acc: #0D9488;
+      --t-pill-bg: #F0FDFA;
+      --t-pill-bd: #0D9488;
+    }
+
     .hero-grid {
       display: grid;
       grid-template-columns: 1.25fr 0.85fr;
@@ -90,7 +113,7 @@
     .btn-outline { border: 1px solid rgba(255,255,255,0.4); color: #fff; background: transparent; }
     .btn-dark { background: var(--navy); color: #fff; width: 100%; text-align: center; margin-top: 12px; }
 
-    /* Fixed White Card + Auto-Rotating Tablet (Logo Locked) */
+    /* White Card + Locked Logo Tablet (border changes with 15s theme) */
     .vx-card {
       width: 100%;
       max-width: 360px;
@@ -107,20 +130,16 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      background: #FFFFFF;
+      border: 2px solid var(--t-acc);
       border-radius: 16px;
       padding: 12px 22px;
-      border: 1px solid #D97706;
-      background: #FEF3C7;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-      transition: background 0.8s ease, border-color 0.8s ease;
+      transition: border-color 0.8s ease;
     }
-    .vx-tablet.tab-emerald { background: #FEF3C7; border-color: #D97706; }
-    .vx-tablet.tab-slate   { background: #FEF9C3; border-color: #C59B27; }
-    .vx-tablet.tab-teal    { background: #F0FDFA; border-color: #0D9488; }
-
     .vx-logo-lock {
       isolation: isolate;
-      background: transparent !important;
+      background: #FFFFFF !important;
       filter: none !important;
       display: flex;
       align-items: center;
@@ -135,14 +154,15 @@
     .vx-card h3 { margin: 16px 0 10px; font-size: 19px; }
     .vx-quote {
       display: inline-block;
-      background: #F0FDFA;
-      border: 1px solid #99F6E4;
-      color: #134E4A;
+      background: var(--t-pill-bg);
+      border: 1px solid var(--t-pill-bd);
+      color: #0F172A;
       font-size: 12px;
       font-weight: 600;
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 16px;
+      transition: background 0.8s ease, border-color 0.8s ease;
     }
     .vx-row {
       display: flex;
@@ -151,7 +171,10 @@
       padding: 8px 0;
       border-top: 1px solid #E2E8F0;
     }
-    .vx-row strong { color: var(--accent); }
+    .vx-row strong {
+      color: var(--t-acc);
+      transition: color 0.8s ease;
+    }
 
     section { padding: 54px 0; }
     h2 { margin: 0 0 8px; font-size: 26px; }
@@ -330,7 +353,7 @@
     </div>
   </header>
 
-  <section class="hero">
+  <section class="hero t-emerald" id="vxHero">
     <div class="container hero-grid">
       <div>
         <div class="badge" data-i18n="badge">Tax & VAT Advisory • Bangladesh</div>
@@ -346,7 +369,7 @@
       </div>
 
       <div class="vx-card">
-        <div class="vx-tablet tab-emerald" id="vxTablet">
+        <div class="vx-tablet">
           <div class="vx-logo-lock">
             <img src="logo.png" alt="vaTax Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
             <div style="display:none;text-align:center;">
@@ -471,14 +494,14 @@
     const STORAGE_KEY = "vatax_site_config_v4";
     let isUnlocked = false;
 
-    /* 15-Second Tablet Color Rotator (Logo Locked) */
-    const tabletThemes = ["tab-emerald", "tab-slate", "tab-teal"];
-    let tabletIdx = 0;
-    const tabletEl = document.getElementById("vxTablet");
+    /* 15-Second Color Rotation (4th element only: hero + tablet border + quote pill + numbers) */
+    const heroThemes = ["t-emerald", "t-slate", "t-teal"];
+    let heroIdx = 0;
+    const heroEl = document.getElementById("vxHero");
     setInterval(() => {
-      tabletEl.classList.remove(tabletThemes[tabletIdx]);
-      tabletIdx = (tabletIdx + 1) % tabletThemes.length;
-      tabletEl.classList.add(tabletThemes[tabletIdx]);
+      heroEl.classList.remove(heroThemes[heroIdx]);
+      heroIdx = (heroIdx + 1) % heroThemes.length;
+      heroEl.classList.add(heroThemes[heroIdx]);
     }, 15000);
 
     const DEFAULT_CONFIG = {
