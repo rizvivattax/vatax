@@ -114,7 +114,7 @@
     .btn-outline { border: 1px solid rgba(255,255,255,0.45); color: #fff; background: transparent; }
     .btn-dark { background: var(--accent); color: #fff; width: 100%; text-align: center; margin-top: 12px; }
 
-    /* White vaTax Tablet Card */
+    /* White vaTax Tablet Card (Logo tablet locked against theme changes) */
     .vx-card {
       width: 100%;
       max-width: 360px;
@@ -130,14 +130,20 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
+      justify-content: center;
+      background: #FFFFFF !important;
+      border: 1px solid #E2E8F0 !important;
       border-radius: 16px;
       padding: 12px 22px;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      isolation: isolate;
     }
-    .vx-logo strong { font-size: 20px; }
-    .vx-logo span { font-size: 8px; color: #64748B; letter-spacing: 0.6px; }
+    .vx-logo img {
+      height: 46px;
+      width: auto;
+      display: block;
+      filter: none !important;
+    }
     .vx-card h3 { margin: 16px 0 10px; font-size: 19px; }
     .vx-quote {
       display: inline-block;
@@ -357,8 +363,11 @@
 
       <div class="vx-card">
         <div class="vx-logo">
-          <strong>vaTax</strong>
-          <span>TAX, VAT & COMPLIANCE ADVISORY</span>
+          <img src="logo.png" alt="vaTax Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <div style="display:none;text-align:center;">
+            <strong style="color:#0F172A;font-size:20px;">vaTax</strong><br />
+            <span style="color:#64748B;font-size:8px;letter-spacing:0.6px;">TAX, VAT & COMPLIANCE ADVISORY</span>
+          </div>
         </div>
         <h3>vaTax ADVISORY</h3>
         <div class="vx-quote">“Compliance Reduces Your Business Cost”</div>
