@@ -1,682 +1,861 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>vaTax | Tax, VAT & Compliance Advisory</title>
-  <link rel="icon" href="https://drive.google.com/thumbnail?id=1IHg0B8KqvVHySXgi5bwz54FsePVKRgUH&sz=w1000" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <title>vaTax — Tax & VAT Consultancy</title>
   <style>
     :root {
-      --navy: #07192f;
-      --navy-2: #0d2b4e;
-      --blue: #1d63b8;
-      --teal: #0f766e;
-      --gold: #eab308;
-      --green: #16a34a;
-      --ink: #0f172a;
-      --muted: #cbd5e1;
-      --line: #cbd5e1;
-      --soft: #f1f5f9;
-      --bg: #ffffff;
-      --max: 1180px;
+      --navy: #0F172A;
+      --slate: #334155;
+      --muted: #64748B;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --accent: #0F766E;
+      --accent-soft: #F0FDFA;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
+      color: var(--navy);
+      line-height: 1.6;
     }
-
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
     header {
-      position: sticky; top: 0; z-index: 90;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .nav-inner {
-      max-width: var(--max); margin: 0 auto; padding: 12px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); min-width: 0; }
-    .brand-mini {
-      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
-      background: #ffffff; border: 1px solid #cbd5e1;
-      color: var(--navy); font-weight: 800; font-size: 12px;
-      display: grid; place-items: center; overflow: hidden; padding: 3px;
-      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.08);
-    }
-    .brand-mini img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-name { font-weight: 800; font-size: 18px; line-height: 1.05; white-space: nowrap; }
-    .brand-sub { font-size: 10px; color: #475569; font-weight: 700; letter-spacing: 0.4px; white-space: nowrap; }
-
-    .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .nav-links a {
-      text-decoration: none; color: var(--ink); font-size: 13.5px; font-weight: 600;
-      padding-bottom: 3px; border-bottom: 2px solid transparent;
-    }
-    .nav-links a:hover { color: var(--blue); border-bottom-color: var(--blue); }
-
-    .nav-cta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
-    .lang { display: inline-flex; background: var(--soft); padding: 3px; border-radius: 8px; }
-    .lang button {
-      border: none; background: transparent; padding: 4px 8px; border-radius: 6px;
-      font-size: 11.5px; font-weight: 700; cursor: pointer; color: var(--ink);
-    }
-    .lang button.active { background: var(--navy); color: #fff; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px;
-      border-radius: 8px; font-size: 13.5px; font-weight: 700; text-decoration: none;
-      border: 1.5px solid transparent; cursor: pointer; white-space: nowrap;
-    }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-gold { background: var(--gold); color: #0f172a; }
-    .btn-outline-light { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.35); }
-    .btn-outline { background: #fff; color: var(--ink); border-color: var(--line); }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 82% 25%, rgba(56, 189, 248, 0.22), transparent 45%),
-        linear-gradient(92deg, rgba(6, 20, 38, 0.97) 0%, rgba(9, 34, 63, 0.88) 54%, rgba(7, 29, 56, 0.58) 100%),
-        var(--hero-bg-img, none),
-        linear-gradient(135deg, #061426 0%, #0b2d56 58%, #07476d 100%);
-      background-size: cover;
-      background-position: right center;
-      color: #ffffff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 34px 24px 46px;
-    }
-    .hero::before {
-      content: "";
-      position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-      background-size: 22px 22px;
-      opacity: 0.24;
-    }
-    .hero > * { position: relative; z-index: 1; }
-
-    .hero-inner {
-      max-width: var(--max); margin: 0 auto;
-      display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 34px; align-items: center;
-    }
-
-    .hero-banner-box {
-      max-width: var(--max);
-      margin: 0 auto 22px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
+      background: var(--navy);
       color: #fff;
-      border-radius: 16px;
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      box-shadow: 0 14px 32px rgba(2, 10, 22, 0.35);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .hero-banner-copy { min-width: 0; flex: 1 1 320px; }
-    .hero-banner-box h2 { font-size: clamp(18px, 2.2vw, 24px); font-weight: 800; line-height: 1.25; }
-    .hero-banner-box p { font-size: 13.5px; color: #dbeafe; margin-top: 4px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { font-size: 22px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand span { color: #5EEAD4; }
+    .nav-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    nav a { color: #CBD5E1; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover { color: #fff; }
+    .lang-btn {
+      background: rgba(94, 234, 212, 0.16);
+      color: #99F6E4;
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-    .hero-meta-row {
-      display: flex;
-      flex-wrap: wrap;
+    /* Auto-Rotating Hero Banner */
+    .hero {
+      color: #fff;
+      padding: 58px 0;
+      transition: background 1.2s ease;
+      background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%);
+      --banner-acc: #D97706;
+      --banner-pill: #FEF3C7;
+      --banner-pbd: #D97706;
+    }
+    .hero.theme-emerald {
+      background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%);
+      --banner-acc: #D97706;
+      --banner-pill: #FEF3C7;
+      --banner-pbd: #D97706;
+    }
+    .hero.theme-slate {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      --banner-acc: #C59B27;
+      --banner-pill: #FEF9C3;
+      --banner-pbd: #C59B27;
+    }
+    .hero.theme-teal {
+      background: linear-gradient(135deg, #0F3D3E 0%, #1D5B59 100%);
+      --banner-acc: #0D9488;
+      --banner-pill: #F0FDFA;
+      --banner-pbd: #0D9488;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 32px;
       align-items: center;
-      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 42px); line-height: 1.2; }
+    .hero p { margin: 0 0 24px; color: #E2E8F0; max-width: 720px; font-size: 16px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: #FFFFFF; color: #0F172A; }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.45); color: #fff; background: transparent; }
+    .btn-dark { background: var(--accent); color: #fff; width: 100%; text-align: center; margin-top: 12px; }
+
+    /* White vaTax Tablet Card */
+    .vx-card {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 20px;
+      padding: 26px 24px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.25);
+    }
+    .vx-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 12px 22px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .vx-logo strong { font-size: 20px; }
+    .vx-logo span { font-size: 8px; color: #64748B; letter-spacing: 0.6px; }
+    .vx-card h3 { margin: 16px 0 10px; font-size: 19px; }
+    .vx-quote {
+      display: inline-block;
+      background: var(--banner-pill);
+      border: 1px solid var(--banner-pbd);
+      color: #0F172A;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      transition: background 0.8s ease, border-color 0.8s ease;
+    }
+    .vx-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      padding: 8px 0;
+      border-top: 1px solid #E2E8F0;
+    }
+    .vx-row strong {
+      color: var(--banner-acc);
+      transition: color 0.8s ease;
+    }
+
+    section { padding: 54px 0; }
+    h2 { margin: 0 0 8px; font-size: 26px; }
+    .lead { margin: 0 0 26px; color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .desc { margin: 0 0 8px; color: var(--slate); font-size: 14px; }
+    .meta { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+    .price { font-size: 14.5px; font-weight: 800; color: var(--accent); margin: 4px 0 10px; }
+    ul { margin: 0; padding-left: 18px; color: var(--slate); font-size: 14px; }
+    li { margin-bottom: 5px; }
+    .spacer { flex: 1; }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
       margin-bottom: 12px;
     }
-    .pill-tag {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 12px; font-weight: 700; color: #fde047;
-      background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(253, 224, 71, 0.4);
-      padding: 5px 12px; border-radius: 999px;
-    }
-    .est-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 700; color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(125, 211, 252, 0.32);
-      padding: 5px 12px; border-radius: 999px;
-    }
-    .est-pill strong { color: #ffffff; font-weight: 800; }
-
-    .hero h1 {
-      font-size: clamp(38px, 5vw, 56px); font-weight: 800;
-      color: #ffffff; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 6px;
-    }
-    .hero-role { font-size: 17px; font-weight: 700; color: #7dd3fc; margin-bottom: 6px; }
-
-    .slogan-highlight {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 4px 0 14px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      border-left: 4px solid var(--gold);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
-
-    .hero-desc { font-size: 14.5px; color: #e2e8f0; max-width: 600px; margin-bottom: 18px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 16px;
-      align-items: center;
-      padding-top: 2px;
-    }
-    .stat-item {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+    .notice {
+      background: var(--accent-soft);
+      border: 1px solid #99F6E4;
       border-radius: 12px;
-      padding: 8px 13px;
-      line-height: 1.25;
+      padding: 18px 20px;
+      color: #134E4A;
+      font-size: 14.5px;
     }
-    .stat-num { font-size: 19px; font-weight: 800; color: #ffffff; line-height: 1.15; }
-    .stat-lbl { font-size: 11.5px; color: #cbd5e1; font-weight: 600; margin-top: 2px; }
+    footer { background: var(--navy); color: #CBD5E1; padding: 32px 0; font-size: 13.5px; }
+    footer a { color: #5EEAD4; text-decoration: none; }
+    .edit-trigger {
+      margin-left: 10px;
+      background: rgba(94, 234, 212, 0.14);
+      color: #99F6E4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-    .brand-card {
-      background: rgba(255, 255, 255, 0.98); border: 1px solid #e2e8f0; border-radius: 22px;
-      padding: 24px; box-shadow: 0 22px 50px rgba(2, 10, 22, 0.42); text-align: center;
+    /* Chatbot */
+    .vx-fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 999;
+      background: var(--accent); color: #fff; border: none; border-radius: 999px;
+      padding: 13px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
     }
-    .brand-card-logo {
-      width: 112px; height: 112px; margin: 0 auto 12px; border-radius: 20px;
-      background: #ffffff; border: 1.5px solid #cbd5e1;
-      color: var(--navy); font-weight: 800; font-size: 24px;
-      display: grid; place-items: center; overflow: hidden; padding: 10px;
-      box-shadow: 0 8px 24px rgba(15, 41, 74, 0.08);
+    .vx-panel {
+      display: none; position: fixed; right: 20px; bottom: 78px; z-index: 1000;
+      width: 350px; max-width: calc(100vw - 24px); height: 450px;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22); flex-direction: column; overflow: hidden;
     }
-    .brand-card-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-card h2 { font-size: 22px; font-weight: 800; color: var(--navy); }
-    .brand-card .slogan-badge {
-      display: inline-block;
-      margin: 8px 0 14px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 800;
-      font-style: normal;
+    .vx-panel.open { display: flex; }
+    .vx-hdr {
+      background: var(--navy); color: #fff; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .mini-dl { text-align: left; border-top: 1px solid #e2e8f0; padding-top: 10px; display: grid; gap: 7px; }
-    .mini-dl-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink); }
-    .mini-dl-row span:last-child { font-weight: 800; color: var(--blue); }
+    .vx-hdr small { color: #99F6E4; font-size: 11px; }
+    .vx-close { background: none; border: none; color: #CBD5E1; font-size: 20px; cursor: pointer; }
+    .vx-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px;
+      background: #F8FAFC; border-bottom: 1px solid var(--border);
+    }
+    .vx-chip {
+      background: #E2E8F0; color: var(--navy); border: none; border-radius: 999px;
+      padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .vx-msgs {
+      flex: 1; padding: 12px; overflow-y: auto; background: #F1F5F9;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .vx-msg {
+      max-width: 88%; padding: 8px 11px; border-radius: 10px;
+      font-size: 13px; line-height: 1.45; white-space: pre-line;
+    }
+    .vx-msg.bot { background: #fff; color: var(--navy); border: 1px solid var(--border); align-self: flex-start; }
+    .vx-msg.user { background: var(--navy); color: #fff; align-self: flex-end; }
+    .vx-form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--border); background: #fff; }
+    .vx-form input { flex: 1; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 13px; }
+    .vx-form button { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
 
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 42px 24px 54px; }
-    .sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-    .sec-head h2 { font-size: 26px; font-weight: 800; color: var(--navy); }
-    .sec-head p { font-size: 13.5px; color: #475569; }
+    /* PIN Modal */
+    .pin-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 2500;
+      background: rgba(15, 23, 42, 0.78); align-items: center; justify-content: center; padding: 18px;
+    }
+    .pin-backdrop.open { display: flex; }
+    .pin-box {
+      width: 100%; max-width: 360px; background: #fff; border-radius: 14px;
+      border: 1px solid var(--border); overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .pin-hdr {
+      background: var(--navy); color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pin-body { padding: 18px; }
+    .pin-body label { display: block; font-size: 13px; font-weight: 700; color: var(--slate); margin-bottom: 6px; }
+    .pin-body input {
+      width: 100%; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 8px;
+      font-size: 16px; letter-spacing: 3px; text-align: center;
+    }
+    .pin-err { color: #B91C1C; font-size: 12.5px; font-weight: 600; margin-top: 8px; min-height: 18px; }
+    .pin-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .card {
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px;
-      box-shadow: 0 6px 20px rgba(15, 41, 74, 0.04);
-      display: flex; flex-direction: column; justify-content: space-between;
+    /* Full Editor Module Modal */
+    .ed-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(15, 23, 42, 0.72); padding: 18px; overflow-y: auto;
     }
-    .card h3 { font-size: 16.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
-    .card ul { margin-left: 18px; font-size: 13.5px; color: #475569; }
-    .price { font-size: 24px; font-weight: 800; color: var(--blue); margin: 12px 0; }
-
-    .calc-box {
-      background: var(--soft); border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px;
+    .ed-backdrop.open { display: block; }
+    .ed-modal {
+      max-width: 960px; margin: 20px auto; background: #fff; border-radius: 14px;
+      border: 1px solid var(--border); overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
     }
-    .modes { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .modes label {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
-      background: #fff; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+    .ed-top {
+      background: var(--navy); color: #fff; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .fields label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
-    .fields input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 14px; }
-    .calc-res { background: var(--navy); color: #fff; border-radius: 14px; padding: 22px; display: grid; gap: 12px; }
-    .calc-row { display: flex; justify-content: space-between; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 14px; }
-    .calc-row:last-child { border-bottom: none; padding-bottom: 0; font-size: 18px; font-weight: 800; color: #fde047; }
-
-    .faq-item { border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: #fff; }
-    .faq-q {
-      width: 100%; background: var(--soft); border: none; padding: 14px 18px;
-      display: flex; justify-content: space-between; font-weight: 700; color: var(--navy); cursor: pointer; text-align: left;
+    .ed-tabs {
+      display: flex; gap: 8px; padding: 10px 18px; background: #F1F5F9;
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
     }
-    .faq-a { display: none; padding: 14px 18px; font-size: 14px; color: #475569; border-top: 1px solid #e2e8f0; }
-    .faq-item.open .faq-a { display: block; }
-
-    footer { background: var(--navy); color: #cbd5e1; padding: 36px 24px; font-size: 13.5px; }
-    .foot-grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    footer h4 { color: #fff; margin-bottom: 8px; }
-    footer a { color: #93c5fd; text-decoration: none; }
-    .foot-note { max-width: var(--max); margin: 22px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 12.5px; color: #94a3b8; }
-
-    .chat-fab {
-      position: fixed; right: 24px; bottom: 24px; z-index: 120;
-      width: 56px; height: 56px; border-radius: 999px; border: none;
-      background: #25d366; color: #fff; font-size: 24px; cursor: pointer;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    .ed-tab {
+      border: 1px solid #CBD5E1; background: #fff; color: var(--navy);
+      padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .chat-pop {
-      position: fixed; right: 24px; bottom: 90px; z-index: 120; width: 320px; max-width: calc(100vw - 32px);
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; display: none; flex-direction: column; overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+    .ed-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .ed-body { padding: 18px; max-height: 65vh; overflow-y: auto; }
+    .ed-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      margin-bottom: 12px; background: #F8FAFC;
     }
-    .chat-pop.open { display: flex; }
-    .chat-hd { background: var(--navy); color: #fff; padding: 12px 15px; display: flex; justify-content: space-between; font-weight: 700; }
-    .chat-bd { padding: 13px; max-height: 240px; overflow-y: auto; font-size: 13px; background: #f8fafc; }
-    .msg { background: #fff; border: 1px solid #e2e8f0; padding: 9px 11px; border-radius: 10px; margin-bottom: 8px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .chip { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; }
-
-    @media (max-width: 920px) {
-      .hero-inner, .calc-box, .foot-grid { grid-template-columns: 1fr; }
-      .fields { grid-template-columns: 1fr; }
-      header { max-height: 56px; overflow: hidden; }
-      .nav-inner { padding: 8px 12px; gap: 6px; flex-wrap: nowrap; height: 56px; }
-      .nav-links { display: none; }
-      .brand { gap: 7px; }
-      .brand-mini { width: 34px; height: 34px; }
-      .brand-name { font-size: 15px; }
-      .brand-sub { display: none; }
-      .nav-cta { gap: 5px; flex-wrap: nowrap; }
-      .lang { padding: 2px; }
-      .lang button { padding: 3px 6px; font-size: 10.5px; }
-      .btn { padding: 6px 9px; font-size: 11.5px; gap: 4px; }
-      #callTop { max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
+    .ed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .ed-body label { display: block; font-size: 12px; font-weight: 700; color: var(--slate); margin-bottom: 4px; }
+    .ed-body input, .ed-body textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 8px;
+      font-size: 13px; font-family: inherit; background: #fff;
     }
+    .ed-body textarea { min-height: 76px; resize: vertical; }
+    .ed-actions {
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 14px 18px; border-top: 1px solid var(--border); background: #F8FAFC;
+    }
+    .ed-btn {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid #CBD5E1;
+      background: #fff; color: var(--navy); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .ed-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .ed-btn.danger { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
   </style>
 </head>
 <body>
   <header>
-    <div class="nav-inner">
-      <a class="brand" href="#top">
-        <div class="brand-mini" id="navLogo">vaTax</div>
-        <div>
-          <div class="brand-name" id="brandName">vaTax</div>
-          <div class="brand-sub" id="brandTag">Tax, VAT & Compliance Advisory</div>
-        </div>
-      </a>
-      <nav class="nav-links">
-        <a href="#top" data-bn="হোম" data-en="Home"></a>
-        <a href="#services" data-bn="সেবাসমূহ" data-en="Services"></a>
-        <a href="#calculator" data-bn="ট্যাক্স ক্যালকুলেটর" data-en="Tax Calculator"></a>
-        <a href="#products" data-bn="প্রোডাক্ট" data-en="Products"></a>
-        <a href="#faq" data-bn="FAQ" data-en="FAQ"></a>
-        <a href="#contact" data-bn="যোগাযোগ" data-en="Contact"></a>
-      </nav>
-      <div class="nav-cta">
-        <div class="lang">
-          <button id="btn-bn" onclick="setLang('bn')">BN</button>
-          <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
-        </div>
-        <a id="callTop" class="btn btn-green"></a>
-        <a id="waTop" class="btn btn-blue" target="_blank" data-bn="অ্যাপয়েন্টমেন্ট" data-en="Book Appointment"></a>
+    <div class="container nav">
+      <div class="brand">va<span>Tax</span></div>
+      <div class="nav-right">
+        <nav>
+          <a href="#services" data-i18n="nav_services">Services & Fees</a>
+          <a href="#products" data-i18n="nav_products">Digital Products</a>
+          <a href="#process" data-i18n="nav_process">Processing</a>
+          <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </nav>
+        <button type="button" class="lang-btn" id="langToggle" onclick="toggleLang()">EN / বাংলা</button>
       </div>
     </div>
   </header>
 
-  <section class="hero" id="top">
-    <div class="hero-banner-box">
-      <div class="hero-banner-copy">
-        <h2 id="bannerTitle">vaTax — Tax, VAT & Compliance Advisory</h2>
-        <p id="bannerSub">Compliance Reduces Your Business Cost</p>
-      </div>
-      <a id="waBanner" class="btn btn-gold" target="_blank" data-bn="WhatsApp পরামর্শ" data-en="WhatsApp Consultation"></a>
-    </div>
-
-    <div class="hero-inner">
+  <section class="hero theme-emerald" id="vxBanner">
+    <div class="container hero-grid">
       <div>
-        <div class="hero-meta-row">
-          <div class="pill-tag" id="badgeText">✔ Verified ITP</div>
-          <div class="est-pill"><span data-bn="প্রতিষ্ঠাকাল" data-en="Established"></span>: <strong id="kpiEst">2025</strong></div>
-        </div>
-        <h1 id="heroBrand">vaTax</h1>
-        <div class="hero-role" id="ownerHeading">Led by Rizvi Ahmed CA(CC), ITP</div>
-        <div class="slogan-highlight" id="heroSlogan">“Compliance Reduces Your Business Cost”</div>
-        <p class="hero-desc" data-bn="আমরা একটি নির্ভরযোগ্য পেশাদার প্রতিষ্ঠান; ব্যক্তিগত ও কর্পোরেট ট্যাক্সেশন, কর্পোরেট ভ্যাট, কৌশলগত ট্যাক্স পরিকল্পনা, বুককিপিং ও অ্যাকাউন্টিং, কর্পোরেট সেক্রেটারিয়াল ও RJSC বিষয়াবলি এবং বিজনেস অ্যাডভাইজরি সেবায় পূর্ণাঙ্গ ও কমপ্লায়েন্ট সমাধান দিচ্ছি।"
-           data-en="We are a trusted professional firm delivering comprehensive, fully compliant solutions across Individual & Corporate Taxation, Corporate VAT, Strategic Tax Planning, Bookkeeping & Accounting, Corporate Secretarial & RJSC Affairs, and Business Advisory Services."></p>
-        <div class="hero-actions">
-          <a id="waHero" class="btn btn-gold" target="_blank" data-bn="অ্যাপয়েন্টমেন্ট বুক করুন →" data-en="Book an Appointment →"></a>
-          <a href="#contact" class="btn btn-outline-light" data-bn="যোগাযোগ করুন" data-en="Contact Us"></a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item"><div class="stat-num" id="kpiClients">50+</div><div class="stat-lbl" data-bn="ক্লায়েন্ট / ফাইলিং" data-en="Clients Served"></div></div>
-          <div class="stat-item"><div class="stat-num" id="syncStatus" style="font-size:13px;color:#7dd3fc;">Syncing...</div><div class="stat-lbl" data-bn="লাইভ ডেটা" data-en="Live Sync"></div></div>
+        <div class="badge" data-i18n="badge">Tax & VAT Advisory • Bangladesh</div>
+        <h1 data-i18n="hero_title">VAT, VDS, TDS & Income Tax Consultancy</h1>
+        <p data-i18n="hero_desc">
+          ব্যবসায়িক প্রতিষ্ঠান, কর্পোরেট শাখা ও ব্যক্তিগত করদাতাদের জন্য কমপ্লায়েন্স পরামর্শ,
+          বুককিপিং সহায়তা এবং রেডিমেড ডিজিটাল রিসোর্স।
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" id="heroWaBtn" href="https://wa.me/8801580571353?text=Hello%20vaTax%2C%20I%20need%20consultancy." target="_blank" rel="noopener noreferrer" data-i18n="btn_wa">WhatsApp (Text Only)</a>
+          <a class="btn btn-outline" href="#products" data-i18n="btn_shop">Ebooks & Forms</a>
         </div>
       </div>
 
-      <div class="brand-card">
-        <div class="brand-card-logo" id="cardLogo">vaTax</div>
-        <h2 id="cardTitle">vaTax Advisory</h2>
-        <div class="slogan-badge" id="cardSlogan">“Compliance Reduces Your Business Cost”</div>
-        <div class="mini-dl">
-          <div class="mini-dl-row"><span data-bn="মাসিক ভ্যাট" data-en="Monthly VAT"></span><span id="cd-vat">--</span></div>
-          <div class="mini-dl-row"><span data-bn="ত্রৈমাসিক VDS/TDS" data-en="Quarterly VDS/TDS"></span><span id="cd-qtr">--</span></div>
-          <div class="mini-dl-row"><span data-bn="বার্ষিক আয়কর (৩০ Nov)" data-en="Annual Tax"></span><span id="cd-annual">--</span></div>
+      <div class="vx-card">
+        <div class="vx-logo">
+          <strong>vaTax</strong>
+          <span>TAX, VAT & COMPLIANCE ADVISORY</span>
         </div>
+        <h3>vaTax ADVISORY</h3>
+        <div class="vx-quote">“Compliance Reduces Your Business Cost”</div>
+        <div class="vx-row"><span>Monthly VAT</span><strong>16d</strong></div>
+        <div class="vx-row"><span>Quarterly VDS/TDS</span><strong>26d</strong></div>
+        <div class="vx-row"><span>Annual Tax</span><strong>317d</strong></div>
       </div>
     </div>
   </section>
 
-  <main class="wrap">
-    <section id="services" style="margin-bottom:40px;">
-      <div class="sec-head">
-        <h2 data-bn="সেবাসমূহ ও চেকলিস্ট" data-en="Our Services & Checklist"></h2>
-        <p data-bn="লাইভ আপডেট হয়" data-en="Live updated"></p>
-      </div>
-      <div class="grid" id="servicesGrid"></div>
-    </section>
+  <section id="services">
+    <div class="container">
+      <h2 data-i18n="srv_title">Services & Fee Structure</h2>
+      <p class="lead" data-i18n="srv_lead">কাজের পরিধি ও নির্ধারিত স্কোপ অনুযায়ী চূড়ান্ত ফি নির্ধারিত হয়।</p>
+      <div class="grid-3" id="serviceGrid"></div>
+    </div>
+  </section>
 
-    <section id="calculator" style="margin-bottom:40px;">
-      <div class="sec-head">
-        <h2 data-bn="VDS ও TDS ক্যালকুলেটর" data-en="VDS & TDS Calculator"></h2>
-        <p data-bn="Including / Excluding VAT মোড" data-en="Including / Excluding VAT"></p>
-      </div>
-      <div class="calc-box">
-        <div>
-          <div class="modes">
-            <label><input type="radio" name="vatMode" value="including" checked onchange="calculateTax()" /> <span data-bn="ভ্যাটসহ" data-en="Including VAT"></span></label>
-            <label><input type="radio" name="vatMode" value="excluding" onchange="calculateTax()" /> <span data-bn="ভ্যাটছাড়া" data-en="Excluding VAT"></span></label>
-          </div>
-          <div class="fields">
-            <div><label data-bn="বিলের পরিমাণ (৳)" data-en="Bill (BDT)"></label><input type="number" id="billAmount" value="10000" min="0" oninput="calculateTax()" /></div>
-            <div><label>VDS / VAT (%)</label><input type="number" id="vdsRate" value="15" min="0" step="0.5" oninput="calculateTax()" /></div>
-            <div><label>TDS / AIT (%)</label><input type="number" id="tdsRate" value="5" min="0" step="0.5" oninput="calculateTax()" /></div>
-          </div>
-        </div>
-        <div class="calc-res">
-          <div class="calc-row"><span data-bn="বেস মূল্য" data-en="Base Value"></span><strong id="resBase">৳ 0.00</strong></div>
-          <div class="calc-row"><span data-bn="কর্তনযোগ্য VDS" data-en="Deductible VDS"></span><strong id="resVds">৳ 0.00</strong></div>
-          <div class="calc-row"><span data-bn="কর্তনযোগ্য TDS" data-en="Deductible TDS"></span><strong id="resTds">৳ 0.00</strong></div>
-          <div class="calc-row"><span data-bn="নিট পেমেন্ট" data-en="Net Payment"></span><strong id="resNet">৳ 0.00</strong></div>
-        </div>
-      </div>
-    </section>
+  <section id="products" style="background:#FFFFFF;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <h2 data-i18n="prd_title">Digital Products (Ebooks & Forms)</h2>
+      <p class="lead" data-i18n="prd_lead">অর্ডার বাটনে চাপলে WhatsApp-এ প্রোডাক্টের বিবরণ যাবে; পেমেন্ট যাচাইয়ের পর আলাদাভাবে ফাইল পাঠানো হবে।</p>
+      <div class="grid-3" id="productGrid"></div>
+    </div>
+  </section>
 
-    <section id="products" style="margin-bottom:40px;">
-      <div class="sec-head"><h2 data-bn="ডিজিটাল প্রোডাক্ট" data-en="Digital Products"></h2></div>
-      <div class="grid" id="productsGrid"></div>
-    </section>
-
-    <section id="faq">
-      <div class="sec-head"><h2>FAQ</h2></div>
-      <div id="faqList"></div>
-    </section>
-  </main>
+  <section id="process">
+    <div class="container">
+      <h2 data-i18n="prc_title">How Processing Works</h2>
+      <div id="processList"></div>
+      <div class="notice" style="margin-top:16px;" data-i18n="note"></div>
+    </div>
+  </section>
 
   <footer id="contact">
-    <div class="foot-grid">
-      <div><h4>vaTax Advisory</h4><p id="footerAddress"></p></div>
-      <div><h4>Contact</h4><p>Phone/WhatsApp: <a id="footerPhone"></a></p><p>Email: <a id="footerEmail"></a></p></div>
-      <div><h4>Social</h4><p><a id="footerFb" target="_blank">Facebook Page</a></p></div>
+    <div class="container" id="footerBox">
+      <strong>vaTax</strong> — Proprietor: Rizvi Ahmed CA(CC), ITP<br />
+      WhatsApp (Text preferred): <a id="ftWa" href="https://wa.me/8801580571353" target="_blank" rel="noopener noreferrer">01580571353</a> &nbsp;|&nbsp;
+      Email: <a id="ftEmail" href="mailto:rizvi.vattax@gmail.com">rizvi.vattax@gmail.com</a><br />
+      <span data-i18n="hours">Office Hours: Sat–Thu, 10:00 AM – 6:00 PM (Closed on Fridays & public holidays)</span>
+      <button type="button" class="edit-trigger" onclick="requestEditorAccess()">Edit Module</button>
     </div>
-    <div class="foot-note" id="footerDisclaimer"></div>
   </footer>
 
-  <button class="chat-fab" onclick="toggleChat()">💬</button>
-  <div class="chat-pop" id="chatPop">
-    <div class="chat-hd"><span>vaTax Desk</span><button style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;" onclick="toggleChat()">×</button></div>
-    <div class="chat-bd" id="chatBd">
-      <div class="msg">Hi! How can we help with Tax, VAT, or VDS/TDS?</div>
-      <div class="chips">
-        <button class="chip" onclick="botSay('vds')">VDS/TDS হিসাব</button>
-        <button class="chip" onclick="botSay('deadline')">ডেডলাইন</button>
-        <a class="chip" id="chatWa" target="_blank">WhatsApp</a>
+  <button type="button" class="vx-fab" onclick="vxToggle()">💬 vaTax Assistant</button>
+  <div class="vx-panel" id="vxPanel" aria-live="polite">
+    <div class="vx-hdr">
+      <div><strong>vaTax Assistant</strong><br /><small data-i18n="bot_sub">Services • Bookkeeping • Products</small></div>
+      <button type="button" class="vx-close" onclick="vxToggle()">×</button>
+    </div>
+    <div class="vx-chips">
+      <button type="button" class="vx-chip" onclick="vxQuick('services')" data-i18n="chip_srv">সার্ভিস ও ফি</button>
+      <button type="button" class="vx-chip" onclick="vxQuick('products')" data-i18n="chip_prd">ইবুক ও ফর্ম</button>
+      <button type="button" class="vx-chip" onclick="vxQuick('contact')" data-i18n="chip_cnt">যোগাযোগ</button>
+    </div>
+    <div class="vx-msgs" id="vxMsgs"></div>
+    <form class="vx-form" onsubmit="vxSend(event)">
+      <input id="vxInput" placeholder="Ask / প্রশ্ন লিখুন..." required />
+      <button type="submit" data-i18n="send">পাঠান</button>
+    </form>
+  </div>
+
+  <!-- PIN Lock Modal -->
+  <div class="pin-backdrop" id="pinBackdrop" role="dialog" aria-modal="true" aria-label="PIN Verification">
+    <div class="pin-box">
+      <div class="pin-hdr">
+        <strong>Edit Module PIN</strong>
+        <button type="button" class="vx-close" onclick="closePinModal()">×</button>
+      </div>
+      <form class="pin-body" onsubmit="verifyPin(event)">
+        <label for="pinInput">Enter PIN to unlock editor</label>
+        <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" required />
+        <div class="pin-err" id="pinErr"></div>
+        <div class="pin-actions">
+          <button type="button" class="ed-btn" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="ed-btn primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full Edit Module -->
+  <div class="ed-backdrop" id="edBackdrop" role="dialog" aria-modal="true" aria-label="vaTax Edit Module">
+    <div class="ed-modal">
+      <div class="ed-top">
+        <div><strong>vaTax Full Edit Module</strong> <span style="font-size:12px;color:#99F6E4;">(Apply & Download index.html for GitHub)</span></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="ed-btn" onclick="lockEditor()">Lock</button>
+          <button type="button" class="vx-close" onclick="closeEditor()">×</button>
+        </div>
+      </div>
+      <div class="ed-tabs">
+        <button type="button" class="ed-tab active" data-tab="services" onclick="switchTab('services')">Services</button>
+        <button type="button" class="ed-tab" data-tab="products" onclick="switchTab('products')">Digital Products</button>
+        <button type="button" class="ed-tab" data-tab="process" onclick="switchTab('process')">Processing Steps</button>
+        <button type="button" class="ed-tab" data-tab="general" onclick="switchTab('general')">Notice & Contact</button>
+        <button type="button" class="ed-tab" data-tab="json" onclick="switchTab('json')">JSON Backup</button>
+      </div>
+      <div class="ed-body" id="edBody"></div>
+      <div class="ed-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="ed-btn danger" onclick="resetDefaults()">Reset Default</button>
+          <button type="button" class="ed-btn" onclick="copyHtml()">Copy index.html</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="ed-btn" onclick="applyEdits()">Apply to Page</button>
+          <button type="button" class="ed-btn primary" onclick="downloadHtml()">Download index.html</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const APPS_SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbwwBi3RbggxpZp9g2nc00QtJmVMjQwNdKfqsfB1TQfKnUjBB0fiWlIQwWn5qyhD6fC0/exec';
-    const LOCK_BRAND_ASSETS = true;
-    const DRIVE_LOGO_URL = 'https://drive.google.com/thumbnail?id=1IHg0B8KqvVHySXgi5bwz54FsePVKRgUH&sz=w1000';
-    // Self-contained SVG background (no external upload needed, zero 404 risk)
-    const HERO_BG_IMAGE = 'data:image/svg+xml,' + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" fill="none">
-        <rect width="1440" height="600" fill="#08223f"/>
-        <circle cx="1090" cy="260" r="240" fill="#0ea5e9" opacity="0.14"/>
-        <g opacity="0.52" stroke="#7dd3fc" stroke-width="2">
-          <rect x="650" y="135" width="165" height="225" rx="14" fill="#0f3966"/>
-          <line x1="678" y1="178" x2="785" y2="178" stroke="#bae6fd" stroke-width="3"/>
-          <line x1="678" y1="208" x2="760" y2="208"/>
-          <line x1="678" y1="238" x2="780" y2="238"/>
-          <rect x="678" y="268" width="108" height="62" rx="8" fill="#09294b"/>
-          <rect x="840" y="175" width="190" height="215" rx="14" fill="#103f70"/>
-          <polyline points="868,332 908,288 946,308 1000,232" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <circle cx="1000" cy="232" r="6" fill="#fde047" stroke="none"/>
-          <rect x="745" y="388" width="150" height="125" rx="12" fill="#0b2f57"/>
-          <rect x="765" y="408" width="110" height="24" rx="5" fill="#1e293b" stroke="none"/>
-          <g fill="#38bdf8" stroke="none">
-            <rect x="765" y="446" width="28" height="20" rx="4"/>
-            <rect x="806" y="446" width="28" height="20" rx="4"/>
-            <rect x="847" y="446" width="28" height="20" rx="4"/>
-            <rect x="765" y="476" width="28" height="20" rx="4"/>
-            <rect x="806" y="476" width="28" height="20" rx="4"/>
-            <rect x="847" y="476" width="28" height="20" rx="4"/>
-          </g>
-        </g>
-        <circle cx="818" cy="132" r="24" fill="#16a34a" opacity="0.9"/>
-        <path d="M807 132l8 8 15-17" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    `);
+    const EDIT_PIN = "35085";
+    const STORAGE_KEY = "vatax_site_config_v4";
+    let isUnlocked = false;
 
-    if (HERO_BG_IMAGE) {
-      document.querySelector('.hero').style.setProperty('--hero-bg-img', `url("${HERO_BG_IMAGE}")`);
-    }
+    /* 15-Second Banner Theme Rotator */
+    const bannerThemes = ["theme-emerald", "theme-slate", "theme-teal"];
+    let bannerIdx = 0;
+    const bannerEl = document.getElementById("vxBanner");
+    setInterval(() => {
+      bannerEl.classList.remove(bannerThemes[bannerIdx]);
+      bannerIdx = (bannerIdx + 1) % bannerThemes.length;
+      bannerEl.classList.add(bannerThemes[bannerIdx]);
+    }, 15000);
 
-    const FALLBACK = {
-      settings: {
-        brandName: 'vaTax', owner: 'Rizvi Ahmed CA(CC), ITP',
-        badgeBN: '✔ Verified ITP', badgeEN: '✔ Verified ITP',
-        tagline: 'Tax, VAT & Compliance Advisory', slogan: 'Compliance Reduces Your Business Cost',
-        established: '2025', clientsCount: '50+',
-        address: '01No., Islambag Zame Moszid Road, Daulatpur, Khulna-9202.',
-        email: 'rizvi.vattax@gmail.com', phone: '8801580571353', whatsapp: '8801580571353',
-        facebook: 'https://www.facebook.com/share/1A7RjktZPL/',
-        logoImageUrl: DRIVE_LOGO_URL,
-        disclaimerBN: 'এই ওয়েবসাইটে সরাসরি কোনো নথি আদান-প্রদান করা হয় না। প্রয়োজনীয় কাগজপত্র অনুমোদিত email-এ শেয়ার করুন।',
-        disclaimerEN: 'No documents are exchanged directly on this website. Please share required papers only via the approved email.',
-        annualTaxDate: '11-30',
-        defaultBill: 10000, defaultVdsRate: 15, defaultTdsRate: 5, defaultVatMode: 'including'
-      },
-      services: [],
-      products: [],
-      faqs: []
+    const DEFAULT_CONFIG = {
+      whatsapp: "8801580571353",
+      email: "rizvi.vattax@gmail.com",
+      proprietor: "Rizvi Ahmed CA(CC), ITP",
+      hours_bn: "Office Hours: Sat–Thu, 10:00 AM – 6:00 PM (Closed on Fridays & public holidays)",
+      hours_en: "Office Hours: Sat–Thu, 10:00 AM – 6:00 PM (Closed on Fridays & public holidays)",
+      note_bn: "<strong>গুরুত্বপূর্ণ নোট:</strong> সাধারণ পরামর্শ বা ডিজিটাল প্রোডাক্টের অর্ডারের জন্য WhatsApp বা ইমেইলে যোগাযোগ করুন।<br />ডকুমেন্ট প্রদানের জন্য শুধুমাত্র ইমেইল ব্যবহার করুন।",
+      note_en: "<strong>Important Notice:</strong> For general inquiries or digital product orders, contact via WhatsApp or email.<br />Please use only email to send documents.",
+      services: [
+        {
+          bn: { title: "Monthly VAT & VDS Compliance", fee: "Starting Fee: Scope-based / Monthly Retainer", desc: "মাসিক ভ্যাট ও ভিডিএস কমপ্লায়েন্সের ধারাবাহিক পরামর্শ ও প্রস্তুতি।", items: ["Compliance advisory & rule guidance", "BIN/TIN handling notes (Nill where applicable)", "Filing readiness checklist & calendar reminder"] },
+          en: { title: "Monthly VAT & VDS Compliance", fee: "Starting Fee: Scope-based / Monthly Retainer", desc: "Ongoing advisory and preparation for monthly VAT and VDS compliance.", items: ["Compliance advisory & rule guidance", "BIN/TIN handling notes (Nill where applicable)", "Filing readiness checklist & calendar reminder"] }
+        },
+        {
+          bn: { title: "TDS & Income Tax Advisory", fee: "Starting Fee: Scope-based / Per Assignment", desc: "Income Tax Act - 2023 অনুযায়ী সেকশনভিত্তিক পরামর্শ ও কর পরিকল্পনা।", items: ["Section-wise rate guidance (Act 2023)", "Return & compliance planning", "Corporate & individual guidance"] },
+          en: { title: "TDS & Income Tax Advisory", fee: "Starting Fee: Scope-based / Per Assignment", desc: "Section-wise guidance and tax planning under Income Tax Act - 2023.", items: ["Section-wise rate guidance (Act 2023)", "Return & compliance planning", "Corporate & individual guidance"] }
+        },
+        {
+          bn: { title: "Bookkeeping & Return Support", fee: "Starting Fee: Monthly / Case-by-case", desc: "নিয়মিত হিসাবরক্ষণ, লেজার সাজানো ও রিটার্ন সহায়তার নোট প্রস্তুত।", items: ["Ledger & journal organization", "Income Tax Act - 2023 section mapping", "Confidential consultation"] },
+          en: { title: "Bookkeeping & Return Support", fee: "Starting Fee: Monthly / Case-by-case", desc: "Ledger structuring, bookkeeping support, and return preparation notes.", items: ["Ledger & journal organization", "Income Tax Act - 2023 section mapping", "Confidential consultation"] }
+        },
+        {
+          bn: { title: "BIN / TIN Registration & Update", fee: "Starting Fee: Per Application / Scope-based", desc: "নতুন নিবন্ধন, প্রোফাইল আপডেট ও প্রয়োজনীয় ডকুমেন্ট চেকলিস্ট।", items: ["Eligibility & required info checklist", "Profile amendment guidance", "Post-registration compliance notes"] },
+          en: { title: "BIN / TIN Registration & Update", fee: "Starting Fee: Per Application / Scope-based", desc: "New registration guidance, profile updates, and document checklists.", items: ["Eligibility & required info checklist", "Profile amendment guidance", "Post-registration compliance notes"] }
+        },
+        {
+          bn: { title: "Notice Reply & Review Support", fee: "Starting Fee: Case-by-case", desc: "বিভাগীয় চিঠি বা নোটিশের প্রাথমিক বিশ্লেষণ ও জবাবের খসড়া কাঠামো।", items: ["Issue review & timeline check", "Supporting point checklist", "Representation coordination note"] },
+          en: { title: "Notice Reply & Review Support", fee: "Starting Fee: Case-by-case", desc: "Initial review of tax/VAT notices and structured reply outlines.", items: ["Issue review & timeline check", "Supporting point checklist", "Representation coordination note"] }
+        },
+        {
+          bn: { title: "Payroll TDS & Reconciliation", fee: "Starting Fee: Monthly / Scope-based", desc: "বেতন ও ভেন্ডর পেমেন্টে TDS/VDS যাচাই এবং মাসিক সমন্বয়।", items: ["Salary & vendor TDS rate check", "Monthly ledger reconciliation", "Summary report for management"] },
+          en: { title: "Payroll TDS & Reconciliation", fee: "Starting Fee: Monthly / Scope-based", desc: "Payroll and vendor withholding checks with monthly reconciliation.", items: ["Salary & vendor TDS rate check", "Monthly ledger reconciliation", "Summary report for management"] }
+        }
+      ],
+      products: [
+        { id: "ebook-vds-tds", bn: { name: "VDS & TDS প্র্যাকটিক্যাল ইবুক", meta: "PDF • আপডেটেড গাইড", price: "৳ [দাম লিখুন]", desc: "বিধি ও কমপ্লায়েন্সের সহজ নির্দেশিকা।" }, en: { name: "VDS & TDS Practical Ebook", meta: "PDF • Updated Guide", price: "BDT [Set Price]", desc: "Practical guide to rules & compliance." } },
+        { id: "form-pack", bn: { name: "রেডিমেড কমপ্লায়েন্স ফর্ম প্যাক", meta: "DOCX / XLSX", price: "৳ [দাম লিখুন]", desc: "ভেন্ডর ডিক্লারেশন ও অভ্যন্তরীণ ফরম্যাট।" }, en: { name: "Compliance Form Pack", meta: "DOCX / XLSX", price: "BDT [Set Price]", desc: "Vendor declaration & internal templates." } },
+        { id: "bookkeeping-sheet", bn: { name: "বুককিপিং ও সেকশন ট্র্যাকার", meta: "Excel Template", price: "৳ [দাম লিখুন]", desc: "Income Tax Act - 2023 অনুযায়ী লেজার টেমপ্লেট।" }, en: { name: "Bookkeeping & Section Tracker", meta: "Excel Template", price: "BDT [Set Price]", desc: "Ledger template aligned with Income Tax Act - 2023." } }
+      ],
+      steps_bn: [
+        ["১. স্কোপ ও ফি নিশ্চিতকরণ", "WhatsApp বা ইমেইলে কাজের ধরন জানালে প্রাক্কলিত ফি ও সময় জানানো হয়।"],
+        ["২. ডকুমেন্ট ও পরামর্শ", "সাধারণ পরামর্শের পর ডকুমেন্ট প্রদানের জন্য শুধুমাত্র ইমেইল ব্যবহার করুন।"],
+        ["৩. খসড়া ও সমন্বয়", "নির্ধারিত নির্দেশনা অনুযায়ী সামারি ও নোট প্রস্তুত করা হয়।"],
+        ["৪. ডেলিভারি ও ফলো-আপ", "অনুমোদনের পর চূড়ান্ত আউটপুট ও পরবর্তী করণীয় জানানো হয়।"]
+      ],
+      steps_en: [
+        ["1. Scope & Fee Confirmation", "Estimated fee and timeline are shared once work scope is reviewed."],
+        ["2. Documents & Advisory", "After initial inquiry, use only email to send documents."],
+        ["3. Draft & Alignment", "Summaries and notes are prepared per agreed guidelines."],
+        ["4. Delivery & Follow-up", "Final output and upcoming reminders are shared after approval."]
+      ]
     };
 
-    let DATA = FALLBACK, LANG = 'en';
-
-    function normalizePhone(v) {
-      return String(v || '8801580571353').replace(/\D/g, '');
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_CONFIG);
+        return Object.assign(structuredClone(DEFAULT_CONFIG), JSON.parse(raw));
+      } catch (_) {
+        return structuredClone(DEFAULT_CONFIG);
+      }
     }
 
-    function formatEstablished(v) {
-      if (!v) return '2025';
-      const str = String(v).trim();
-      const yearMatch = str.match(/\b(19|20)\d{2}\b/);
-      return yearMatch ? yearMatch[0] : str;
-    }
+    let CONFIG = loadConfig();
+    let lang = "bn";
+    let activeTab = "services";
+    let draft = null;
 
-    function setLang(lang) {
-      LANG = lang;
-      document.documentElement.lang = lang;
-      document.getElementById('btn-bn').classList.toggle('active', lang === 'bn');
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      render();
-    }
-
-    function safeImg(url, alt, fallbackText) {
-      const bust = url.includes('?') ? `${url}&v=${Date.now()}` : `${url}?v=${Date.now()}`;
-      return `<img src="${bust}" alt="${alt}" onerror="this.outerHTML='<span>${fallbackText}</span>';" />`;
+    function getI18N() {
+      return {
+        bn: {
+          nav_services: "Services & Fees", nav_products: "Digital Products", nav_process: "Processing", nav_contact: "Contact",
+          badge: "Tax & VAT Advisory • Bangladesh",
+          hero_title: "VAT, VDS, TDS & Income Tax Consultancy",
+          hero_desc: "ব্যবসায়িক প্রতিষ্ঠান, কর্পোরেট শাখা ও ব্যক্তিগত করদাতাদের জন্য কমপ্লায়েন্স পরামর্শ, বুককিপিং সহায়তা এবং রেডিমেড ডিজিটাল রিসোর্স।",
+          btn_wa: "WhatsApp (Text Only)", btn_shop: "Ebooks & Forms",
+          srv_title: "Services & Fee Structure", srv_lead: "কাজের পরিধি ও নির্ধারিত স্কোপ অনুযায়ী চূড়ান্ত ফি নির্ধারিত হয়।",
+          prd_title: "Digital Products (Ebooks & Forms)",
+          prd_lead: "অর্ডার বাটনে চাপলে WhatsApp-এ প্রোডাক্টের বিবরণ যাবে; পেমেন্ট যাচাইয়ের পর আলাদাভাবে ফাইল পাঠানো হবে।",
+          order_btn: "Order via WhatsApp",
+          prc_title: "How Processing Works",
+          note: CONFIG.note_bn,
+          hours: CONFIG.hours_bn,
+          bot_sub: "Services • Bookkeeping • Products", chip_srv: "সার্ভিস ও ফি", chip_prd: "ইবুক ও ফর্ম", chip_cnt: "যোগাযোগ", send: "পাঠান",
+          bot_hello: "আসসালামু আলাইকুম! vaTax-এ স্বাগতম। সাধারণ পরামর্শ বা অর্ডারের জন্য WhatsApp বা ইমেইলে যোগাযোগ করুন।\nডকুমেন্ট প্রদানের জন্য শুধুমাত্র ইমেইল ব্যবহার করুন।"
+        },
+        en: {
+          nav_services: "Services & Fees", nav_products: "Digital Products", nav_process: "Processing", nav_contact: "Contact",
+          badge: "Tax & VAT Advisory • Bangladesh",
+          hero_title: "VAT, VDS, TDS & Income Tax Consultancy",
+          hero_desc: "Compliance advisory, bookkeeping support, and ready-to-use digital resources for businesses and taxpayers.",
+          btn_wa: "WhatsApp (Text Only)", btn_shop: "Ebooks & Forms",
+          srv_title: "Services & Fee Structure", srv_lead: "Final fees depend on agreed scope and service requirements.",
+          prd_title: "Digital Products (Ebooks & Forms)",
+          prd_lead: "Clicking Order opens WhatsApp with product details; files are delivered separately after payment verification.",
+          order_btn: "Order via WhatsApp",
+          prc_title: "How Processing Works",
+          note: CONFIG.note_en,
+          hours: CONFIG.hours_en,
+          bot_sub: "Services • Bookkeeping • Products", chip_srv: "Services & Fees", chip_prd: "Ebooks & Forms", chip_cnt: "Contact", send: "Send",
+          bot_hello: "Welcome to vaTax! For general inquiries or orders, contact via WhatsApp or email.\nPlease use only email to send documents."
+        }
+      };
     }
 
     function render() {
-      const s = DATA.settings || {};
-      const phoneRaw = normalizePhone(s.phone);
-      const waRaw = normalizePhone(s.whatsapp || s.phone);
-      const fb = s.facebook || 'https://www.facebook.com/share/1A7RjktZPL/';
-      const brandName = s.brandName || 'vaTax';
-      const sloganText = s.slogan || 'Compliance Reduces Your Business Cost';
-
-      document.getElementById('brandName').textContent = brandName;
-      document.getElementById('heroBrand').textContent = brandName;
-      document.getElementById('cardTitle').textContent = `${brandName} ADVISORY`;
-      document.getElementById('brandTag').textContent = s.tagline || 'Tax, VAT & Compliance Advisory';
-      document.getElementById('badgeText').textContent = (LANG === 'bn' ? (s.badgeBN || '') : (s.badgeEN || '')).trim();
-      document.getElementById('ownerHeading').textContent = (LANG === 'bn' ? 'পরিচালনায়: ' : 'Led by ') + (s.owner || 'Rizvi Ahmed CA(CC), ITP');
-      document.getElementById('heroSlogan').textContent = `“${sloganText}”`;
-      document.getElementById('cardSlogan').textContent = `“${sloganText}”`;
-      document.getElementById('kpiClients').textContent = s.clientsCount || '50+';
-      document.getElementById('kpiEst').textContent = formatEstablished(s.established);
-      document.getElementById('bannerTitle').textContent = `${brandName} — ${s.tagline || 'Tax, VAT & Compliance Advisory'}`;
-      document.getElementById('bannerSub').textContent = sloganText;
-
-      const logoSrc = s.logoImageUrl || DRIVE_LOGO_URL;
-      document.getElementById('navLogo').innerHTML = safeImg(logoSrc, brandName, brandName);
-      document.getElementById('cardLogo').innerHTML = safeImg(logoSrc, brandName, brandName);
-
-      const waUrl = `https://wa.me/${waRaw}?text=${encodeURIComponent('Hello vaTax, I would like to book a Tax/VAT appointment.')}`;
-      document.getElementById('waTop').href = waUrl;
-      document.getElementById('waHero').href = waUrl;
-      document.getElementById('waBanner').href = waUrl;
-      document.getElementById('chatWa').href = waUrl;
-      document.getElementById('callTop').href = `tel:+${phoneRaw}`;
-      document.getElementById('callTop').textContent = `📞 ${phoneRaw}`;
-
-      document.querySelectorAll('[data-bn]').forEach(el => {
-        el.textContent = el.getAttribute(`data-${LANG}`);
+      const t = getI18N()[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k]) el.innerHTML = t[k];
       });
+      document.getElementById("heroWaBtn").href = `https://wa.me/${CONFIG.whatsapp}?text=Hello%20vaTax%2C%20I%20need%20consultancy.`;
+      document.getElementById("ftWa").href = `https://wa.me/${CONFIG.whatsapp}`;
+      document.getElementById("ftWa").textContent = CONFIG.whatsapp.replace(/^88/, "");
+      document.getElementById("ftEmail").href = `mailto:${CONFIG.email}`;
+      document.getElementById("ftEmail").textContent = CONFIG.email;
 
-      document.getElementById('servicesGrid').innerHTML = (DATA.services || []).map(srv => {
-        const title = LANG === 'bn' ? srv.Title_BN : srv.Title_EN;
-        const list = String(LANG === 'bn' ? srv.Checklist_BN : srv.Checklist_EN || '').split(',').map(x => x.trim()).filter(Boolean);
-        return `<div class="card"><h3>${title}</h3><ul>${list.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
-      }).join('');
+      document.getElementById("serviceGrid").innerHTML = CONFIG.services.map(s => {
+        const item = s[lang];
+        return `<div class="card"><h3>${item.title}</h3><div class="price">${item.fee}</div><p class="desc">${item.desc}</p><ul>${item.items.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+      }).join("");
 
-      document.getElementById('productsGrid').innerHTML = (DATA.products || []).map(p => {
-        const msg = encodeURIComponent(`Order: ${p.Title} (${p.Price_BDT} BDT)`);
-        return `<div class="card"><div><h3>${p.Title}</h3><p style="font-size:13.5px;color:#475569;">${LANG === 'bn' ? p.Desc_BN : p.Desc_EN}</p><div class="price">৳ ${p.Price_BDT}</div></div><a class="btn btn-green" target="_blank" href="https://wa.me/${waRaw}?text=${msg}">${LANG === 'bn' ? 'WhatsApp-এ অর্ডার' : 'Order on WhatsApp'}</a></div>`;
-      }).join('');
+      const steps = lang === "bn" ? CONFIG.steps_bn : CONFIG.steps_en;
+      document.getElementById("processList").innerHTML = steps.map(
+        ([h, d]) => `<div class="step"><strong>${h}</strong><br />${d}</div>`
+      ).join("");
 
-      document.getElementById('faqList').innerHTML = (DATA.faqs || []).map(f => (
-        `<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${LANG === 'bn' ? f.Q_BN : f.Q_EN}</span><span>+</span></button><div class="faq-a">${LANG === 'bn' ? f.A_BN : f.A_EN}</div></div>`
-      )).join('');
+      document.getElementById("productGrid").innerHTML = CONFIG.products.map(p => {
+        const item = p[lang];
+        const msg = encodeURIComponent(`Hello vaTax, I want to order: ${item.name} (${item.price})`);
+        return `<div class="card"><div class="meta">${item.meta}</div><h3>${item.name}</h3><p class="desc">${item.desc}</p><div class="price">${item.price}</div><div class="spacer"></div><a class="btn btn-dark" href="https://wa.me/${CONFIG.whatsapp}?text=${msg}" target="_blank" rel="noopener noreferrer">${t.order_btn}</a></div>`;
+      }).join("");
 
-      document.getElementById('footerAddress').textContent = s.address || '';
-      document.getElementById('footerPhone').textContent = phoneRaw;
-      document.getElementById('footerPhone').href = `tel:+${phoneRaw}`;
-      document.getElementById('footerEmail').textContent = s.email || '';
-      document.getElementById('footerEmail').href = `mailto:${s.email || ''}`;
-      document.getElementById('footerFb').href = fb;
-      document.getElementById('footerDisclaimer').textContent = (LANG === 'bn' ? s.disclaimerBN : s.disclaimerEN || '').trim();
-
-      calculateTax();
-      updateCountdowns();
+      const msgs = document.getElementById("vxMsgs");
+      if (!msgs.dataset.init) {
+        vxAdd(t.bot_hello, "bot");
+        msgs.dataset.init = "1";
+      }
     }
 
-    function calculateTax() {
-      const amt = parseFloat(document.getElementById('billAmount').value) || 0;
-      const vdsR = parseFloat(document.getElementById('vdsRate').value) || 0;
-      const tdsR = parseFloat(document.getElementById('tdsRate').value) || 0;
-      const mode = document.querySelector('input[name="vatMode"]:checked').value;
-      const base = mode === 'including' ? amt / (1 + vdsR / 100) : amt;
-      const vds = mode === 'including' ? amt - base : base * (vdsR / 100);
-      const tds = base * (tdsR / 100);
-      document.getElementById('resBase').textContent = '৳ ' + base.toFixed(2);
-      document.getElementById('resVds').textContent = '৳ ' + vds.toFixed(2);
-      document.getElementById('resTds').textContent = '৳ ' + tds.toFixed(2);
-      document.getElementById('resNet').textContent = '৳ ' + (base - tds).toFixed(2);
+    function toggleLang() { lang = lang === "bn" ? "en" : "bn"; render(); }
+    function vxToggle() { document.getElementById("vxPanel").classList.toggle("open"); }
+    function vxAdd(text, who) {
+      const box = document.getElementById("vxMsgs");
+      const div = document.createElement("div");
+      div.className = "vx-msg " + who;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+    function vxQuick(key) {
+      if (key === "services") vxAdd(lang === "bn" ? "VAT/VDS, TDS, Bookkeeping, BIN/TIN, Notice Support ও Payroll TDS — নির্ধারিত স্কোপ অনুযায়ী ফি নির্ধারিত হয়।" : "VAT/VDS, TDS, Bookkeeping, BIN/TIN, Notice Support & Payroll TDS — scope-based fees.", "bot");
+      if (key === "products") vxAdd(lang === "bn" ? "Digital Products সেকশন থেকে ইবুক বা ফর্ম প্যাকের Order via WhatsApp বাটনে চাপুন।" : "Use Order via WhatsApp in Digital Products to request ebooks or forms.", "bot");
+      if (key === "contact") vxAdd(`WhatsApp (text/order): ${CONFIG.whatsapp.replace(/^88/, "")}\nEmail (documents only): ${CONFIG.email}`, "bot");
+    }
+    function vxSend(e) {
+      e.preventDefault();
+      const inp = document.getElementById("vxInput");
+      const q = inp.value.trim();
+      if (!q) return;
+      vxAdd(q, "user");
+      inp.value = "";
+      if (/fee|vat|tds|bookkeep|service|bin|tin|notice|payroll|ফি|সার্ভিস|বুককিপিং/i.test(q)) return vxQuick("services");
+      if (/book|ebook|form|shop|ইবুক|ফর্ম/i.test(q)) return vxQuick("products");
+      return vxQuick("contact");
     }
 
-    function updateCountdowns() {
-      const now = new Date(), suf = LANG === 'bn' ? ' দিন' : 'd';
-      const s = DATA.settings || {};
-
-      let vat = new Date(now.getFullYear(), now.getMonth(), 15);
-      if (now > vat) vat = new Date(now.getFullYear(), now.getMonth() + 1, 15);
-      document.getElementById('cd-vat').textContent = Math.ceil((vat - now) / 86400000) + suf;
-
-      const qm = [0, 3, 6, 9];
-      let qtr = qm.map(m => new Date(now.getFullYear(), m, 25)).find(d => d > now) || new Date(now.getFullYear() + 1, 0, 25);
-      document.getElementById('cd-qtr').textContent = Math.ceil((qtr - now) / 86400000) + suf;
-
-      const rawAnn = String(s.annualTaxDate || '11-30').trim();
-      const [mm, dd] = rawAnn.split('-').map(Number);
-      const annMonth = (mm >= 1 && mm <= 12) ? mm - 1 : 10;
-      const annDay = (dd >= 1 && dd <= 31) ? dd : 30;
-
-      let ann = new Date(now.getFullYear(), annMonth, annDay);
-      if (now > ann) ann = new Date(now.getFullYear() + 1, annMonth, annDay);
-      document.getElementById('cd-annual').textContent = Math.ceil((ann - now) / 86400000) + suf;
+    /* PIN & Editor Module */
+    function requestEditorAccess() {
+      if (!EDIT_PIN || isUnlocked) return openEditor();
+      document.getElementById("pinErr").textContent = "";
+      const inp = document.getElementById("pinInput");
+      inp.value = "";
+      document.getElementById("pinBackdrop").classList.add("open");
+      setTimeout(() => inp.focus(), 40);
     }
-
-    function toggleChat() { document.getElementById('chatPop').classList.toggle('open'); }
-    function botSay(k) {
-      const bd = document.getElementById('chatBd');
-      const txt = k === 'vds'
-        ? (LANG === 'bn' ? 'ট্যাক্স ক্যালকুলেটরে ভ্যাটসহ/ভ্যাটছাড়া হিসাব দেখুন।' : 'Check Tax Calculator for VAT modes.')
-        : (LANG === 'bn' ? 'মাসিক ভ্যাট রিটার্ন প্রতি মাসের ১৫ তারিখের মধ্যে।' : 'Monthly VAT return is due on the 15th.');
-      const d = document.createElement('div'); d.className = 'msg'; d.textContent = txt;
-      bd.appendChild(d); bd.scrollTop = bd.scrollHeight;
+    function closePinModal() {
+      document.getElementById("pinBackdrop").classList.remove("open");
+      document.getElementById("pinErr").textContent = "";
     }
-
-    function applySiteData(data) {
-      if (!data || !data.settings || !Object.keys(data.settings).length) {
-        document.getElementById('syncStatus').textContent = 'Default';
+    function verifyPin(e) {
+      e.preventDefault();
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered !== EDIT_PIN) {
+        document.getElementById("pinErr").textContent = "Wrong PIN. Try again.";
         return;
       }
-      const mergedSettings = Object.assign({}, FALLBACK.settings, data.settings);
-      if (LOCK_BRAND_ASSETS) {
-        mergedSettings.logoImageUrl = FALLBACK.settings.logoImageUrl;
-        mergedSettings.slogan = FALLBACK.settings.slogan;
+      isUnlocked = true;
+      closePinModal();
+      openEditor();
+    }
+    function lockEditor() {
+      isUnlocked = false;
+      closeEditor();
+    }
+    function openEditor() {
+      draft = structuredClone(CONFIG);
+      activeTab = "services";
+      document.getElementById("edBackdrop").classList.add("open");
+      drawTabs();
+      drawEditorBody();
+    }
+    function closeEditor() { document.getElementById("edBackdrop").classList.remove("open"); }
+    function switchTab(tab) {
+      syncDraftFromDom();
+      activeTab = tab;
+      drawTabs();
+      drawEditorBody();
+    }
+    function drawTabs() {
+      document.querySelectorAll(".ed-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+    }
+    function esc(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+    function drawEditorBody() {
+      const body = document.getElementById("edBody");
+      if (activeTab === "services") {
+        body.innerHTML = draft.services.map((s, i) => `
+          <div class="ed-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>Service #${i + 1}</strong>
+              <button type="button" class="ed-btn danger" onclick="removeService(${i})">Remove</button>
+            </div>
+            <div class="ed-grid">
+              <div><label>Title (BN)</label><input data-s="${i}" data-l="bn" data-f="title" value="${esc(s.bn.title)}"></div>
+              <div><label>Title (EN)</label><input data-s="${i}" data-l="en" data-f="title" value="${esc(s.en.title)}"></div>
+              <div><label>Fee (BN)</label><input data-s="${i}" data-l="bn" data-f="fee" value="${esc(s.bn.fee)}"></div>
+              <div><label>Fee (EN)</label><input data-s="${i}" data-l="en" data-f="fee" value="${esc(s.en.fee)}"></div>
+              <div><label>Desc (BN)</label><input data-s="${i}" data-l="bn" data-f="desc" value="${esc(s.bn.desc)}"></div>
+              <div><label>Desc (EN)</label><input data-s="${i}" data-l="en" data-f="desc" value="${esc(s.en.desc)}"></div>
+              <div><label>Bullets (BN, one per line)</label><textarea data-s="${i}" data-l="bn" data-f="items">${esc(s.bn.items.join("\n"))}</textarea></div>
+              <div><label>Bullets (EN, one per line)</label><textarea data-s="${i}" data-l="en" data-f="items">${esc(s.en.items.join("\n"))}</textarea></div>
+            </div>
+          </div>`).join("") + `<button type="button" class="ed-btn" onclick="addService()">+ Add Service</button>`;
+      } else if (activeTab === "products") {
+        body.innerHTML = draft.products.map((p, i) => `
+          <div class="ed-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>Product #${i + 1}</strong>
+              <button type="button" class="ed-btn danger" onclick="removeProduct(${i})">Remove</button>
+            </div>
+            <div class="ed-grid">
+              <div><label>Name (BN)</label><input data-p="${i}" data-l="bn" data-f="name" value="${esc(p.bn.name)}"></div>
+              <div><label>Name (EN)</label><input data-p="${i}" data-l="en" data-f="name" value="${esc(p.en.name)}"></div>
+              <div><label>Price (BN)</label><input data-p="${i}" data-l="bn" data-f="price" value="${esc(p.bn.price)}"></div>
+              <div><label>Price (EN)</label><input data-p="${i}" data-l="en" data-f="price" value="${esc(p.en.price)}"></div>
+              <div><label>Meta (BN)</label><input data-p="${i}" data-l="bn" data-f="meta" value="${esc(p.bn.meta)}"></div>
+              <div><label>Meta (EN)</label><input data-p="${i}" data-l="en" data-f="meta" value="${esc(p.en.meta)}"></div>
+              <div><label>Desc (BN)</label><input data-p="${i}" data-l="bn" data-f="desc" value="${esc(p.bn.desc)}"></div>
+              <div><label>Desc (EN)</label><input data-p="${i}" data-l="en" data-f="desc" value="${esc(p.en.desc)}"></div>
+            </div>
+          </div>`).join("") + `<button type="button" class="ed-btn" onclick="addProduct()">+ Add Product</button>`;
+      } else if (activeTab === "process") {
+        body.innerHTML = `
+          <div class="ed-item">
+            <label>Steps (BN — format: Title | Description per line)</label>
+            <textarea id="edStepsBn" style="min-height:140px;">${esc(draft.steps_bn.map(x => x.join(" | ")).join("\n"))}</textarea>
+          </div>
+          <div class="ed-item">
+            <label>Steps (EN — format: Title | Description per line)</label>
+            <textarea id="edStepsEn" style="min-height:140px;">${esc(draft.steps_en.map(x => x.join(" | ")).join("\n"))}</textarea>
+          </div>`;
+      } else if (activeTab === "general") {
+        body.innerHTML = `
+          <div class="ed-grid">
+            <div><label>WhatsApp (with 88)</label><input id="edWa" value="${esc(draft.whatsapp)}"></div>
+            <div><label>Email</label><input id="edEmail" value="${esc(draft.email)}"></div>
+          </div>
+          <div class="ed-item" style="margin-top:12px;">
+            <label>Notice (BN)</label><textarea id="edNoteBn">${esc(draft.note_bn)}</textarea>
+            <label style="margin-top:8px;">Notice (EN)</label><textarea id="edNoteEn">${esc(draft.note_en)}</textarea>
+          </div>`;
+      } else if (activeTab === "json") {
+        body.innerHTML = `<label>JSON Config (Copy / Paste to backup or restore)</label><textarea id="edJson" style="min-height:280px;font-family:monospace;">${esc(JSON.stringify(draft, null, 2))}</textarea>`;
       }
-      DATA = Object.assign({}, FALLBACK, data, { settings: mergedSettings });
-      const s = DATA.settings;
-      if (s.defaultBill !== undefined) document.getElementById('billAmount').value = s.defaultBill;
-      if (s.defaultVdsRate !== undefined) document.getElementById('vdsRate').value = s.defaultVdsRate;
-      if (s.defaultTdsRate !== undefined) document.getElementById('tdsRate').value = s.defaultTdsRate;
-      if (s.defaultVatMode) {
-        const r = document.querySelector(`input[name="vatMode"][value="${s.defaultVatMode}"]`);
-        if (r) r.checked = true;
+    }
+
+    function syncDraftFromDom() {
+      if (!draft) return;
+      if (activeTab === "services") {
+        document.querySelectorAll("[data-s]").forEach(el => {
+          const i = +el.dataset.s, l = el.dataset.l, f = el.dataset.f;
+          draft.services[i][l][f] = f === "items" ? el.value.split("\n").map(x => x.trim()).filter(Boolean) : el.value;
+        });
+      } else if (activeTab === "products") {
+        document.querySelectorAll("[data-p]").forEach(el => {
+          const i = +el.dataset.p, l = el.dataset.l, f = el.dataset.f;
+          draft.products[i][l][f] = el.value;
+        });
+      } else if (activeTab === "process") {
+        const parseSteps = id => (document.getElementById(id)?.value || "").split("\n").map(line => {
+          const [h, ...rest] = line.split("|");
+          return [(h || "").trim(), rest.join("|").trim()];
+        }).filter(([h, d]) => h || d);
+        draft.steps_bn = parseSteps("edStepsBn");
+        draft.steps_en = parseSteps("edStepsEn");
+      } else if (activeTab === "general") {
+        draft.whatsapp = document.getElementById("edWa").value.trim();
+        draft.email = document.getElementById("edEmail").value.trim();
+        draft.note_bn = document.getElementById("edNoteBn").value;
+        draft.note_en = document.getElementById("edNoteEn").value;
+      } else if (activeTab === "json") {
+        try { draft = Object.assign(structuredClone(DEFAULT_CONFIG), JSON.parse(document.getElementById("edJson").value)); } catch (_) {}
       }
+    }
+
+    function addService() {
+      syncDraftFromDom();
+      draft.services.push({ bn: { title: "নতুন সার্ভিস", fee: "Scope-based", desc: "বিস্তারিত লিখুন।", items: ["পয়েন্ট ১"] }, en: { title: "New Service", fee: "Scope-based", desc: "Add details.", items: ["Point 1"] } });
+      drawEditorBody();
+    }
+    function removeService(i) { syncDraftFromDom(); draft.services.splice(i, 1); drawEditorBody(); }
+    function addProduct() {
+      syncDraftFromDom();
+      draft.products.push({ id: "item-" + Date.now(), bn: { name: "নতুন প্রোডাক্ট", meta: "PDF", price: "৳ [দাম লিখুন]", desc: "বিবরণ লিখুন।" }, en: { name: "New Product", meta: "PDF", price: "BDT [Set Price]", desc: "Add description." } });
+      drawEditorBody();
+    }
+    function removeProduct(i) { syncDraftFromDom(); draft.products.splice(i, 1); drawEditorBody(); }
+
+    function applyEdits() {
+      syncDraftFromDom();
+      CONFIG = structuredClone(draft);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(CONFIG));
       render();
-      document.getElementById('syncStatus').textContent = 'Synced ✓';
+      alert("Applied to page & saved in browser.");
+    }
+
+    function resetDefaults() {
+      if (!confirm("Reset all edits to default?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      CONFIG = structuredClone(DEFAULT_CONFIG);
+      draft = structuredClone(CONFIG);
+      render();
+      drawEditorBody();
+    }
+
+    function buildStandaloneHtml() {
+      syncDraftFromDom();
+      const cfg = structuredClone(draft);
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector("#edBackdrop")?.remove();
+      clone.querySelector("#pinBackdrop")?.remove();
+      const script = clone.querySelector("script:last-of-type");
+      const serialized = JSON.stringify(cfg, null, 2).replace(/<\/script>/gi, "<\\/script>");
+      const src = script.textContent.replace(
+        /const DEFAULT_CONFIG =[\s\S]*?function loadConfig\(\)/,
+        `const DEFAULT_CONFIG = ${serialized};\n    function loadConfig()`
+      );
+      script.textContent = src;
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
+
+    function downloadHtml() {
+      const html = buildStandaloneHtml();
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function copyHtml() {
+      const html = buildStandaloneHtml();
+      try { await navigator.clipboard.writeText(html); alert("Updated index.html copied!"); }
+      catch (_) { alert("Copy blocked by browser; use Download index.html."); }
     }
 
     render();
-
-    if (window.google && google.script && google.script.run) {
-      google.script.run
-        .withSuccessHandler(applySiteData)
-        .withFailureHandler(() => { document.getElementById('syncStatus').textContent = 'Default'; })
-        .getSiteData();
-    } else if (APPS_SCRIPT_EXEC_URL.includes('/exec')) {
-      const jsonUrl = `${APPS_SCRIPT_EXEC_URL}${APPS_SCRIPT_EXEC_URL.includes('?') ? '&' : '?'}format=json&_=${Date.now()}`;
-      fetch(jsonUrl, { cache: 'no-store' })
-        .then(res => {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(applySiteData)
-        .catch(() => { document.getElementById('syncStatus').textContent = 'Default'; });
-    } else {
-      document.getElementById('syncStatus').textContent = 'Default';
-    }
   </script>
 </body>
 </html>
