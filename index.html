@@ -42,17 +42,17 @@
       max-width: var(--max); margin: 0 auto; padding: 12px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
     .brand-mini {
-      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 10px;
       background: #ffffff; border: 1px solid #cbd5e1;
       color: var(--navy); font-weight: 800; font-size: 12px;
       display: grid; place-items: center; overflow: hidden; padding: 3px;
       box-shadow: 0 2px 8px rgba(15, 41, 74, 0.08);
     }
     .brand-mini img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-name { font-weight: 800; font-size: 18px; line-height: 1.05; white-space: nowrap; }
-    .brand-sub { font-size: 10px; color: #475569; font-weight: 700; letter-spacing: 0.4px; white-space: nowrap; }
+    .brand-name { font-weight: 800; font-size: 18px; line-height: 1.05; }
+    .brand-sub { font-size: 10px; color: #475569; font-weight: 700; letter-spacing: 0.4px; }
 
     .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
     .nav-links a {
@@ -61,7 +61,7 @@
     }
     .nav-links a:hover { color: var(--blue); border-bottom-color: var(--blue); }
 
-    .nav-cta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+    .nav-cta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .lang { display: inline-flex; background: var(--soft); padding: 3px; border-radius: 8px; }
     .lang button {
       border: none; background: transparent; padding: 4px 8px; border-radius: 6px;
@@ -286,49 +286,10 @@
     @media (max-width: 920px) {
       .hero-inner, .calc-box, .foot-grid { grid-template-columns: 1fr; }
       .fields { grid-template-columns: 1fr; }
-      header { max-height: 56px; overflow: hidden; }
-      .nav-inner { padding: 8px 12px; gap: 6px; flex-wrap: nowrap; height: 56px; }
-      .nav-links { display: none; }
-      .brand { gap: 7px; }
-      .brand-mini { width: 34px; height: 34px; }
-      .brand-name { font-size: 15px; }
-      .brand-sub { display: none; }
-      .nav-cta { gap: 5px; flex-wrap: nowrap; }
-      .lang { padding: 2px; }
-      .lang button { padding: 3px 6px; font-size: 10.5px; }
-      .btn { padding: 6px 9px; font-size: 11.5px; gap: 4px; }
-      #callTop { max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
     }
-    /* লোগো বক্স লকড */
-.vx-logo-lock,
-.vx-logo-lock * {
-  background: #FFFFFF !important;
-  filter: none !important;
-  isolation: isolate;
-}
-/* বাইরের কার্ড — ১৫ সেকেন্ডে ৩ ভ্যারিয়েন্ট */
-.vx-card {
-  transition: background 0.8s ease, border-color 0.8s ease, box-shadow 0.8s ease;
-  border: 2px solid transparent;
-}
-.vx-card.c-1 { background: #ECFDF5; border-color: #D97706; box-shadow: 0 22px 50px rgba(6, 78, 59, 0.22); }
-.vx-card.c-2 { background: #F8FAFC; border-color: #C59B27; box-shadow: 0 22px 50px rgba(15, 23, 42, 0.24); }
-.vx-card.c-3 { background: #F0FDFA; border-color: #0D9488; box-shadow: 0 22px 50px rgba(15, 61, 62, 0.22); }
   </style>
 </head>
-(() => {
-  const card = document.querySelector(".vx-card");
-  if (!card) return;
-  const variants = ["c-1", "c-2", "c-3"];
-  let i = 0;
-  card.classList.add(variants[0]);
-  setInterval(() => {
-    card.classList.remove(variants[i]);
-    i = (i + 1) % variants.length;
-    card.classList.add(variants[i]);
-  }, 15000);
-})();
-  <body>
+<body>
   <header>
     <div class="nav-inner">
       <a class="brand" href="#top">
