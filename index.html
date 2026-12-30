@@ -1,682 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>vaTax | Tax, VAT & Compliance Advisory</title>
-  <link rel="icon" href="https://drive.google.com/thumbnail?id=1IHg0B8KqvVHySXgi5bwz54FsePVKRgUH&sz=w1000" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #07192f;
-      --navy-2: #0d2b4e;
-      --blue: #1d63b8;
-      --teal: #0f766e;
-      --gold: #eab308;
-      --green: #16a34a;
-      --ink: #0f172a;
-      --muted: #cbd5e1;
-      --line: #cbd5e1;
-      --soft: #f1f5f9;
-      --bg: #ffffff;
-      --max: 1180px;
+      --navy: #0F172A;
+      --slate: #334155;
+      --muted: #64748B;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --accent: #0F766E;
+      --accent-soft: #F0FDFA;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-    }
-
-    header {
-      position: sticky; top: 0; z-index: 90;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .nav-inner {
-      max-width: var(--max); margin: 0 auto; padding: 12px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); min-width: 0; }
-    .brand-mini {
-      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
-      background: #ffffff; border: 1px solid #cbd5e1;
-      color: var(--navy); font-weight: 800; font-size: 12px;
-      display: grid; place-items: center; overflow: hidden; padding: 3px;
-      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.08);
-    }
-    .brand-mini img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-name { font-weight: 800; font-size: 18px; line-height: 1.05; white-space: nowrap; }
-    .brand-sub { font-size: 10px; color: #475569; font-weight: 700; letter-spacing: 0.4px; white-space: nowrap; }
-
-    .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .nav-links a {
-      text-decoration: none; color: var(--ink); font-size: 13.5px; font-weight: 600;
-      padding-bottom: 3px; border-bottom: 2px solid transparent;
-    }
-    .nav-links a:hover { color: var(--blue); border-bottom-color: var(--blue); }
-
-    .nav-cta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
-    .lang { display: inline-flex; background: var(--soft); padding: 3px; border-radius: 8px; }
-    .lang button {
-      border: none; background: transparent; padding: 4px 8px; border-radius: 6px;
-      font-size: 11.5px; font-weight: 700; cursor: pointer; color: var(--ink);
-    }
-    .lang button.active { background: var(--navy); color: #fff; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px;
-      border-radius: 8px; font-size: 13.5px; font-weight: 700; text-decoration: none;
-      border: 1.5px solid transparent; cursor: pointer; white-space: nowrap;
-    }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-gold { background: var(--gold); color: #0f172a; }
-    .btn-outline-light { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.35); }
-    .btn-outline { background: #fff; color: var(--ink); border-color: var(--line); }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 82% 25%, rgba(56, 189, 248, 0.22), transparent 45%),
-        linear-gradient(92deg, rgba(6, 20, 38, 0.97) 0%, rgba(9, 34, 63, 0.88) 54%, rgba(7, 29, 56, 0.58) 100%),
-        var(--hero-bg-img, none),
-        linear-gradient(135deg, #061426 0%, #0b2d56 58%, #07476d 100%);
-      background-size: cover;
-      background-position: right center;
-      color: #ffffff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 34px 24px 46px;
-    }
-    .hero::before {
-      content: "";
-      position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-      background-size: 22px 22px;
-      opacity: 0.24;
-    }
-    .hero > * { position: relative; z-index: 1; }
-
-    .hero-inner {
-      max-width: var(--max); margin: 0 auto;
-      display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 34px; align-items: center;
-    }
-
-    .hero-banner-box {
-      max-width: var(--max);
-      margin: 0 auto 22px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      border-radius: 16px;
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      box-shadow: 0 14px 32px rgba(2, 10, 22, 0.35);
-    }
-    .hero-banner-copy { min-width: 0; flex: 1 1 320px; }
-    .hero-banner-box h2 { font-size: clamp(18px, 2.2vw, 24px); font-weight: 800; line-height: 1.25; }
-    .hero-banner-box p { font-size: 13.5px; color: #dbeafe; margin-top: 4px; }
-
-    .hero-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .pill-tag {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 12px; font-weight: 700; color: #fde047;
-      background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(253, 224, 71, 0.4);
-      padding: 5px 12px; border-radius: 999px;
-    }
-    .est-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 700; color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(125, 211, 252, 0.32);
-      padding: 5px 12px; border-radius: 999px;
-    }
-    .est-pill strong { color: #ffffff; font-weight: 800; }
-
-    .hero h1 {
-      font-size: clamp(38px, 5vw, 56px); font-weight: 800;
-      color: #ffffff; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 6px;
-    }
-    .hero-role { font-size: 17px; font-weight: 700; color: #7dd3fc; margin-bottom: 6px; }
-
-    .slogan-highlight {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 4px 0 14px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      border-left: 4px solid var(--gold);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
-
-    .hero-desc { font-size: 14.5px; color: #e2e8f0; max-width: 600px; margin-bottom: 18px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 16px;
-      align-items: center;
-      padding-top: 2px;
-    }
-    .stat-item {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      padding: 8px 13px;
-      line-height: 1.25;
-    }
-    .stat-num { font-size: 19px; font-weight: 800; color: #ffffff; line-height: 1.15; }
-    .stat-lbl { font-size: 11.5px; color: #cbd5e1; font-weight: 600; margin-top: 2px; }
-
-    .brand-card {
-      background: rgba(255, 255, 255, 0.98); border: 1px solid #e2e8f0; border-radius: 22px;
-      padding: 24px; box-shadow: 0 22px 50px rgba(2, 10, 22, 0.42); text-align: center;
-    }
-    .brand-card-logo {
-      width: 112px; height: 112px; margin: 0 auto 12px; border-radius: 20px;
-      background: #ffffff; border: 1.5px solid #cbd5e1;
-      color: var(--navy); font-weight: 800; font-size: 24px;
-      display: grid; place-items: center; overflow: hidden; padding: 10px;
-      box-shadow: 0 8px 24px rgba(15, 41, 74, 0.08);
-    }
-    .brand-card-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-card h2 { font-size: 22px; font-weight: 800; color: var(--navy); }
-    .brand-card .slogan-badge {
-      display: inline-block;
-      margin: 8px 0 14px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
       color: var(--navy);
-      font-size: 13px;
-      font-weight: 800;
-      font-style: normal;
+      line-height: 1.6;
     }
-    .mini-dl { text-align: left; border-top: 1px solid #e2e8f0; padding-top: 10px; display: grid; gap: 7px; }
-    .mini-dl-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink); }
-    .mini-dl-row span:last-child { font-weight: 800; color: var(--blue); }
-
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 42px 24px 54px; }
-    .sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-    .sec-head h2 { font-size: 26px; font-weight: 800; color: var(--navy); }
-    .sec-head p { font-size: 13.5px; color: #475569; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .card {
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px;
-      box-shadow: 0 6px 20px rgba(15, 41, 74, 0.04);
-      display: flex; flex-direction: column; justify-content: space-between;
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .card h3 { font-size: 16.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
-    .card ul { margin-left: 18px; font-size: 13.5px; color: #475569; }
-    .price { font-size: 24px; font-weight: 800; color: var(--blue); margin: 12px 0; }
-
-    .calc-box {
-      background: var(--soft); border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px;
-    }
-    .modes { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .modes label {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
-      background: #fff; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .fields label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
-    .fields input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 14px; }
-    .calc-res { background: var(--navy); color: #fff; border-radius: 14px; padding: 22px; display: grid; gap: 12px; }
-    .calc-row { display: flex; justify-content: space-between; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 14px; }
-    .calc-row:last-child { border-bottom: none; padding-bottom: 0; font-size: 18px; font-weight: 800; color: #fde047; }
-
-    .faq-item { border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: #fff; }
-    .faq-q {
-      width: 100%; background: var(--soft); border: none; padding: 14px 18px;
-      display: flex; justify-content: space-between; font-weight: 700; color: var(--navy); cursor: pointer; text-align: left;
-    }
-    .faq-a { display: none; padding: 14px 18px; font-size: 14px; color: #475569; border-top: 1px solid #e2e8f0; }
-    .faq-item.open .faq-a { display: block; }
-
-    footer { background: var(--navy); color: #cbd5e1; padding: 36px 24px; font-size: 13.5px; }
-    .foot-grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    footer h4 { color: #fff; margin-bottom: 8px; }
-    footer a { color: #93c5fd; text-decoration: none; }
-    .foot-note { max-width: var(--max); margin: 22px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 12.5px; color: #94a3b8; }
-
-    .chat-fab {
-      position: fixed; right: 24px; bottom: 24px; z-index: 120;
-      width: 56px; height: 56px; border-radius: 999px; border: none;
-      background: #25d366; color: #fff; font-size: 24px; cursor: pointer;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
-    }
-    .chat-pop {
-      position: fixed; right: 24px; bottom: 90px; z-index: 120; width: 320px; max-width: calc(100vw - 32px);
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; display: none; flex-direction: column; overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.2);
-    }
-    .chat-pop.open { display: flex; }
-    .chat-hd { background: var(--navy); color: #fff; padding: 12px 15px; display: flex; justify-content: space-between; font-weight: 700; }
-    .chat-bd { padding: 13px; max-height: 240px; overflow-y: auto; font-size: 13px; background: #f8fafc; }
-    .msg { background: #fff; border: 1px solid #e2e8f0; padding: 9px 11px; border-radius: 10px; margin-bottom: 8px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .chip { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; }
-
-    @media (max-width: 920px) {
-      .hero-inner, .calc-box, .foot-grid { grid-template-columns: 1fr; }
-      .fields { grid-template-columns: 1fr; }
-      header { max-height: 56px; overflow: hidden; }
-      .nav-inner { padding: 8px 12px; gap: 6px; flex-wrap: nowrap; height: 56px; }
-      .nav-links { display: none; }
-      .brand { gap: 7px; }
-      .brand-mini { width: 34px; height: 34px; }
-      .brand-name { font-size: 15px; }
-      .brand-sub { display: none; }
-      .nav-cta { gap: 5px; flex-wrap: nowrap; }
-      .lang { padding: 2px; }
-      .lang button { padding: 3px 6px; font-size: 10.5px; }
-      .btn { padding: 6px 9px; font-size: 11.5px; gap: 4px; }
-      #callTop { max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="nav-inner">
-      <a class="brand" href="#top">
-        <div class="brand-mini" id="navLogo">vaTax</div>
-        <div>
-          <div class="brand-name" id="brandName">vaTax</div>
-          <div class="brand-sub" id="brandTag">TAX, VAT & COMPLIANCE ADVISORY</div>
-        </div>
-      </a>
-      <nav class="nav-links">
-        <a href="#top" data-bn="হোম" data-en="Home"></a>
-        <a href="#services" data-bn="সেবাসমূহ" data-en="Services"></a>
-        <a href="#calculator" data-bn="ট্যাক্স ক্যালকুলেটর" data-en="Tax Calculator"></a>
-        <a href="#products" data-bn="প্রোডাক্ট" data-en="Products"></a>
-        <a href="#faq" data-bn="FAQ" data-en="FAQ"></a>
-        <a href="#contact" data-bn="যোগাযোগ" data-en="Contact"></a>
-      </nav>
-      <div class="nav-cta">
-        <div class="lang">
-          <button id="btn-bn" onclick="setLang('bn')">BN</button>
-          <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
-        </div>
-        <a id="callTop" class="btn btn-green"></a>
-        <a id="waTop" class="btn btn-blue" target="_blank" data-bn="অ্যাপয়েন্টমেন্ট" data-en="Book Appointment"></a>
-      </div>
-    </div>
-  </header>
-
-  <section class="hero" id="top">
-    <div class="hero-banner-box">
-      <div class="hero-banner-copy">
-        <h2 id="bannerTitle">vaTax — TAX, VAT & COMPLIANCE ADVISORY</h2>
-        <p id="bannerSub">Compliance Reduces Your Business Cost</p>
-      </div>
-      <a id="waBanner" class="btn btn-gold" target="_blank" data-bn="WhatsApp পরামর্শ" data-en="WhatsApp Consultation"></a>
-    </div>
-
-    <div class="hero-inner">
-      <div>
-        <div class="hero-meta-row">
-          <div class="pill-tag" id="badgeText">✔ Verified ITP</div>
-          <div class="est-pill"><span data-bn="প্রতিষ্ঠাকাল" data-en="Established"></span>: <strong id="kpiEst">2025</strong></div>
-        </div>
-        <h1 id="heroBrand">vaTax</h1>
-        <div class="hero-role" id="ownerHeading">Led by Rizvi Ahmed CA(CC), ITP</div>
-        <div class="slogan-highlight" id="heroSlogan">“Compliance Reduces Your Business Cost”</div>
-        <p class="hero-desc" data-bn="আমরা একটি নির্ভরযোগ্য পেশাদার প্রতিষ্ঠান; ব্যক্তিগত ও কর্পোরেট ট্যাক্সেশন, কর্পোরেট ভ্যাট, কৌশলগত ট্যাক্স পরিকল্পনা, বুককিপিং ও অ্যাকাউন্টিং, কর্পোরেট সেক্রেটারিয়াল ও RJSC বিষয়াবলি এবং বিজনেস অ্যাডভাইজরি সেবায় পূর্ণাঙ্গ ও কমপ্লায়েন্ট সমাধান দিচ্ছি।"
-           data-en="We are a trusted professional firm delivering comprehensive, fully compliant solutions across Individual & Corporate Taxation, Corporate VAT, Strategic Tax Planning, Bookkeeping & Accounting, Corporate Secretarial & RJSC Affairs, and Business Advisory Services."></p>
-        <div class="hero-actions">
-          <a id="waHero" class="btn btn-gold" target="_blank" data-bn="অ্যাপয়েন্টমেন্ট বুক করুন →" data-en="Book an Appointment →"></a>
-          <a href="#contact" class="btn btn-outline-light" data-bn="যোগাযোগ করুন" data-en="Contact Us"></a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item"><div class="stat-num" id="kpiClients">50+</div><div class="stat-lbl" data-bn="ক্লায়েন্ট / ফাইলিং" data-en="Clients Served"></div></div>
-          <div class="stat-item"><div class="stat-num" id="syncStatus" style="font-size:13px;color:#7dd3fc;">Syncing...</div><div class="stat-lbl" data-bn="লাইভ ডেটা" data-en="Live Sync"></div></div>
-        </div>
-      </div>
-
-      <div class="brand-card">
-        <div class="brand-card-logo" id="cardLogo">vaTax</div>
-        <h2 id="cardTitle">vaTax ADVISORY</h2>
-        <div class="slogan-badge" id="cardSlogan">“Compliance Reduces Your Business Cost”</div>
-        <div class="mini-dl">
-          <div class="mini-dl-row"><span data-bn="মাসিক ভ্যাট" data-en="Monthly VAT"></span><span id="cd-vat">--</span></div>
-          <div class="mini-dl-row"><span data-bn="ত্রৈমাসিক VDS/TDS" data-en="Quarterly VDS/TDS"></span><span id="cd-qtr">--</span></div>
-          <div class="mini-dl-row"><span data-bn="বার্ষিক আয়কর (৩০ Nov)" data-en="Annual Tax"></span><span id="cd-annual">--</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main class="wrap">
-    <section id="services" style="margin-bottom:40px;">
-      <div class="sec-head">
-        <h2 data-bn="সেবাসমূহ ও চেকলিস্ট" data-en="Our Services & Checklist"></h2>
-        <p data-bn="লাইভ আপডেট হয়" data-en="Live updated"></p>
-      </div>
-      <div class="grid" id="servicesGrid"></div>
-    </section>
-
-    <section id="calculator" style="margin-bottom:40px;">
-      <div class="sec-head">
-        <h2 data-bn="VDS ও TDS ক্যালকুলেটর" data-en="VDS & TDS Calculator"></h2>
-        <p data-bn="Including / Excluding VAT মোড" data-en="Including / Excluding VAT"></p>
-      </div>
-      <div class="calc-box">
-        <div>
-          <div class="modes">
-            <label><input type="radio" name="vatMode" value="including" checked onchange="calculateTax()" /> <span data-bn="ভ্যাটসহ" data-en="Including VAT"></span></label>
-            <label><input type="radio" name="vatMode" value="excluding" onchange="calculateTax()" /> <span data-bn="ভ্যাটছাড়া" data-en="Excluding VAT"></span></label>
-          </div>
-          <div class="fields">
-            <div><label data-bn="বিলের পরিমাণ (৳)" data-en="Bill (BDT)"></label><input type="number" id="billAmount" value="10000" min="0" oninput="calculateTax()" /></div>
-            <div><label>VDS / VAT (%)</label><input type="number" id="vdsRate" value="15" min="0" step="0.5" oninput="calculateTax()" /></div>
-            <div><label>TDS / AIT (%)</label><input type="number" id="tdsRate" value="5" min="0" step="0.5" oninput="calculateTax()" /></div>
-          </div>
-        </div>
-        <div class="calc-res">
-          <div class="calc-row"><span data-bn="বেস মূল্য" data-en="Base Value"></span><strong id="resBase">৳ 0.00</strong></div>
-          <div class="calc-row"><span data-bn="কর্তনযোগ্য VDS" data-en="Deductible VDS"></span><strong id="resVds">৳ 0.00</strong></div>
-          <div class="calc-row"><span data-bn="কর্তনযোগ্য TDS" data-en="Deductible TDS"></span><strong id="resTds">৳ 0.00</strong></div>
-          <div class="calc-row"><span data-bn="নিট পেমেন্ট" data-en="Net Payment"></span><strong id="resNet">৳ 0.00</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="products" style="margin-bottom:40px;">
-      <div class="sec-head"><h2 data-bn="ডিজিটাল প্রোডাক্ট" data-en="Digital Products"></h2></div>
-      <div class="grid" id="productsGrid"></div>
-    </section>
-
-    <section id="faq">
-      <div class="sec-head"><h2>FAQ</h2></div>
-      <div id="faqList"></div>
-    </section>
-  </main>
-
-  <footer id="contact">
-    <div class="foot-grid">
-      <div><h4>vaTax Advisory</h4><p id="footerAddress"></p></div>
-      <div><h4>Contact</h4><p>Phone/WhatsApp: <a id="footerPhone"></a></p><p>Email: <a id="footerEmail"></a></p></div>
-      <div><h4>Social</h4><p><a id="footerFb" target="_blank">Facebook Page</a></p></div>
-    </div>
-    <div class="foot-note" id="footerDisclaimer"></div>
-  </footer>
-
-  <button class="chat-fab" onclick="toggleChat()">💬</button>
-  <div class="chat-pop" id="chatPop">
-    <div class="chat-hd"><span>vaTax Desk</span><button style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;" onclick="toggleChat()">×</button></div>
-    <div class="chat-bd" id="chatBd">
-      <div class="msg">Hi! How can we help with Tax, VAT, or VDS/TDS?</div>
-      <div class="chips">
-        <button class="chip" onclick="botSay('vds')">VDS/TDS হিসাব</button>
-        <button class="chip" onclick="botSay('deadline')">ডেডলাইন</button>
-        <a class="chip" id="chatWa" target="_blank">WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const APPS_SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbwwBi3RbggxpZp9g2nc00QtJmVMjQwNdKfqsfB1TQfKnUjBB0fiWlIQwWn5qyhD6fC0/exec';
-    const LOCK_BRAND_ASSETS = true;
-    const DRIVE_LOGO_URL = 'https://drive.google.com/thumbnail?id=1IHg0B8KqvVHySXgi5bwz54FsePVKRgUH&sz=w1000';
-    // Self-contained SVG background (no external upload needed, zero 404 risk)
-    const HERO_BG_IMAGE = 'data:image/svg+xml,' + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" fill="none">
-        <rect width="1440" height="600" fill="#08223f"/>
-        <circle cx="1090" cy="260" r="240" fill="#0ea5e9" opacity="0.14"/>
-        <g opacity="0.52" stroke="#7dd3fc" stroke-width="2">
-          <rect x="650" y="135" width="165" height="225" rx="14" fill="#0f3966"/>
-          <line x1="678" y1="178" x2="785" y2="178" stroke="#bae6fd" stroke-width="3"/>
-          <line x1="678" y1="208" x2="760" y2="208"/>
-          <line x1="678" y1="238" x2="780" y2="238"/>
-          <rect x="678" y="268" width="108" height="62" rx="8" fill="#09294b"/>
-          <rect x="840" y="175" width="190" height="215" rx="14" fill="#103f70"/>
-          <polyline points="868,332 908,288 946,308 1000,232" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <circle cx="1000" cy="232" r="6" fill="#fde047" stroke="none"/>
-          <rect x="745" y="388" width="150" height="125" rx="12" fill="#0b2f57"/>
-          <rect x="765" y="408" width="110" height="24" rx="5" fill="#1e293b" stroke="none"/>
-          <g fill="#38bdf8" stroke="none">
-            <rect x="765" y="446" width="28" height="20" rx="4"/>
-            <rect x="806" y="446" width="28" height="20" rx="4"/>
-            <rect x="847" y="446" width="28" height="20" rx="4"/>
-            <rect x="765" y="476" width="28" height="20" rx="4"/>
-            <rect x="806" y="476" width="28" height="20" rx="4"/>
-            <rect x="847" y="476" width="28" height="20" rx="4"/>
-          </g>
-        </g>
-        <circle cx="818" cy="132" r="24" fill="#16a34a" opacity="0.9"/>
-        <path d="M807 132l8 8 15-17" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    `);
-
-    if (HERO_BG_IMAGE) {
-      document.querySelector('.hero').style.setProperty('--hero-bg-img', `url("${HERO_BG_IMAGE}")`);
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand { font-size: 22px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand span { color: #5EEAD4; }
+    .nav-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    nav a { color: #CBD5E1; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover { color: #fff; }
+    .lang-btn {
+      background: rgba(94, 234, 212, 0.16);
+      color: #99F6E4;
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    const FALLBACK = {
-      settings: {
-        brandName: 'vaTax', owner: 'Rizvi Ahmed CA(CC), ITP',
-        badgeBN: '✔ Verified ITP', badgeEN: '✔ Verified ITP',
-        tagline: 'TAX, VAT & COMPLIANCE ADVISORY', slogan: 'Compliance Reduces Your Business Cost',
-        established: '2025', clientsCount: '50+',
-        address: '01No., Islambag Zame Moszid Road, Daulatpur, Khulna-9202.',
-        email: 'rizvi.vattax@gmail.com', phone: '8801580571353', whatsapp: '8801580571353',
-        facebook: 'https://www.facebook.com/share/1A7RjktZPL/',
-        logoImageUrl: DRIVE_LOGO_URL,
-        disclaimerBN: 'এই ওয়েবসাইটে সরাসরি কোনো নথি আদান-প্রদান করা হয় না। প্রয়োজনীয় কাগজপত্র অনুমোদিত email-এ শেয়ার করুন।',
-        disclaimerEN: 'No documents are exchanged directly on this website. Please share required papers only via the approved email.',
-        annualTaxDate: '11-30',
-        defaultBill: 10000, defaultVdsRate: 15, defaultTdsRate: 5, defaultVatMode: 'including'
-      },
-      services: [],
-      products: [],
-      faqs: []
-    };
+    /* Fixed Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
+      color: #fff;
+      padding: 58px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+    .badge {
+      display: inline-block;
+      background: rgba(94, 234, 212, 0.16);
+      color: #99F6E4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 42px); line-height: 1.2; }
+    .hero p { margin: 0 0 24px; color: #E2E8F0; max-width: 720px; font-size: 16px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: #5EEAD4; color: var(--navy); }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.4); color: #fff; background: transparent; }
+    .btn-dark { background: var(--navy); color: #fff; width: 100%; text-align: center; margin-top: 12px; }
 
-    let DATA = FALLBACK, LANG = 'en';
-
-    function normalizePhone(v) {
-      return String(v || '8801580571353').replace(/\D/g, '');
+    /* Locked logo box — stays white & untouched */
+    .vx-logo-lock,
+    .vx-logo-lock * {
+      background: #FFFFFF !important;
+      filter: none !important;
+      isolation: isolate;
+    }
+    .vx-logo-lock {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #E2E8F0 !important;
+      border-radius: 16px;
+      padding: 12px 22px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .vx-logo-lock img {
+      height: 46px;
+      width: auto;
+      display: block;
     }
 
-    function formatEstablished(v) {
-      if (!v) return '2025';
-      const str = String(v).trim();
-      const yearMatch = str.match(/\b(19|20)\d{2}\b/);
-      return yearMatch ? yearMatch[0] : str;
-    }
-
-    function setLang(lang) {
-      LANG = lang;
-      document.documentElement.lang = lang;
-      document.getElementById('btn-bn').classList.toggle('active', lang === 'bn');
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      render();
-    }
-
-    function safeImg(url, alt, fallbackText) {
-      const bust = url.includes('?') ? `${url}&v=${Date.now()}` : `${url}?v=${Date.now()}`;
-      return `<img src="${bust}" alt="${alt}" onerror="this.outerHTML='<span>${fallbackText}</span>';" />`;
-    }
-
-    function render() {
-      const s = DATA.settings || {};
-      const phoneRaw = normalizePhone(s.phone);
-      const waRaw = normalizePhone(s.whatsapp || s.phone);
-      const fb = s.facebook || 'https://www.facebook.com/share/1A7RjktZPL/';
-      const brandName = s.brandName || 'vaTax';
-      const sloganText = s.slogan || 'Compliance Reduces Your Business Cost';
-
-      document.getElementById('brandName').textContent = brandName;
-      document.getElementById('heroBrand').textContent = brandName;
-      document.getElementById('cardTitle').textContent = `${brandName} ADVISORY`;
-      document.getElementById('brandTag').textContent = s.tagline || 'TAX, VAT & COMPLIANCE ADVISORY';
-      document.getElementById('badgeText').textContent = (LANG === 'bn' ? (s.badgeBN || '') : (s.badgeEN || '')).trim();
-      document.getElementById('ownerHeading').textContent = (LANG === 'bn' ? 'পরিচালনায়: ' : 'Led by ') + (s.owner || 'Rizvi Ahmed CA(CC), ITP');
-      document.getElementById('heroSlogan').textContent = `“${sloganText}”`;
-      document.getElementById('cardSlogan').textContent = `“${sloganText}”`;
-      document.getElementById('kpiClients').textContent = s.clientsCount || '50+';
-      document.getElementById('kpiEst').textContent = formatEstablished(s.established);
-      document.getElementById('bannerTitle').textContent = `${brandName} — ${s.tagline || 'TAX, VAT & COMPLIANCE ADVISORY'}`;
-      document.getElementById('bannerSub').textContent = sloganText;
-
-      const logoSrc = s.logoImageUrl || DRIVE_LOGO_URL;
-      document.getElementById('navLogo').innerHTML = safeImg(logoSrc, brandName, brandName);
-      document.getElementById('cardLogo').innerHTML = safeImg(logoSrc, brandName, brandName);
-
-      const waUrl = `https://wa.me/${waRaw}?text=${encodeURIComponent('Hello vaTax, I would like to book a Tax/VAT appointment.')}`;
-      document.getElementById('waTop').href = waUrl;
-      document.getElementById('waHero').href = waUrl;
-      document.getElementById('waBanner').href = waUrl;
-      document.getElementById('chatWa').href = waUrl;
-      document.getElementById('callTop').href = `tel:+${phoneRaw}`;
-      document.getElementById('callTop').textContent = `📞 ${phoneRaw}`;
-
-      document.querySelectorAll('[data-bn]').forEach(el => {
-        el.textContent = el.getAttribute(`data-${LANG}`);
-      });
-
-      document.getElementById('servicesGrid').innerHTML = (DATA.services || []).map(srv => {
-        const title = LANG === 'bn' ? srv.Title_BN : srv.Title_EN;
-        const list = String(LANG === 'bn' ? srv.Checklist_BN : srv.Checklist_EN || '').split(',').map(x => x.trim()).filter(Boolean);
-        return `<div class="card"><h3>${title}</h3><ul>${list.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
-      }).join('');
-
-      document.getElementById('productsGrid').innerHTML = (DATA.products || []).map(p => {
-        const msg = encodeURIComponent(`Order: ${p.Title} (${p.Price_BDT} BDT)`);
-        return `<div class="card"><div><h3>${p.Title}</h3><p style="font-size:13.5px;color:#475569;">${LANG === 'bn' ? p.Desc_BN : p.Desc_EN}</p><div class="price">৳ ${p.Price_BDT}</div></div><a class="btn btn-green" target="_blank" href="https://wa.me/${waRaw}?text=${msg}">${LANG === 'bn' ? 'WhatsApp-এ অর্ডার' : 'Order on WhatsApp'}</a></div>`;
-      }).join('');
-
-      document.getElementById('faqList').innerHTML = (DATA.faqs || []).map(f => (
-        `<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${LANG === 'bn' ? f.Q_BN : f.Q_EN}</span><span>+</span></button><div class="faq-a">${LANG === 'bn' ? f.A_BN : f.A_EN}</div></div>`
-      )).join('');
-
-      document.getElementById('footerAddress').textContent = s.address || '';
-      document.getElementById('footerPhone').textContent = phoneRaw;
-      document.getElementById('footerPhone').href = `tel:+${phoneRaw}`;
-      document.getElementById('footerEmail').textContent = s.email || '';
-      document.getElementById('footerEmail').href = `mailto:${s.email || ''}`;
-      document.getElementById('footerFb').href = fb;
-      document.getElementById('footerDisclaimer').textContent = (LANG === 'bn' ? s.disclaimerBN : s.disclaimerEN || '').trim();
-
-      calculateTax();
-      updateCountdowns();
-    }
-
-    function calculateTax() {
-      const amt = parseFloat(document.getElementById('billAmount').value) || 0;
-      const vdsR = parseFloat(document.getElementById('vdsRate').value) || 0;
-      const tdsR = parseFloat(document.getElementById('tdsRate').value) || 0;
-      const mode = document.querySelector('input[name="vatMode"]:checked').value;
-      const base = mode === 'including' ? amt / (1 + vdsR / 100) : amt;
-      const vds = mode === 'including' ? amt - base : base * (vdsR / 100);
-      const tds = base * (tdsR / 100);
-      document.getElementById('resBase').textContent = '৳ ' + base.toFixed(2);
-      document.getElementById('resVds').textContent = '৳ ' + vds.toFixed(2);
-      document.getElementById('resTds').textContent = '৳ ' + tds.toFixed(2);
-      document.getElementById('resNet').textContent = '৳ ' + (base - tds).toFixed(2);
-    }
-
-    function updateCountdowns() {
-      const now = new Date(), suf = LANG === 'bn' ? ' দিন' : 'd';
-      const s = DATA.settings || {};
-
-      let vat = new Date(now.getFullYear(), now.getMonth(), 15);
-      if (now > vat) vat = new Date(now.getFullYear(), now.getMonth() + 1, 15);
-      document.getElementById('cd-vat').textContent = Math.ceil((vat - now) / 86400000) + suf;
-
-      const qm = [0, 3, 6, 9];
-      let qtr = qm.map(m => new Date(now.getFullYear(), m, 25)).find(d => d > now) || new Date(now.getFullYear() + 1, 0, 25);
-      document.getElementById('cd-qtr').textContent = Math.ceil((qtr - now) / 86400000) + suf;
-
-      const rawAnn = String(s.annualTaxDate || '11-30').trim();
-      const [mm, dd] = rawAnn.split('-').map(Number);
-      const annMonth = (mm >= 1 && mm <= 12) ? mm - 1 : 10;
-      const annDay = (dd >= 1 && dd <= 31) ? dd : 30;
-
-      let ann = new Date(now.getFullYear(), annMonth, annDay);
-      if (now > ann) ann = new Date(now.getFullYear() + 1, annMonth, annDay);
-      document.getElementById('cd-annual').textContent = Math.ceil((ann - now) / 86400000) + suf;
-    }
-
-    function toggleChat() { document.getElementById('chatPop').classList.toggle('open'); }
-    function botSay(k) {
-      const bd = document.getElementById('chatBd');
-      const txt = k === 'vds'
-        ? (LANG === 'bn' ? 'ট্যাক্স ক্যালকুলেটরে ভ্যাটসহ/ভ্যাটছাড়া হিসাব দেখুন।' : 'Check Tax Calculator for VAT modes.')
-        : (LANG === 'bn' ? 'মাসিক ভ্যাট রিটার্ন প্রতি মাসের ১৫ তারিখের মধ্যে।' : 'Monthly VAT return is due on the 15th.');
-      const d = document.createElement('div'); d.className = 'msg'; d.textContent = txt;
-      bd.appendChild(d); bd.scrollTop = bd.scrollHeight;
-    }
-
-    function applySiteData(data) {
-      if (!data || !data.settings || !Object.keys(data.settings).length) {
-        document.getElementById('syncStatus').textContent = 'Default';
-        return;
-      }
-      const mergedSettings = Object.assign({}, FALLBACK.settings, data.settings);
-      if (LOCK_BRAND_ASSETS) {
-        mergedSettings.logoImageUrl = FALLBACK.settings.logoImageUrl;
-        mergedSettings.slogan = FALLBACK.settings.slogan;
-      }
-      DATA = Object.assign({}, FALLBACK, data, { settings: mergedSettings });
-      const s = DATA.settings;
-      if (s.defaultBill !== undefined) document.getElementById('billAmount').value = s.defaultBill;
-      if (s.defaultVdsRate !== undefined) document.getElementById('vdsRate').value = s.defaultVdsRate;
-      if (s.defaultTdsRate !== undefined) document.getElementById('tdsRate').value = s.defaultTdsRate;
-      if (s.defaultVatMode) {
-        const r = document.querySelector(`input[name="vatMode"][value="${s.defaultVatMode}"]`);
-        if (r) r.checked = true;
-      }
-      render();
-      document.getElementById('syncStatus').textContent = 'Synced ✓';
-    }
-
-    render();
-
-    if (window.google && google.script && google.script.run) {
-      google.script.run
-        .withSuccessHandler(applySiteData)
-        .withFailureHandler(() => { document.getElementById('syncStatus').textContent = 'Default'; })
-        .getSiteData();
-    } else if (APPS_SCRIPT_EXEC_URL.includes('/exec')) {
-      const jsonUrl = `${APPS_SCRIPT_EXEC_URL}${APPS_SCRIPT_EXEC_URL.includes('?') ? '&' : '?'}format=json&_=${Date.now()}`;
-      fetch(jsonUrl, { cache: 'no-store' })
-        .then(res => {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(applySiteData)
-        .catch(() => { document.getElementById('syncStatus').textContent = 'Default'; });
-    } else {
-      document.getElementById('syncStatus').textContent = 'Default';
-    }
-  </script>
-</body>
-</html>
+    /* Card + 15s 3-variant color rotation */
+    .vx-card {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      color: #0F172A;
+      border-radius: 20px;
+      padding: 26px 24px;
+      text-align: center;
+      border: 2px solid transparent;
+      box-shadow: 0
