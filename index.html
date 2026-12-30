@@ -300,9 +300,36 @@ b850b1d81b7b8bbbe7b15a3d16cbf01e1fb45f6d
       .btn { padding: 6px 9px; font-size: 11.5px; gap: 4px; }
       #callTop { max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
     }
+    /* লোগো বক্স লকড */
+.vx-logo-lock,
+.vx-logo-lock * {
+  background: #FFFFFF !important;
+  filter: none !important;
+  isolation: isolate;
+}
+/* বাইরের কার্ড — ১৫ সেকেন্ডে ৩ ভ্যারিয়েন্ট */
+.vx-card {
+  transition: background 0.8s ease, border-color 0.8s ease, box-shadow 0.8s ease;
+  border: 2px solid transparent;
+}
+.vx-card.c-1 { background: #ECFDF5; border-color: #D97706; box-shadow: 0 22px 50px rgba(6, 78, 59, 0.22); }
+.vx-card.c-2 { background: #F8FAFC; border-color: #C59B27; box-shadow: 0 22px 50px rgba(15, 23, 42, 0.24); }
+.vx-card.c-3 { background: #F0FDFA; border-color: #0D9488; box-shadow: 0 22px 50px rgba(15, 61, 62, 0.22); }
   </style>
 </head>
-<body>
+(() => {
+  const card = document.querySelector(".vx-card");
+  if (!card) return;
+  const variants = ["c-1", "c-2", "c-3"];
+  let i = 0;
+  card.classList.add(variants[0]);
+  setInterval(() => {
+    card.classList.remove(variants[i]);
+    i = (i + 1) % variants.length;
+    card.classList.add(variants[i]);
+  }, 15000);
+})();
+  <body>
   <header>
     <div class="nav-inner">
       <a class="brand" href="#top">
